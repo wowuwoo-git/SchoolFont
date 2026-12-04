@@ -3,6 +3,8 @@
 * **開發單位**：匡智紹邦晨輝學校（Hong Chi Shiu Pong Morninghope School）
 * **專案顧問**：校長石偉強博士、言語治療隊
 * **系統開發**：胡健新老師
+* **線上測試與下載平台**：`https://wowuwoo-git.github.io/SchoolFont/`
+* **GitHub 開源倉庫**：`https://github.com/wowuwoo-git/SchoolFont`
 * **文件版本**：`v2.800`
 * **開發與修訂日期**：2026年12月
 
@@ -14,18 +16,19 @@
 2. [教育與技術標準（寫法、字詞、常用語及讀音規範）](#2-教育與技術標準寫法字詞常用語及讀音規範)
 3. [開源授權、開源來源與組件選取原因](#3-開源授權開源來源與組件選取原因)
 4. [v2.800 核心功能與技術突破](#4-v2800-核心功能與技術突破)
-5. [專案資料夾檔案結構說明](#5-專案資料夾檔案結構說明)
+5. [專案資料夾與 GitHub 倉庫檔案結構說明](#5-專案資料夾與-github-倉庫檔案結構說明)
 6. [系統架構與核心引擎原理](#6-系統架構與核心引擎原理)
 7. [YAML 設定與自訂詞庫維護指南](#7-yaml-設定與自訂詞庫維護指南)
 8. [一鍵建置與字型安裝規範（Windows）](#8-一鍵建置與字型安裝規範windows)
-9. [網頁工具與 iPhone／iPad 離線使用教學](#9-網頁工具與-iphoneipad-離線使用教學)
-10. [常見問題與疑難排解（FAQ）](#10-常見問題與疑難排解faq)
+9. [線上測試下載網站（GitHub Pages）與跨平台使用教學](#9-線上測試下載網站github-pages與跨平台使用教學)
+10. [VS Code 與 GitHub 版本控制及發布規範](#10-vs-code-與-github-版本控制及發布規範)
+11. [常見問題與疑難排解（FAQ）](#11-常見問題與疑難排解faq)
 
 ---
 
 ## 1. 專案簡介與教育設計理念
 
-**SPM粵拼（雙色無聲調）字型系統**專為特殊教育及初學粵語拼讀的學生設計，將香港小學標準楷書與粵語拼音（Jyutping）直接融合為 TrueType OpenType 彩色字型（`.ttf`）。教師只需在 Microsoft Word、PowerPoint 或網頁工具中直接輸入中文字，系統便會即時在每個漢字上方自動標註置中的雙色粵拼，無需手動製作注音方塊或逐字排版。
+**SPM粵拼（雙色無聲調）字型系統**專為特殊教育及初學粵語拼讀的學生設計，將香港小學標準楷書與粵語拼音（Jyutping）直接融合為 TrueType OpenType 彩色字型（`.ttf`）。教師只需在 Microsoft Word、PowerPoint 或線上網頁工具中直接輸入中文字，系統便會即時在每個漢字上方自動標註置中的雙色粵拼，無需手動製作注音方塊或逐字排版。
 
 ### 1.1 雙色無聲調設計（降低認知負荷）
 * **聲母（Onset）**：預設採用**暖陶磚紅（`#C47D63`）**。
@@ -67,15 +70,15 @@
 ## 3. 開源授權、開源來源與組件選取原因
 
 ### 3.1 專案版權與全開源原則
-本專案從底層字型、拼音字母、詞庫數據到建置工具均採用**純開源（Open Source）組件**開發，不涉及任何商業字型授權費用或侵權風險。本校開發之建置腳本（`build_spm_jyutping.py`）、設定檔（`*.yaml`）、網頁工具（`SPM_Jyutping_Tool.html`）及衍生字型檔案亦秉持教育共享精神，供校內同工及學界自由使用、修改與非商業教學傳播；若對外分發衍生字型，請依循上游《自由香港楷書》與《Nunito》之開源授權條款保留原作者署名。
+本專案從底層字型、拼音字母、詞庫數據到建置工具均採用**純開源（Open Source）組件**開發，不涉及任何商業字型授權費用或侵權風險。本校開發之建置腳本（`build_spm_jyutping.py`）、設定檔（`*.yaml`）、網頁工具（`index.html` / `SPM_Jyutping_Tool.html`）及衍生字型檔案亦秉持教育共享精神，供校內同工及學界自由使用、修改與非商業教學傳播；若對外分發衍生字型，請依循上游《自由香港楷書》與《Nunito》之開源授權條款保留原作者署名。
 
 ### 3.2 開源組件來源與選取原因一覽表
 
 | 組件名稱 | 開源專案來源 | 授權條款（License） | 選取原因 |
 | :--- | :--- | :--- | :--- |
-| **《自由香港楷書》**<br>（`Free-HK-Kai_4700.ttf`） | **自由香港字型專案**<br>（Free Hong Kong Font Project，基於全字庫正楷體修訂） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 嚴格符合香港教育局《香港小學學習字詞表》字形寫法標準。<br>2. 收錄約 4,762 個香港小學常用漢字，楷書筆畫清晰端正。<br>3. 採用 CC BY 4.0 授權，允許自由修改、拆解偏旁、嵌入雙色圖層並公開分發。 |
+| **《自由香港楷書》**<br>（`Free-HK-Kai_4700.ttf`） | **自由香港字型專案**<br>（Free Hong Kong Font Project，基於全字庫正楷體修訂） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 嚴格符合香港教育局《香港小學學習字詞表》字形寫法標準。<br>2. 收錄約 $4,762$ 個香港小學常用漢字，楷書筆畫清晰端正。<br>3. 採用 CC BY 4.0 授權，允許自由修改、拆解偏旁、嵌入雙色圖層並公開分發。 |
 | **Nunito Bold**<br>（`Nunito-Bold.ttf`） | **Google Fonts / Vernon Adams**<br>（開源無襯線圓體字型） | **SIL OFL 1.1**<br>（SIL 開源字型授權） | 1. 圓體字形線條均勻飽滿，縮小置於漢字上方時依然清晰易讀。<br>2. 採用單層小寫 **`a`** 與 **`g`**，完全貼合香港小學英文字母手寫教學規範，避免特殊教育需要（SEN）學生混淆字形。 |
-| **Rime 粵拼詞庫**<br>（`jyut6ping3.chars.dict.yaml` / `words.dict.yaml`） | **Rime 粵語拼音輸入法社群**<br>（`rime-cantonese` 開源專案） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 收錄逾 27,000 個漢字標準粵拼讀音及海量現代港式中文與粵語詞頻數據。<br>2. 同時涵蓋書面語與地道粵語口語詞彙，為自動篩選高頻多音詞提供可靠的詞頻權重依據。 |
+| **Rime 粵拼詞庫**<br>（`jyut6ping3.chars.dict.yaml` / `words.dict.yaml`） | **Rime 粵語拼音輸入法社群**<br>（`rime-cantonese` 開源專案） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 收錄逾 $27,000$ 個漢字標準粵拼讀音及海量現代港式中文與粵語詞頻數據。<br>2. 同時涵蓋書面語與地道粵語口語詞彙，為自動篩選高頻多音詞提供可靠的詞頻權重依據。 |
 | **fontTools**<br>（Python 字型處理函式庫） | **Google / Behdad Esfahbod 等開源社群** | **MIT License** | 1. 業界標準的 TrueType / OpenType 底層編譯工具。<br>2. 支援程式化寫入 `COLR`/`CPAL` 彩色向量圖層及編譯複雜的 `GSUB`（`calt`）上下文變音規則，確保跨平台穩定渲染。 |
 | **Tailwind CSS**<br>（網頁測試工具介面框架） | **Tailwind Labs 開源專案** | **MIT License** | 輕量化且具備完善響應式設計能力，讓網頁測試與分層書寫工具在電腦及 iPhone／iPad 瀏覽器上均能流暢操作。 |
 
@@ -84,41 +87,46 @@
 ## 4. v2.800 核心功能與技術突破
 
 1. **漢字自由轉色支援（OpenType `0xFFFF` 前景色技術）**：
-   * 在 OpenType `COLR` 彩色圖層中，將漢字底層設為系統保留前景色索引 `0xFFFF`（$65535$），而上方聲母與韻母維持調色盤索引 `1` 與 `2`。
+   * 在 OpenType `COLR` 彩色圖層中，將漢字底層設為系統保留前景色索引 `0xFFFF`（$65,535$），而上方聲母與韻母維持調色盤索引 `1` 與 `2`。
    * 教師在 **Word、PowerPoint 或網頁工具**中選取文字並更改「字型色彩」（例如改為紅色強調重點字、或淺灰色作工作紙描紅）時，**中文字本體會隨之變色，而上方粵拼依然保持清晰的藍／橙雙色**。
 2. **設定與程式完全分離（YAML 驅動架構）**：
    * 所有外觀參數抽離至 `spm_config.yaml`，所有多音詞、成語、科目、姓氏與缺字公式抽離至 `spm_custom_dict.yaml`。日後增刪詞語或調整顏色完全無需修改 Python 程式碼。
 3. **14 種漢字標準結構遞迴組字引擎（100% 小學生字部件）**：
-   * 所有缺字均從香港小學常用字表（`Free-HK-Kai_4700.ttf`）提取真實偏旁組合而成，完整覆蓋**全校學生姓名全部 405 個不重複單字**、香港地名、地道美食及小學四字成語生字。
-4. **擴充多音詞庫上限至 `6,000` 條**：
-   * 完整涵蓋香港中小學與特殊教育科目名稱、230+ 條小學核心四字成語、香港特色詞彙與常用語及師生多音姓氏。
+   * 所有缺字均從香港小學常用字表（`Free-HK-Kai_4700.ttf`）提取真實偏旁組合而成，完整覆蓋**全校學生姓名全部 $405$ 個不重複單字**、香港地名、地道美食及小學四字成語生字。
+4. **擴充多音詞庫上限至 $6,000$ 條**：
+   * 完整涵蓋香港中小學與特殊教育科目名稱、$230+$ 條小學核心四字成語、香港特色詞彙與常用語及師生多音姓氏。
+5. **雲端線上測試與字型下載平台（GitHub Pages）**：
+   * 透過 VS Code 連接 GitHub 倉庫並啟用 GitHub Pages，提供全校共用網址 `https://wowuwoo-git.github.io/SchoolFont/`，老師與家長無需傳送大檔即可在電腦、iPhone 及 iPad 上直接試打並下載最新字型。
 
 ---
 
-## 5. 專案資料夾檔案結構說明
+## 5. 專案資料夾與 GitHub 倉庫檔案結構說明
 
-請將以下所有檔案存放於同一專案資料夾（預設路徑：`C:\Users\wowuw\OneDrive\Desktop\SchoolFont`）：
+所有專案檔案均存放於本機 **`C:\Users\wowuw\OneDrive\Desktop\SchoolFont`** 資料夾並同步至 GitHub 倉庫 **`wowuwoo-git/SchoolFont`**：
 
-### 5.1 核心程式與設定檔（由本專案提供）
+### 5.1 核心程式、設定與網頁檔
 * **`spm_config.yaml`**：外觀與系統設定檔（版本號 `2.800`、聲韻母與筆畫預設色碼、詞庫上限 `6000`、粵拼縮放與高度、虛線／中空參數）。
 * **`spm_custom_dict.yaml`**：自訂字詞與組字規則檔（單字預設讀音、粵語口語保底讀音、置頂多音詞／成語／科目／常用語規則、14 種結構組字公式、小學生字偏旁切割座標）。
 * **`build_spm_jyutping.py`**：字型建置主程式（內建零依賴 YAML 解析器、骨架細化虛線引擎、輪廓偏移中空引擎、14 結構組字引擎、OpenType `calt` 與 `COLR`/`CPAL` 編譯器及 iOS 離線網頁打包器）。
-* **`build_spm_jyutping.bat`**：Windows 一鍵生成批次執行檔（雙擊即可自動偵測 Python 環境並執行建置）。
-* **`clean_all_spm_fonts.bat`**：全電腦戶口舊字體徹底清除工具（自動取得系統管理員權限，清除系統及所有本機使用者帳戶內的舊版 SPM 字體與快取）。
-* **`SPM_Jyutping_Tool.html`**：電腦與網頁端即時測試與分層書寫工具（支援三模式切換、預設測試句、字級／行距滑桿及漢字調色盤）。
+* **`執行創建SPM粵拼字型.bat`**（或 `build_spm_jyutping.bat`）：Windows 一鍵生成批次執行檔（雙擊即可自動偵測 Python 環境並執行建置）。
+* **`徹底清除所有戶口SPM字體工具.bat`**（或 `clean_all_spm_fonts.bat`）：全電腦戶口舊字體徹底清除工具（自動取得系統管理員權限，清除系統及所有本機使用者帳戶內的舊版 SPM 字體與快取）。
+* **`index.html`**：GitHub Pages 線上測試與最新字型下載首頁（內建三套 `.ttf` 下載按鈕、三層書寫模式切換、預設測試句及漢字調色盤）。
+* **`SPM_Jyutping_Tool.html`**：本機電腦端即時測試與分層書寫工具。
+* **`README.md`**：GitHub 倉庫首頁簡介與開源授權聲明。
+* **`.gitignore`**：Git 版本控制排除清單（自動排除超過 $50\text{ MB}$ 的離線 HTML 打包檔、`版本字型檔/`、`原始檔/` 及 Office 暫存檔）。
 * **`SPM_Jyutping_Documentation.md`**：本完整開發與使用說明文件。
 
-### 5.2 基礎開源素材檔（需置於同一資料夾）
+### 5.2 基礎開源素材檔
 * **`Free-HK-Kai_4700.ttf`**：《自由香港楷書》基礎字型（CC BY 4.0）。
 * **`Nunito-Bold.ttf`**：上方粵拼字母使用的圓體英文字型（SIL OFL 1.1）。
 * **`jyut6ping3.chars.dict.yaml`**：Rime 粵拼單字讀音表（CC BY 4.0）。
 * **`jyut6ping3.words.dict.yaml`**：Rime 粵拼詞庫（CC BY 4.0）。
 
 ### 5.3 執行建置後自動產出的檔案
-* **`SPMJyutping_Solid_v2.800.ttf`**：實心認讀版字型。
-* **`SPMJyutping_Dotted_v2.800.ttf`**：虛線描寫版字型。
-* **`SPMJyutping_Hollow_v2.800.ttf`**：中空軌道版字型。
-* **`SPM_Jyutping_iOS_Offline_v2.800.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔。
+* **`SPMJyutping_Solid_v2.800.ttf`**：實心認讀版字型（約 $8.1\text{ MB}$）。
+* **`SPMJyutping_Dotted_v2.800.ttf`**：虛線描寫版字型（約 $31.6\text{ MB}$）。
+* **`SPMJyutping_Hollow_v2.800.ttf`**：中空軌道版字型（約 $11.0\text{ MB}$）。
+* **`SPM_Jyutping_iOS_Offline_v2.800.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $66\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
 
 ---
 
@@ -156,13 +164,15 @@ TrueType / OpenType 單一字型檔案的硬性上限為 $65,535$ 個字形（Gl
 
 $$\text{總字形數} \approx \underbrace{5,100}_{\text{基礎楷書}} + \underbrace{150}_{\text{自組缺字}} + \underbrace{4,500}_{\text{聲韻母圖層}} + \underbrace{9,300}_{\text{多音變體}} \approx 19,087 \text{ 個}$$
 
-* **容量佔比**：$\frac{19,087}{65,535} \approx 29.1\%$（虛線版約 $31.2\%$），仍保有逾 $45,000$ 個字形的充裕空間，安全無虞。
+$$\text{容量佔比} = \frac{19,087}{65,535} \approx 29.1\%$$
+
+* 實心版佔用 $29.1\%$（虛線版約 $31.2\%$），仍保有逾 $45,000$ 個字形的充裕空間，完全不會超出限制。
 
 ---
 
 ## 7. YAML 設定與自訂詞庫維護指南
 
-日後若需調整版本號、顏色、新增多音詞或補全缺字，只需以記事本或 VS Code 編輯以下兩個 `.yaml` 檔案（**請務必以 UTF-8 編碼儲存**），再雙擊 `build_spm_jyutping.bat` 重新生成即可。
+日後若需調整版本號、顏色、新增多音詞或補全缺字，只需以 VS Code 或記事本編輯以下兩個 `.yaml` 檔案（**請務必以 UTF-8 編碼儲存**），再執行 `build_spm_jyutping.py` 重新生成即可。
 
 ### 7.1 調整外觀與版本號（`spm_config.yaml`）
 ```yaml
@@ -201,48 +211,54 @@ priority_words:
 
 ## 8. 一鍵建置與字型安裝規範（Windows）
 
-### 8.1 生成字型步驟
-1. 確認 `SchoolFont` 資料夾內齊備所有 `.yaml`、`.py`、`.bat` 及基礎字型／詞庫檔。
-2. 滑鼠左鍵雙擊 **`build_spm_jyutping.bat`**。
-3. 等待約 30–60 秒（依序建置實心版、虛線版、中空版及 iOS 離線網頁），出現 `[DONE]` 提示即完成。
+### 8.1 生成字型步驟（任選其一）
+* **方法一（資料夾雙擊）**：在 `SchoolFont` 資料夾雙擊 **`執行創建SPM粵拼字型.bat`**（或 `build_spm_jyutping.bat`）。
+* **方法二（VS Code 一鍵執行）**：在 VS Code 開啟 **`build_spm_jyutping.py`**，點擊視窗右上角的 **`▶`（Run Python File）** 按鈕。
+* **方法三（終端機指令）**：在 VS Code 下方 Terminal 輸入 `py build_spm_jyutping.py` 並按 `Enter`。
+
+等待約 30–60 秒，出現 `[DONE]` 提示即完成建置。
 
 ### 8.2 Windows 覆蓋安裝與更新規範（重要）
 由於 Windows 會將開啟中的字型鎖定於記憶體快取，更新字型版本時請務必遵循以下順序：
 1. **完全關閉所有 Microsoft Word、PowerPoint 及瀏覽器視窗**。
-2. 若電腦曾安裝舊版 SPM 字型，建議先雙擊執行 **`clean_all_spm_fonts.bat`**（於系統管理員提示按「是」），徹底清除所有本機戶口的舊版字型與快取。
+2. 若電腦曾安裝舊版 SPM 字型，建議先雙擊執行 **`徹底清除所有戶口SPM字體工具.bat`**（於系統管理員提示按「是」），徹底清除所有本機戶口的舊版字型與快取。
 3. 選取新生成的三個字型檔（`SPMJyutping_Solid_v2.800.ttf`、`SPMJyutping_Dotted_v2.800.ttf`、`SPMJyutping_Hollow_v2.800.ttf`），按滑鼠右鍵點選 **「為所有使用者安裝」**。
 4. 重新開啟 Word，在字型下拉選單選擇 **「SPM粵拼實心」**、**「SPM粵拼虛線」** 或 **「SPM粵拼中空」** 即可使用；若要更改中文字顏色，直接選取文字並點擊 Word 工具列的 **「字型色彩（A）」** 即可（上方粵拼仍會保持雙色）。
 
 ---
 
-## 9. 網頁工具與 iPhone／iPad 離線使用教學
+## 9. 線上測試下載網站（GitHub Pages）與跨平台使用教學
 
-### 9.1 電腦端網頁工具（`SPM_Jyutping_Tool.html`）
-* 需與三個 `_v2.800.ttf` 檔案放在同一資料夾內，用 Chrome 或 Edge 雙擊開啟即可。
-* 提供三層書寫模式切換、7 組教學與多音詞預設測試句、字體大小／行距即時滑桿，以及「漢字顏色」色票與調色盤。
+### 9.1 全校共用線上測試與字型下載網頁
+* **正式網址**：`https://wowuwoo-git.github.io/SchoolFont/`
+* **功能特色**：
+  * **最新字型一鍵下載**：網頁上方直接提供實心版、虛線版與中空版 `.ttf` 下載連結。
+  * **線上分層書寫試用**：無需安裝字型，直接在網頁輸入文字即可體驗「實心認讀」、「虛線描寫」、「中空軌道」三層模式，並可即時調整字體大小、行距與漢字顏色。
 
-### 9.2 iPhone / iPad 離線開啟教學（`SPM_Jyutping_iOS_Offline_v2.800.html`）
-由於 iOS 系統安全限制，Safari 不會直接出現在本機 `.html` 檔案的「開啟方式」選單中，且單一離線檔案內嵌三套字型（約 $66\text{ MB}$）。請使用以下任一方法開啟：
+### 9.2 iPhone / iPad 快速使用方式（免傳大檔、免捷徑）
+1. 在 iPhone 或 iPad 打開 **Safari** 瀏覽器，前往 **`https://wowuwoo-git.github.io/SchoolFont/`**（初次開啟載入字型約需 1–2 秒）。
+2. 點擊 Safari 下方中央的 **「分享（↑）」圖示 ➔ 選擇「加入主畫面」**，即可在桌面建立獨立應用程式圖示，方便學生與家長隨時點擊練習。
+3. 若需要在 iPad 的 Pages 或 Keynote 中使用該字型，可點擊網頁上的下載按鈕取得 `.ttf` 檔，再透過 App Store 免費字型管理工具（如 *iFont* 或 *Fontcase*）安裝描述檔。
 
-#### 方法一：使用 iPhone／iPad 內建「捷徑（Shortcuts）」App（100% 離線、免安裝第三方 App）
-1. **將檔案存至本機裝置**：
-   * 打開 iPhone／iPad 的 **「檔案（Files）」App**，將 `SPM_Jyutping_iOS_Offline_v2.800.html` 拷貝並貼上至 **「我的 iPhone」**（或 **「我的 iPad」**）根目錄中（切勿只留在 OneDrive 雲端資料夾）。
-2. **建立開啟捷徑（只需設定一次）**：
-   * 打開 Apple 內建 **「捷徑」App**，點選右上角 **`+`** 新增捷徑。
-   * 加入第一個動作：**「取得檔案」**（*Get File*）：
-     * 點選末尾藍色 **`Shortcuts`** ➔ 選 **「取代」** ➔ 選取 **「我的 iPhone」**（或「我的 iPad」）。
-     * 在「從路徑」欄位輸入檔名：`SPM_Jyutping_iOS_Offline_v2.800.html`（前面不要加 `/` 斜線）。
-   * 加入第二個動作：**「顯示網頁檢視」**（*Show Web View*）：
-     * 確認動作欄位顯示為 **`顯示 [檔案] 的網頁顯示方式`**。
-   * 點擊右下角 **`▶`（播放鍵）**，稍候 2–3 秒載入字型後即可全螢幕離線使用！
-
-#### 方法二：使用免費 HTML 檢視器 App（適合學校多部 iPad 統一派發）
-* 在 App Store 下載免費的 **「HTML Viewer Q」** 或 **「Documents: File Manager & Docs」**。
-* 安裝後在「檔案」App 點選 `SPM_Jyutping_iOS_Offline_v2.800.html` ➔ 點選左下角 **「分享（↑）」** ➔ 選擇在該 App 中開啟即可。
+### 9.3 完全無網絡環境下的離線備用方案（`SPM_Jyutping_iOS_Offline_v2.800.html`）
+若個別 iPad 需在完全沒有 Wi-Fi 的場所使用，可將本機建置產出的 `SPM_Jyutping_iOS_Offline_v2.800.html` 拷貝至該裝置的 **「檔案（Files）」App ➔「我的 iPad」** 根目錄中，再透過 Apple 內建 **「捷徑（Shortcuts）」App** 建立「取得檔案 ➔ 顯示網頁檢視」動作即可離線開啟。
 
 ---
 
-## 10. 常見問題與疑難排解（FAQ）
+## 10. VS Code 與 GitHub 版本控制及發布規範
+
+本專案已透過 VS Code 連接至 GitHub 公開倉庫（`https://github.com/wowuwoo-git/SchoolFont`），並啟用 GitHub Pages 自動託管 `index.html`：
+
+1. **日常詞庫更新推送**：
+   * 在 VS Code 修改 `spm_custom_dict.yaml` 並執行 `build_spm_jyutping.py` 後，點擊 VS Code 左側 **Source Control** 圖示 ➔ 輸入簡短更新說明 ➔ 點擊 **Commit** 與 **Sync Changes**，約 1 分鐘後線上網站便會自動同步最新字型。
+2. **升級大版本號（例如 `v2.900`）**：
+   * 在 `spm_config.yaml` 更新 `version` 並建置新字型後，請將舊版 `.ttf` 移入 `版本字型檔/` 資料夾，並在 `index.html` 與 `README.md` 同步更新版本號與 `.ttf` 下載檔名，再推送至 GitHub。
+3. **大容量檔案排除規範**：
+   * 倉庫根目錄的 `.gitignore` 已自動排除體積約 $66\text{ MB}$ 的離線單一網頁（`*_Offline_*.html`）及本地備份資料夾（`版本字型檔/`、`原始檔/`），確保倉庫體積輕巧且符合 GitHub 單檔容量上限。
+
+---
+
+## 11. 常見問題與疑難排解（FAQ）
 
 1. **建置時終端機顯示 `Contextual format 3 at <features>:8:1 overflowed` 警告，是否代表出錯？**
    * **完全正常，並非錯誤**。因為收錄了 $6,000$ 條多音詞後產生逾 $7,000$ 條替換規則，超過舊式單一查詢表 $64\text{ KB}$ 上限，`fontTools` 編譯器會自動將其升級為 32-bit 擴展查詢表（Extension Lookup），字型功能 $100\%$ 正常。
@@ -251,4 +267,4 @@ priority_words:
 3. **在 Word 中輸入多音詞（如「銀行」、「普通話」）沒有自動變音怎麼辦？**
    * 請在 Word 選取文字 ➔ 按 **`Ctrl + D`** 開啟字型設定視窗 ➔ 切換至 **「進階」** 分頁 ➔ 勾選 **「使用上下文替代字（Use Contextual Alternates）」** 並按「設為預設值」。
 4. **為什麼個別生僻字顯示成普通明體，而且上方完全沒有粵拼？**
-   * 代表該字超出《自由香港楷書》基礎字表且尚未加入組字清單。請在 `spm_custom_dict.yaml` 的 `compound_characters` 參照第 7.3 節加入該字的偏旁組合公式，再重新執行 `build_spm_jyutping.bat` 即可。
+   * 代表該字超出《自由香港楷書》基礎字表且尚未加入組字清單。請在 `spm_custom_dict.yaml` 的 `compound_characters` 參照第 7.3 節加入該字的偏旁組合公式，再重新建置字型即可。
