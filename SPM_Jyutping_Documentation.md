@@ -79,7 +79,7 @@
 | **《自由香港楷書》**<br>（`Free-HK-Kai_4700.ttf`） | **自由香港字型專案**<br>（Free Hong Kong Font Project，基於全字庫正楷體修訂） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 嚴格符合香港教育局《香港小學學習字詞表》字形寫法標準。<br>2. 收錄約 $4,762$ 個香港小學常用漢字，楷書筆畫清晰端正。<br>3. 採用 CC BY 4.0 授權，允許自由修改、拆解偏旁、嵌入雙色圖層並公開分發。 |
 | **Nunito Bold**<br>（`Nunito-Bold.ttf`） | **Google Fonts / Vernon Adams**<br>（開源無襯線圓體字型） | **SIL OFL 1.1**<br>（SIL 開源字型授權） | 1. 圓體字形線條均勻飽滿，縮小置於漢字上方時依然清晰易讀。<br>2. 採用單層小寫 **`a`** 與 **`g`**，完全貼合香港小學英文字母手寫教學規範，避免特殊教育需要（SEN）學生混淆字形。 |
 | **Rime 粵拼詞庫**<br>（`jyut6ping3.chars.dict.yaml` / `words.dict.yaml`） | **Rime 粵語拼音輸入法社群**<br>（`rime-cantonese` 開源專案） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 收錄逾 $27,000$ 個漢字標準粵拼讀音及海量現代港式中文與粵語詞頻數據。<br>2. 同時涵蓋書面語與地道粵語口語詞彙，為自動篩選高頻多音詞提供可靠的詞頻權重依據。 |
-| **fontTools**<br>（Python 字型處理函式庫） | **Google / Behdad Esfahbod 等開源社群** | **MIT License** | 1. 業界標準的 TrueType / OpenType 底層編譯工具。<br>2. 支援程式化寫入 `COLR`/`CPAL` 彩色向量圖層及編譯複雜的 `GSUB`（`calt`）上下文變音規則，確保跨平台穩定渲染。 |
+| **fontTools**（Python 字型處理函式庫） | **Google / Behdad Esfahbod 等開源社群** | **MIT License** | 1. 業界標準的 TrueType / OpenType 底層編譯工具。<br>2. 支援程式化寫入 `COLR`/`CPAL` 彩色向量圖層，以及 `GSUB`（`rclt`/`calt`）上下文變音與 `GDEF` 字形定義表，確保跨平台穩定渲染。 |
 | **Tailwind CSS**<br>（網頁測試工具介面框架） | **Tailwind Labs 開源專案** | **MIT License** | 輕量化且具備完善響應式設計能力，讓網頁測試與分層書寫工具在電腦及 iPhone／iPad 瀏覽器上均能流暢操作。 |
 
 ---
@@ -96,7 +96,9 @@
 4. **擴充多音詞庫上限至 $6,000$ 條**：
    * 完整涵蓋香港中小學與特殊教育科目名稱、$230+$ 條小學核心四字成語、香港特色詞彙與常用語及師生多音姓氏。
 5. **雲端線上測試與字型下載平台（GitHub Pages）**：
-   * 透過 VS Code 連接 GitHub 倉庫並啟用 GitHub Pages，提供全校共用網址 `https://wowuwoo-git.github.io/SchoolFont/`，老師與家長無需傳送大檔即可在電腦、iPhone 及 iPad 上直接試打並下載最新字型。
+   * 透過 VS Code 連接 GitHub 倉庫並啟用 GitHub Pages，提供全校共用網址 `https://wowuwoo-git.github.io/SchoolFont/`，老師與家長無需傳送大檔即可在電腦、iPhone 及 iPad 上直接試打並下載最新字型；網頁亦提供「切換只讀預覽」與漢字即時換色功能。
+6. **跨平台 iOS / CoreText 相容性優化（`< 64 KB` 精簡 `GSUB` + `rclt` + `GDEF`）**：
+   * 針對 Apple CoreText（iPhone／iPad 的 Safari、Chrome 及 Pages）對單一大型 `LookupType 7`（`ExtensionSubst`）查找表較嚴格的限制，將雙字詞依 `(輸入字, 目標字)` 合併為字形類別、三字以上詞組分段拆為多個小查找表，並同時註冊 `rclt` 與 `calt` 特徵及 `GDEF` 表。優化後 `GSUB` 體積由約 $201\text{ KB}$ 縮減至約 $53\text{ KB}$（低於 $64\text{ KB}$ 上限，完全免除 `ExtensionSubst` 包裝），確保 iPhone 與電腦端變音表現一致。
 
 ---
 
@@ -115,6 +117,7 @@
 * **`README.md`**：GitHub 倉庫首頁簡介與開源授權聲明。
 * **`.gitignore`**：Git 版本控制排除清單（自動排除超過 $50\text{ MB}$ 的離線 HTML 打包檔、`版本字型檔/`、`原始檔/` 及 Office 暫存檔）。
 * **`SPM_Jyutping_Documentation.md`**：本完整開發與使用說明文件。
+* **`work_logs/`**：每日開發工作紀錄資料夾（`README.md` 與 `YYYY-MM-DD.md`），持續記錄問題排查、建置數據與修改脈絡，方便 AI 與開發團隊讀取。
 
 ### 5.2 基礎開源素材檔
 * **`Free-HK-Kai_4700.ttf`**：《自由香港楷書》基礎字型（CC BY 4.0）。
@@ -260,8 +263,8 @@ priority_words:
 
 ## 11. 常見問題與疑難排解（FAQ）
 
-1. **建置時終端機顯示 `Contextual format 3 at <features>:8:1 overflowed` 警告，是否代表出錯？**
-   * **完全正常，並非錯誤**。因為收錄了 $6,000$ 條多音詞後產生逾 $7,000$ 條替換規則，超過舊式單一查詢表 $64\text{ KB}$ 上限，`fontTools` 編譯器會自動將其升級為 32-bit 擴展查詢表（Extension Lookup），字型功能 $100\%$ 正常。
+1. **建置時如果終端機顯示 `Contextual format 3 at <features>:8:1 overflowed` 警告代表什麼？**
+   * **目前正常建置已不會出現此警告**。早先版本因把數千條規則全部放入單一查詢表而超過 $64\text{ KB}$ 上限，導致編譯器轉為 32-bit `ExtensionSubst`（`LookupType 7`），進而使 Apple CoreText（iPhone 瀏覽器）略過變音。現已改為字形類別合併＋多表拆分＋`rclt`/`GDEF` 結構（`GSUB` 約 $53\text{ KB}$）；若未來大幅擴充詞庫而再次看到此警告，請檢查 `max_words` 或拆分規模以確保 iOS 端變音正常。
 2. **在 Word 中修改字型顏色時，為什麼中文字沒有變色？**
    * 請確認您安裝的是 **`v2.800` 或更新版本**。舊版（`v2.700` 及之前）將漢字固定為深炭灰調色盤索引 `0`；自 `v2.800` 起已改為 OpenType 前景色索引 `0xFFFF`，安裝新版並重啟 Word 後即可自由轉色。
 3. **在 Word 中輸入多音詞（如「銀行」、「普通話」）沒有自動變音怎麼辦？**

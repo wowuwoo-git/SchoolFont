@@ -3,12 +3,13 @@
 * **開發單位**：匡智紹邦晨輝學校（Hong Chi Shiu Pong Morninghope School）
 * **專案顧問**：校長石偉強博士、言語治療隊
 * **系統開發**：胡健新老師
+* **線上測試與下載網址**：<https://wowuwoo-git.github.io/SchoolFont/>
 
 ---
 
 ## 專案簡介
 
-本專案為專為特殊教育及初學粵語拼讀學生設計的開源雙色粵拼（Jyutping）TrueType OpenType 彩色字型系統。系統將香港教育局標準楷書與無聲調雙色粵拼融合（**聲母為暖陶磚紅 `#C47D63`、韻母為晴空天藍 `#1E9AD6`**），支援多音詞語、小學四字成語、香港中小學科目、香港特色詞彙及全校師生姓氏自動語境變音，並允許在 Microsoft Word、PowerPoint 及網頁中自由更改漢字顏色。
+本專案為專為特殊教育及初學粵語拼讀學生設計的開源雙色粵拼（Jyutping）TrueType OpenType 彩色字型系統。系統將香港教育局標準楷書與無聲調雙色粵拼融合（**聲母為暖陶磚紅 `#C47D63`、韻母為晴空天藍 `#1E9AD6`**），採用 OpenType `GSUB`（`rclt` / `calt`）與 `GDEF` 精簡編譯結構（`< 64 KB`），在 Windows（Word／PowerPoint／Chrome）與 Apple 平台（iPhone／iPad／Mac 瀏覽器及 Pages）均支援多音詞語、小學四字成語、香港中小學科目、香港特色詞彙及全校師生姓氏自動語境變音，並透過 `COLR` `0xFFFF` 前景色支援自由更改漢字顏色。
 
 ### 三層分層書寫字型（v2.800）
 1. **SPM粵拼實心（`SPMJyutping_Solid_v2.800.ttf`）**：保留完整楷書筆畫，適合課文閱讀與認字卡。
@@ -27,4 +28,9 @@
   * **Rime 粵拼詞庫**（`rime-cantonese`）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
   * **fontTools** & **Tailwind CSS**：MIT License。
 
-詳細開發架構與維護教學請參閱 [`SPM_Jyutping_Documentation.md`](./SPM_Jyutping_Documentation.md)。
+## 相關文件與工作紀錄
+
+* 完整技術說明書：[`SPM_Jyutping_Documentation.md`](./SPM_Jyutping_Documentation.md)
+* 日常維護與發布操作手冊：[`SPM_Operation_Manual.md`](./SPM_Operation_Manual.md)
+* 專案開發規則：[`GEMINI.md`](./GEMINI.md)
+* 每日開發工作紀錄：[`work_logs/README.md`](./work_logs/README.md)

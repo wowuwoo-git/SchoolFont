@@ -29,6 +29,7 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
 - `index.html`：GitHub Pages 線上測試與最新 `.ttf` 下載首頁。
 - `SPM_Jyutping_Tool.html`：本機網頁測試工具，同時作為 iOS 離線打包的 `template_html`。
 - `SPM_Jyutping_Documentation.md`、`SPM_Operation_Manual.md`、`README.md`：專案技術說明書與操作手冊。
+- `work_logs/`：每日開發工作紀錄資料夾（`README.md` 與 `YYYY-MM-DD.md`），記錄排查過程、建置數據與後續備忘，供 AI 助手接續工作時優先讀取。
 - `SPM粵拼文字測試.docx`：Word 字型實測文件。
 
 ### 1.4 建置產出與 `.gitignore` 排除項目
@@ -76,10 +77,11 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
    - `split_jyutping()` 去除 `[1-6]` 聲調後，依長度降序匹配 `ONSETS`（19 個聲母）拆出 `(onset, rime)`。
    - `CPAL` v0 建立 3 個調色盤項目：索引 `0`（漢字預設色）、索引 `1`（聲母色 `onset`）、索引 `2`（韻母色 `rime`）。
    - `COLR` v0 底層漢字使用 OpenType 保留前景色索引 **`0xFFFF`**（讓使用者在 Word / PowerPoint / 網頁自由更改文字顏色而不影響上方雙色粵拼）；上方粵拼以 `pinyin_scale * (cjk_upem / latin_upem)` 縮放、置中對齊漢字外框並放置於 `pinyin_y_offset`，以 `ly_o_{onset}_{x}`（colorID `1`）與 `ly_r_{rime}_{x}`（colorID `2`）共用圖層字形。
-5. **OpenType `calt` 上下文多音規則**：
+5. **OpenType `rclt` / `calt` 上下文多音規則與 `GDEF`（CoreText 相容架構）**：
    - 依詞長由長至短排序 `word_map` 確保長詞優先；僅在詞中字元讀音不同於 `char_map` 預設時建立變體字形 `jp_{code:04X}_{onset}_{rime}`。
-   - 產生 `sub {prefix} {base}' {suffix} by {target};` 規則寫入 `lookup spm_calt_rules` / `feature calt`（涵蓋 `DFLT`、`latn`、`hani` 及 `ZHH`/`ZHT`/`ZHS`）。
-   - 編譯時若終端機出現 `Contextual format 3 at <features>:8:1 overflowed` 警告屬正常現象（`fontTools` 會自動升級為 32-bit Extension Lookup）。
+   - **防止 64 KB 溢出與 `LookupType 7`（`ExtensionSubst`）策略**：`3` 字以上詞組依詞長與詞組邊界拆分為多個獨立 lookup（每組不超過 `250` 條）；`2` 字詞依 `(輸入字, 目標字)` 合併為字形類別 `[...]` 並放入 `spm_w2`（且第 2 字回溯規則置於第 1 字前瞻規則之前以維持詞組優先權）。
+   - 將所有 lookups 同時註冊於 **`rclt`** 與 **`calt`**（涵蓋 `DFLT`、`latn`、`hani` 及 `ZHH`/`ZHT`/`ZHS`），並一併寫入 **`GDEF`**（`GlyphClassDef`）表，使整張 `GSUB` 維持在 **64 KB 以內**（目前約 `53 KB`）、**不產生 `LookupType 7` 擴展包裝**，確保 Apple CoreText（iOS Safari / Chrome / Pages）與 Windows HarfBuzz 皆能正常觸發變音。
+   - 若未來大幅擴增詞庫導致建置終端機再次出現 `Contextual format 3 ... overflowed` 警告，代表 `GSUB` 超出 64 KB，須檢視拆分／合併策略以免影響 iOS 變音。
 6. **版本中繼資料與離線打包**：
    - 寫入 `head.fontRevision`、`name` 表（含英文名與 `0x0C04`／`0x0404` 繁中名稱、版本與建置時間戳）及補齊 `vmtx`。
    - 三套字型完成後，`build_standalone_iphone_html()` 將其 Base64 內嵌至 `SPM_Jyutping_Tool.html` 產出離線版 HTML。
@@ -115,3 +117,4 @@ TrueType / OpenType 單一字型檔案硬性上限為 **65,535 個 glyphs**。�
   2. 重新建置並檢查終端機 `Final glyphs count` 是否遠低於 `65535`。
   3. 將舊版 `.ttf` 移入 `版本字型檔/`，並同步更新 `index.html`、`README.md` 中的下載檔名與版本顯示。
   4. Windows 覆蓋安裝前須關閉所有 Word / PowerPoint / 瀏覽器，建議先執行 `徹底清除所有戶口SPM字體工具.bat` 後再「為所有使用者安裝」新版字型。
+- **每日開發紀錄（`work_logs/`）**：每次完成問題排查、程式調整或建置發布後，請讀取並在 `work_logs/YYYY-MM-DD.md` 記錄當天工作與驗證結果，並視需要更新 `work_logs/README.md` 索引。
