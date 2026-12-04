@@ -1611,7 +1611,6 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
         glyf[gname] = new_glyph
 
     colr_layers = {}
-    calt_lines = []
     created_variants = {}
     fea_rules = [
         "languagesystem DFLT dflt;",
@@ -1724,21 +1723,72 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
             )
 
     # --------------------------------------------------------------------------
-    # 4. 生成多音詞彙上下文替換 (calt) 規則
+    # 4. 生成多音詞彙上下文替換 (rclt / calt) 規則
+    #    註：將雙字詞依 (輸入字, 目標字) 合併為字形類別並依詞長分段拆分為多個獨立
+    #    Lookup，確保整張 GSUB 表維持在 64 KB 以內、不產生 LookupType 7 擴展包裝，
+    #    以相容 Apple CoreText (iOS Safari / Chrome / Pages)。
     # --------------------------------------------------------------------------
-    print("Compiling OpenType calt rules...")
+    print("Compiling OpenType rclt/calt rules...")
+    words_by_len = {}
     for word, jps in sorted(word_map.items(), key=lambda x: len(x[0]), reverse=True):
         if all(ord(c) in cmap for c in word):
             base_seq = [cmap[ord(c)] for c in word]
             target_seq = [
                 get_or_create_variant_glyph(c, j) for c, j in zip(word, jps)
             ]
-            for idx in range(len(word)):
-                if base_seq[idx] != target_seq[idx]:
-                    prefix = " ".join(target_seq[:idx])
-                    suffix = " ".join(base_seq[idx + 1 :])
-                    rule = f"sub {prefix} {base_seq[idx]}' {suffix} by {target_seq[idx]};".strip()
-                    calt_lines.append(rule)
+            words_by_len.setdefault(len(word), []).append((base_seq, target_seq))
+
+    fea_lookups = []
+    gdef_glyphs = set()
+    for wlen in sorted(words_by_len.keys(), reverse=True):
+        entries = words_by_len[wlen]
+        if wlen == 2:
+            w2_idx0 = {}
+            w2_idx1 = {}
+            for base_seq, target_seq in entries:
+                b0, b1 = base_seq
+                t0, t1 = target_seq
+                if b0 != t0:
+                    w2_idx0.setdefault((b0, t0), set()).add(b1)
+                    gdef_glyphs.update((b0, b1, t0))
+                if b1 != t1:
+                    w2_idx1.setdefault((b1, t1), set()).add(t0)
+                    gdef_glyphs.update((t0, b1, t1))
+            w2_lines = []
+            # 將第 2 字規則置於第 1 字規則前，保留由左至右掃描時的詞組優先權
+            for (inp, target), bts in w2_idx1.items():
+                bt_list = sorted(bts)
+                bt_str = "[" + " ".join(bt_list) + "]" if len(bt_list) > 1 else bt_list[0]
+                w2_lines.append(f"sub {bt_str} {inp}' by {target};")
+            for (inp, target), las in w2_idx0.items():
+                la_list = sorted(las)
+                la_str = "[" + " ".join(la_list) + "]" if len(la_list) > 1 else la_list[0]
+                w2_lines.append(f"sub {inp}' {la_str} by {target};")
+            if w2_lines:
+                fea_lookups.append(("spm_w2", w2_lines))
+        else:
+            chunk_lines = []
+            chunk_idx = 0
+            for base_seq, target_seq in entries:
+                word_rules = []
+                for idx in range(len(base_seq)):
+                    if base_seq[idx] != target_seq[idx]:
+                        prefix = " ".join(target_seq[:idx])
+                        suffix = " ".join(base_seq[idx + 1 :])
+                        rule = f"sub {prefix} {base_seq[idx]}' {suffix} by {target_seq[idx]};".strip()
+                        word_rules.append(rule)
+                        gdef_glyphs.update(target_seq[:idx])
+                        gdef_glyphs.add(base_seq[idx])
+                        gdef_glyphs.add(target_seq[idx])
+                        gdef_glyphs.update(base_seq[idx + 1 :])
+                if word_rules:
+                    if chunk_lines and len(chunk_lines) + len(word_rules) > 250:
+                        fea_lookups.append((f"spm_w{wlen}_{chunk_idx}", chunk_lines))
+                        chunk_lines = []
+                        chunk_idx += 1
+                    chunk_lines.extend(word_rules)
+            if chunk_lines:
+                fea_lookups.append((f"spm_w{wlen}_{chunk_idx}", chunk_lines))
 
     total_glyphs = len(cjk_font.getGlyphOrder())
     usage_pct = (total_glyphs / 65535.0) * 100.0
@@ -1769,12 +1819,22 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
     }
     cjk_font["COLR"] = colr
 
-    fea_script = (
-        "\n".join(fea_rules)
-        + "\nlookup spm_calt_rules {\n"
-        + "\n".join(calt_lines)
-        + "\n} spm_calt_rules;\nfeature calt {\n  lookup spm_calt_rules;\n} calt;\n"
-    )
+    fea_parts = list(fea_rules)
+    if gdef_glyphs:
+        fea_parts.append("table GDEF {")
+        fea_parts.append("  GlyphClassDef [" + " ".join(sorted(gdef_glyphs)) + "], , , ;")
+        fea_parts.append("} GDEF;")
+    for lk_name, lk_lines in fea_lookups:
+        fea_parts.append(f"lookup {lk_name} {{")
+        fea_parts.extend(lk_lines)
+        fea_parts.append(f"}} {lk_name};")
+    for feat_tag in ("rclt", "calt"):
+        fea_parts.append(f"feature {feat_tag} {{")
+        for lk_name, _ in fea_lookups:
+            fea_parts.append(f"  lookup {lk_name};")
+        fea_parts.append(f"}} {feat_tag};")
+
+    fea_script = "\n".join(fea_parts) + "\n"
     addOpenTypeFeaturesFromString(cjk_font, fea_script)
 
     # 自動寫入設定檔版本號與建置時間戳記至字型 head / name 表
