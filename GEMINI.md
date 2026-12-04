@@ -118,3 +118,11 @@ TrueType / OpenType 單一字型檔案硬性上限為 **65,535 個 glyphs**。�
   3. 將舊版 `.ttf` 移入 `版本字型檔/`，並同步更新 `index.html`、`README.md` 中的下載檔名與版本顯示。
   4. Windows 覆蓋安裝前須關閉所有 Word / PowerPoint / 瀏覽器，建議先執行 `徹底清除所有戶口SPM字體工具.bat` 後再「為所有使用者安裝」新版字型。
 - **每日開發紀錄（`work_logs/`）**：每次完成問題排查、程式調整或建置發布後，請讀取並在 `work_logs/YYYY-MM-DD.md` 記錄當天工作與驗證結果，並視需要更新 `work_logs/README.md` 索引。
+
+---
+
+## 5. AI 助手自動化工作規範（必遵守）
+
+1. **重建字體前確認版本號**：每當需要重新執行 `build_spm_jyutping.py` 建立字型時，必須先讀取 `spm_config.yaml` 的 `project.version`，**明確告知使用者目前版本號（例如 `2.800`）並詢問是否需要更新版本號**；若更新版本號，須依第 4 節同步處理舊版封存與網頁／文件版號。
+2. **自動檢查並更新各 `.md` 文件**：每次完成程式修改、設定調整、版本升級或新功能／新行為導入後，自動檢查並更新相關 `.md` 文件（`GEMINI.md`、`README.md`、`SPM_Jyutping_Documentation.md`、`SPM_Operation_Manual.md`），避免文件與實際實作脫節。
+3. **自動建立與維護 `work_logs/`**：接手任務時先讀取 `work_logs/README.md` 與最新日誌；每次完成工作後自動建立或更新當日的 `work_logs/YYYY-MM-DD.md` 並維持 `work_logs/README.md` 索引最新。
