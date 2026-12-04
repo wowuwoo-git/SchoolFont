@@ -1,0 +1,30 @@
+# SPM粵拼（雙色無聲調）字型系統與分層書寫工具（v2.800）
+
+* **開發單位**：匡智紹邦晨輝學校（Hong Chi Shiu Pong Morninghope School）
+* **專案顧問**：校長石偉強博士、言語治療隊
+* **系統開發**：胡健新老師
+
+---
+
+## 專案簡介
+
+本專案為專為特殊教育及初學粵語拼讀學生設計的開源雙色粵拼（Jyutping）TrueType OpenType 彩色字型系統。系統將香港教育局標準楷書與無聲調雙色粵拼融合（**聲母為暖陶磚紅 `#C47D63`、韻母為晴空天藍 `#1E9AD6`**），支援多音詞語、小學四字成語、香港中小學科目、香港特色詞彙及全校師生姓氏自動語境變音，並允許在 Microsoft Word、PowerPoint 及網頁中自由更改漢字顏色。
+
+### 三層分層書寫字型（v2.800）
+1. **SPM粵拼實心（`SPMJyutping_Solid_v2.800.ttf`）**：保留完整楷書筆畫，適合課文閱讀與認字卡。
+2. **SPM粵拼虛線（`SPMJyutping_Dotted_v2.800.ttf`）**：提取筆畫正中央單線虛線，適合學生沿線描寫筆順。
+3. **SPM粵拼中空（`SPMJyutping_Hollow_v2.800.ttf`）**：保留外輪廓並向內掏空形成書寫軌道，訓練控筆能力。
+
+---
+
+## 教育標準與開源授權聲明
+
+* **字形寫法**：遵循香港教育局《香港小學學習字詞表》，並透過 14 種標準漢字結構遞迴組字引擎（100% 採用小學常用字偏旁）補齊香港地名、成語及全校師生姓名用字。
+* **拼音規範**：採用香港語言學學會粵語拼音方案（LSHK Jyutping）並省略聲調數字以降低認知負荷。
+* **開源組件來源**：
+  * **《自由香港楷書》**（Free Hong Kong Font Project）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
+  * **Nunito Bold**（Google Fonts / Vernon Adams）：SIL 開源字型授權 1.1（SIL OFL 1.1）。
+  * **Rime 粵拼詞庫**（`rime-cantonese`）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
+  * **fontTools** & **Tailwind CSS**：MIT License。
+
+詳細開發架構與維護教學請參閱 [`SPM_Jyutping_Documentation.md`](./SPM_Jyutping_Documentation.md)。

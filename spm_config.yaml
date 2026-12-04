@@ -1,0 +1,47 @@
+# ==============================================================================
+# SPM粵拼（雙色無聲調）字型外觀、色彩與排版設定檔 (spm_config.yaml)
+# 開發單位：匡智紹邦晨輝學校
+# 說明：修改本檔案的版本號、顏色或參數後，直接雙擊 build_spm_jyutping.bat 即可生效，
+#       完全無需開啟或修改 build_spm_jyutping.py 程式碼。
+# ==============================================================================
+
+project:
+  version: "2.800"            # 版本號（自動套用至字型檔名 _v2.800.ttf、字型版本資訊及網頁顯示）
+
+files:
+  base_cjk_font: "Free-HK-Kai_4700.ttf"
+  base_latin_font: "Nunito-Bold.ttf"
+  output_solid_prefix: "SPMJyutping_Solid"
+  output_dotted_prefix: "SPMJyutping_Dotted"
+  output_hollow_prefix: "SPMJyutping_Hollow"
+  template_html: "SPM_Jyutping_Tool.html"
+  output_iphone_prefix: "SPM_Jyutping_iOS_Offline"
+
+font_names:
+  solid_en: "SPMJyutpingSolid"
+  solid_zh: "SPM粵拼實心"
+  dotted_en: "SPMJyutpingDotted"
+  dotted_zh: "SPM粵拼虛線"
+  hollow_en: "SPMJyutpingHollow"
+  hollow_zh: "SPM粵拼中空"
+
+colors:
+  # 支援 #RRGGBB 或 #RRGGBBAA 十六進位色碼
+  onset: "#C47D63"            # 聲母顏色（暖陶磚紅）
+  rime: "#1E9AD6"             # 韻母顏色（晴空天藍）
+  hanzi_solid: "#232323"      # 實心字筆畫顏色（深炭灰）
+  hanzi_dotted: "#526680"     # 虛線字筆畫顏色（清晰灰藍，方便沿線描寫且不遮蓋筆跡）
+  hanzi_hollow: "#475569"     # 中空字軌道邊線顏色（石板灰）
+
+typography:
+  max_words: 6000             # 最多收錄多音詞與四字成語數量（總字形約 12,400 個，遠低於 65,535 上限）
+  pinyin_scale: 0.34          # 上方粵拼字母相對於漢字的縮放比例
+  pinyin_y_offset: 870        # 上方粵拼字母的垂直基準高度
+  line_ascender: 1350         # 字型上行高度（預留充足空間顯示上方粵拼，避免裁切）
+  onset_rime_gap: 20          # 聲母與韻母之間的水平間距
+
+stroke_styles:
+  dotted_dash_len: 42.0       # 虛線每一段線條的長度
+  dotted_gap_len: 34.0        # 虛線段與段之間的空白長度
+  dotted_half_width: 14.0     # 虛線筆畫粗細的一半（總寬度 = 28）
+  hollow_wall_thickness: 20.0 # 中空軌道邊線厚度

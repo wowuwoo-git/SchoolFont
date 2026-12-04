@@ -1,0 +1,1734 @@
+# ==============================================================================
+# SPM粵拼（雙色無聲調）自訂字詞、多音規則與標準結構組字清單 (spm_custom_dict.yaml)
+# 開發單位：匡智紹邦晨輝學校
+# 說明：
+#   1. 日後新增多音詞、小學四字成語、中小學科目、師生姓氏、單字預設讀音或缺字拼合公式時，
+#      只需用記事本開啟本檔案新增一行，再雙擊 build_spm_jyutping.bat 即可。
+#   2. 所有偏旁提取來源字 100% 選自香港小學常用字表（Free-HK-Kai_4700.ttf）。
+#   3. 已完整核對並收錄全校學生姓名全部 405 個不重複單字及香港中小學全部科目名稱。
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. 單字預設讀音覆蓋 (default_char_overrides)
+#    設計原則：「開放式隨處出現的讀音」設為單字預設；「少數固定詞組」放入下方 priority_words
+# ------------------------------------------------------------------------------
+default_char_overrides:
+  # 多音姓氏預設（人名組合無限，設為姓氏讀音；少數非姓氏固定詞語由詞庫規則自動切換）
+  區: au1
+  曾: zang1
+  仇: kau4
+
+  # 教學與工作紙高頻指示用字
+  圈: hyun1
+  校: haau6
+  讀: duk6
+  句: geoi3
+  請: cing2
+  正: zing3
+  成: sing4
+  平: ping4
+  強: koeng4
+  更: gang3
+  可: ho2
+  地: dei6
+  內: noi6
+  石: sek6
+  紅: hung4
+  青: cing1
+  命: ming6
+  吃: hek3
+  沒: mut6
+  只: zi2
+  孫: syun1
+  湯: tong1
+  折: zit3
+  着: zoek6
+
+  # 香港地名與生活常用預設
+  涌: cung1
+  蚊: man1
+  咭: kaat1
+  嘟: dut1
+  鰂: zak1
+  硤: gip3
+  磡: ham3
+  鱲: laap6
+  邨: cyun1
+  筲: saau1
+  脷: lei6
+
+  # 全校師生姓名常見字表外用字預設（405 字完整覆蓋）
+  峰: fung1
+  煒: wai5
+  煜: juk1
+  燁: jip6
+  炫: jyun6
+  梓: zi2
+  樺: waa4
+  楠: naam4
+  榕: jung4
+  皓: hou6
+  昊: hou6
+  晞: hei1
+  曦: hei1
+  昕: jan1
+  暄: hyun1
+  琳: lam4
+  琪: kei4
+  瑋: wai5
+  璇: syun4
+  瑜: jyu4
+  瑤: jiu4
+  琛: sam1
+  彤: tung4
+  懿: ji3
+  婷: ting4
+  妍: jin4
+  雯: man4
+  霖: lam4
+  霆: ting4
+  霏: fei1
+  泓: wang4
+  浚: zeon3
+  淳: seon4
+  瀚: hon6
+  銘: ming5
+  鈞: gwan1
+  鈺: juk6
+  恒: hang4
+  奐: wun6
+  丞: sing4
+  芯: sam1
+  玥: jyut6
+  妤: jyu4
+  沚: zi2
+  枘: jeoi6
+  杰: git6
+  祉: zi2
+  伽: gaa1
+  桀: git6
+  鎧: hoi2
+  鍇: kaai2
+  翱: ngou4
+  斐: fei2
+  姍: saan1
+  灝: hou6
+  熹: hei1
+  暘: joeng4
+  焯: coek3
+  楣: mei4
+  勛: fan1
+  襄: soeng1
+  鄯: sin6
+  愷: hoi2
+  珈: gaa1
+  淥: luk6
+  葆: bou2
+  潁: wing6
+  烔: tung4
+  潼: tung4
+  瓏: lung4
+  貽: ji4
+  𣘼: kiu4
+  萱: hyun1
+  菁: zing1
+  瑚: wu4
+  姬: gei1
+  錡: kei4
+  玟: man4
+  泗: si3
+  咏: wing6
+  琼: king4
+  衛: wai6
+
+  # 三疊字、四疊字與進階成語補全字預設
+  淼: miu5
+  焱: jim6
+  鑫: jam1
+  垚: jiu4
+  犇: ban1
+  燚: jik6
+  朤: long5
+  醍: tai4
+  醐: wu4
+  犄: gei1
+  旮: gaa1
+  旯: laa1
+  殄: tin5
+  饕: tou1
+  餮: tit3
+  囹: ling4
+  圄: jyu5
+
+  # 小學四字成語字表外用字預設
+  膾: kui2
+  栩: heoi2
+  釜: fu2
+  紊: man6
+  岌: ngap1
+  揠: aat3
+  黔: kim4
+  螳: tong4
+  曇: taam4
+  濡: jyu4
+  賅: goi1
+  繆: mau4
+  孜: zi1
+  鍥: kit3
+  夸: kwaa1
+  媧: wo1
+  竽: jyu4
+  轅: jyun4
+  轍: cit3
+  櫝: duk6
+  邯: hon4
+  鄲: daan1
+  杞: gei2
+  鵰: diu1
+  砸: zaap6
+  杵: cyu5
+  顰: pan4
+
+  # Rime 字母排序陷阱高頻字
+  都: dou1
+  期: kei4
+  奇: kei4
+  其: kei4
+  若: joek6
+  宿: suk1
+  尺: cek3
+
+  # 其他日常高頻多音字預設
+  說: syut3
+  喜: hei2
+  要: jiu3
+  幾: gei2
+  看: hon3
+  度: dou6
+  落: lok6
+  會: wui5
+  給: kap1
+  勝: sing3
+  露: lou6
+  教: gaau3
+  切: cit3
+  重: cung5
+  長: coeng4
+  樂: lok6
+  傳: cyun4
+  數: sou3
+  覺: gok3
+  便: bin6
+  參: caam1
+  差: caa1
+  朝: ziu1
+  調: tiu4
+  量: loeng6
+  省: saang2
+  供: gung1
+  當: dong1
+  相: soeng1
+  處: cyu3
+  難: naan4
+  假: gaa2
+  降: gong3
+  散: saan3
+  著: zoek3
+  盛: sing6
+  挑: tiu1
+  背: bui3
+  率: seot1
+  彈: taan4
+  塞: sak1
+  泊: paak3
+  解: gaai2
+  藏: cong4
+  稱: cing1
+  劃: waak6
+  仔: zai2
+  呢: ne1
+  下: haa6
+  淨: zing6
+
+# ------------------------------------------------------------------------------
+# 2. 粵語口語字與補缺字保底讀音表 (fallback_canto_jp)
+#    防止單字表未收錄擴展區漢字或香港地名／人名／成語缺字時漏標粵拼
+# ------------------------------------------------------------------------------
+fallback_canto_jp:
+  喺: hai2
+  嘅: ge3
+  咗: zo2
+  啲: di1
+  嘢: je5
+  㗎: gaa3
+  𠲖: ji1
+  嚟: lai4
+  咩: me1
+  咁: gam3
+  嘞: laak3
+  喇: laa3
+  喎: wo3
+  啩: gwaa3
+  啵: bo3
+  喂: wai3
+  睇: tai2
+  瞓: fan3
+  諗: nam2
+  搵: wan2
+  掟: deng3
+  抌: dam2
+  攞: lo2
+  拎: ling1
+  撳: gam6
+  唔: m4
+  冇: mou5
+  佢: keoi5
+  哋: dei6
+  嗰: go2
+  咪: mai5
+  乜: mat1
+  咋: zaa3
+  嘛: maa3
+  啦: laa1
+  呀: aa3
+  哦: o5
+  呵: ho2
+  咖: gaa3
+  埗: bou2
+  邨: cyun1
+  鰂: zak1
+  硤: gip3
+  磡: ham3
+  鱲: laap6
+  筲: saau1
+  脷: lei6
+  咭: kaat1
+  嘟: dut1
+  撻: taat1
+  戟: gik1
+  糍: ci4
+  缽: but3
+  砵: but3
+  醮: ziu3
+  峰: fung1
+  煒: wai5
+  煜: juk1
+  燁: jip6
+  炫: jyun6
+  梓: zi2
+  樺: waa4
+  楠: naam4
+  榕: jung4
+  皓: hou6
+  昊: hou6
+  晞: hei1
+  曦: hei1
+  昕: jan1
+  暄: hyun1
+  琳: lam4
+  琪: kei4
+  瑋: wai5
+  璇: syun4
+  瑜: jyu4
+  瑤: jiu4
+  琛: sam1
+  彤: tung4
+  懿: ji3
+  婷: ting4
+  妍: jin4
+  雯: man4
+  霖: lam4
+  霆: ting4
+  霏: fei1
+  泓: wang4
+  浚: zeon3
+  淳: seon4
+  瀚: hon6
+  銘: ming5
+  鈞: gwan1
+  鈺: juk6
+  恒: hang4
+  奐: wun6
+  丞: sing4
+  芯: sam1
+  玥: jyut6
+  妤: jyu4
+  沚: zi2
+  枘: jeoi6
+  杰: git6
+  祉: zi2
+  伽: gaa1
+  桀: git6
+  鎧: hoi2
+  鍇: kaai2
+  翱: ngou4
+  斐: fei2
+  姍: saan1
+  灝: hou6
+  熹: hei1
+  暘: joeng4
+  焯: coek3
+  楣: mei4
+  勛: fan1
+  襄: soeng1
+  鄯: sin6
+  愷: hoi2
+  珈: gaa1
+  淥: luk6
+  葆: bou2
+  潁: wing6
+  烔: tung4
+  潼: tung4
+  瓏: lung4
+  貽: ji4
+  𣘼: kiu4
+  萱: hyun1
+  菁: zing1
+  瑚: wu4
+  姬: gei1
+  錡: kei4
+  玟: man4
+  泗: si3
+  咏: wing6
+  琼: king4
+  衛: wai6
+  淼: miu5
+  焱: jim6
+  鑫: jam1
+  垚: jiu4
+  犇: ban1
+  燚: jik6
+  朤: long5
+  醍: tai4
+  醐: wu4
+  犄: gei1
+  旮: gaa1
+  旯: laa1
+  殄: tin5
+  饕: tou1
+  餮: tit3
+  囹: ling4
+  圄: jyu5
+  膾: kui2
+  栩: heoi2
+  釜: fu2
+  紊: man6
+  岌: ngap1
+  揠: aat3
+  黔: kim4
+  螳: tong4
+  曇: taam4
+  濡: jyu4
+  賅: goi1
+  繆: mau4
+  孜: zi1
+  鍥: kit3
+  夸: kwaa1
+  媧: wo1
+  竽: jyu4
+  轅: jyun4
+  轍: cit3
+  櫝: duk6
+  邯: hon4
+  鄲: daan1
+  杞: gei2
+  鵰: diu1
+  砸: zaap6
+  杵: cyu5
+  顰: pan4
+
+# ------------------------------------------------------------------------------
+# 3. 置頂多音詞彙與變音規則 (priority_words)
+#    支援兩種寫法：
+#      綠在區區: [luk6, zoi6, keoi1, keoi1]
+#      或直接空格分隔：綠在區區: luk6 zoi6 keoi1 keoi1
+# ------------------------------------------------------------------------------
+priority_words:
+  # ============================================================================
+  # (A) 香港中小學及特殊教育科目名稱多音規則
+  # ============================================================================
+  普通話: [pou2, tung1, waa2]
+  應用: [jing3, jung6]
+  應用學習: [jing3, jung6, hok6, zaap6]
+  企會財: [kei5, wui6, coi4]
+  社會: [se5, wui2]
+  綜合: [zung3, hap6]
+  主任: [zyu2, jam6]
+  尼泊爾: [nei4, bok6, ji5]
+  感知肌能: [gam2, zi1, gei1, nang4]
+  社群適應: [se5, kwan4, sik1, jing3]
+  生涯規劃: [saang1, ngaai4, kwai1, waak6]
+
+  # ============================================================================
+  # (B) 香港常見及特色詞彙：環保社區、公共服務、交通與地標
+  # ============================================================================
+  綠在區區: [luk6, zoi6, keoi1, keoi1]
+  區區: [keoi1, keoi1]
+  地區: [dei6, keoi1]
+  社區: [se5, keoi1]
+  區域: [keoi1, wik6]
+  區分: [keoi1, fan1]
+  區別: [keoi1, bit6]
+  區議會: [keoi1, ji5, wui6]
+  社區會堂: [se5, keoi1, wui6, tong4]
+  社區中心: [se5, keoi1, zung1, sam1]
+  校區: [haau6, keoi1]
+  市區: [si5, keoi1]
+  郊區: [gaau1, keoi1]
+  禁區: [gam3, keoi1]
+  特區: [dak6, keoi1]
+  景區: [ging2, keoi1]
+  災區: [zoi1, keoi1]
+  山區: [saan1, keoi1]
+  住宅區: [zyu6, zaak6, keoi1]
+  商業區: [soeng1, jip6, keoi1]
+  工業區: [gung1, jip6, keoi1]
+  遊樂區: [jau4, lok6, keoi1]
+  休息區: [jau1, sik1, keoi1]
+  辦公區: [baan6, gung1, keoi1]
+  中西區: [zung1, sai1, keoi1]
+  灣仔區: [waan1, zai2, keoi1]
+  東區: [dung1, keoi1]
+  南區: [naam4, keoi1]
+  油尖旺區: [jau4, zim1, wong6, keoi1]
+  深水埗區: [sam1, seoi2, bou2, keoi1]
+  九龍城區: [gau2, lung4, sing4, keoi1]
+  黃大仙區: [wong4, daai6, sin1, keoi1]
+  觀塘區: [gun1, tong4, keoi1]
+  葵青區: [kwai4, cing1, keoi1]
+  荃灣區: [cyun4, waan1, keoi1]
+  屯門區: [tyun4, mun4, keoi1]
+  元朗區: [jyun4, long5, keoi1]
+  北區: [bak1, keoi1]
+  大埔區: [daai6, bou3, keoi1]
+  沙田區: [saa1, tin4, keoi1]
+  西貢區: [sai1, gung3, keoi1]
+  離島區: [lei4, dou2, keoi1]
+
+  # 香港特有地名、港鐵站與地標
+  調景嶺: [diu6, ging2, leng5]
+  鰂魚涌: [zak1, jyu4, cung1]
+  東涌: [dung1, cung1]
+  葵涌: [kwai4, cung1]
+  洶涌: [hung1, jung2]
+  將軍澳: [zoeng1, gwan1, ou3]
+  石硤尾: [sek6, gip3, mei5]
+  紅磡: [hung4, ham3]
+  赤鱲角: [cek3, laap6, gok3]
+  杏花邨: [hang6, faa1, cyun1]
+  筲箕灣: [saau1, gei1, waan1]
+  鴨脷洲: [aap3, lei6, zau1]
+  香港仔: [hoeng1, gong2, zai2]
+  太平山頂: [taai3, ping4, saan1, deng2]
+  山頂: [saan1, deng2]
+  山頂纜車: [saan1, deng2, laam6, ce1]
+  海洋公園: [hoi2, joeng4, gung1, jyun2]
+  迪士尼樂園: [dik6, si6, nei4, lok6, jyun2]
+  公園: [gung1, jyun2]
+  花園: [faa1, jyun2]
+  動物園: [dung6, mat6, jyun2]
+  幼稚園: [jau3, zi6, jyun2]
+  天星小輪: [tin1, sing1, siu2, leon4]
+  灣仔會展: [waan1, zai2, wui6, zin2]
+
+  # 香港交通工具與公共機構
+  的士: [dik1, si2]
+  的士站: [dik1, si2, zaam6]
+  巴士: [baa1, si2]
+  巴士站: [baa1, si2, zaam6]
+  雙層巴士: [soeng1, cang4, baa1, si2]
+  校巴: [haau6, baa1]
+  小巴: [siu2, baa1]
+  八達通: [baat3, daat6, tung1]
+  嘟八達通: [dut1, baat3, daat6, tung1]
+  拍卡: [paak3, kaat1]
+  長者: [zoeng2, ze2]
+  長者中心: [zoeng2, ze2, zung1, sam1]
+  長者咭: [zoeng2, ze2, kaat1]
+  樂悠咭: [lok6, jau4, kaat1]
+  立法會: [lap6, faat3, wui6]
+  匡智會: [hong1, zi3, wui6]
+  運動會: [wan6, dung6, wui6]
+  家長會: [gaa1, zoeng2, wui6]
+  開會: [hoi1, wui2]
+  康文署: [hong1, man4, cyu5]
+  食環署: [sik6, waan4, cyu5]
+  民政事務處: [man4, zing3, si6, mou6, cyu3]
+  急症室: [gap1, zing3, sat1]
+  超級市場: [ciu1, kap1, si5, coeng4]
+  便利店: [bin6, lei6, dim3]
+  藥房: [joek6, fong2]
+  廚房: [cyu4, fong2]
+  睡房: [seoi6, fong2]
+  茶餐廳: [caa4, caan1, teng1]
+  餐廳: [caan1, teng1]
+  客廳: [haak3, teng1]
+  飯廳: [faan6, teng1]
+  宿舍: [suk1, se3]
+  教育: [gaau3, juk6]
+
+  # ============================================================================
+  # (C) 香港茶餐廳、點心與地道小食
+  # ============================================================================
+  西多士: [sai1, do1, si2]
+  多士: [do1, si2]
+  芝士: [zi1, si2]
+  士多: [si2, do1]
+  士多啤梨: [si2, do1, be1, lei2]
+  啤酒: [be1, zau2]
+  腸粉: [coeng2, fan2]
+  臘腸: [laap6, coeng2]
+  香腸: [hoeng1, coeng2]
+  魚蛋: [jyu2, daan2]
+  咖哩魚蛋: [gaa3, lei1, jyu2, daan2]
+  雞蛋: [gai1, daan2]
+  皮蛋: [pei4, daan2]
+  鹹蛋: [haam4, daan2]
+  雞蛋仔: [gai1, daan2, zai2]
+  格仔餅: [gaak3, zai2, beng2]
+  月餅: [jyut6, beng2]
+  餅乾: [beng2, gon1]
+  蛋撻: [daan6, taat1]
+  煲仔飯: [bou1, zai2, faan6]
+  車仔麵: [ce1, zai2, min6]
+  大排檔: [daai6, paai4, dong3]
+  菠蘿包: [bo1, lo4, baau1]
+  叉燒包: [caa1, siu1, baau1]
+  燒賣: [siu1, maai2]
+  蝦餃: [haa1, gaau2]
+  奶茶: [naai5, caa4]
+  凍檸茶: [dung3, ning2, caa4]
+  豆腐花: [dau6, fu6, faa1]
+  楊枝甘露: [joeng4, zi1, gam1, lou6]
+  芒果班戟: [mong1, gwo2, baan1, gik1]
+  糯米糍: [no6, mai5, ci4]
+  缽仔糕: [but3, zai2, gou1]
+  砵仔糕: [but3, zai2, gou1]
+
+  # ============================================================================
+  # (D) 香港學校日常、節日文化與趣味詞彙
+  # ============================================================================
+  筆袋: [bat1, doi2]
+  環保袋: [waan4, bou2, doi2]
+  膠袋: [gaau1, doi2]
+  飯盒: [faan6, hap2]
+  紙巾盒: [zi2, gan1, hap2]
+  排隊: [paai4, deoi2]
+  球隊: [kau4, deoi2]
+  醫生: [ji1, sang1]
+  先生: [sin1, sang1]
+  花生: [faa1, sang1]
+  幾多錢: [gei2, do1, cin2]
+  找錢: [zaau2, cin2]
+  逗利是: [dau6, lai6, si6]
+  利是: [lai6, si6]
+  年宵市場: [nin4, siu1, si5, coeng4]
+  太平清醮: [taai3, ping4, cing1, ziu3]
+  搶包山: [coeng2, baau1, saan1]
+  唔該: [m4, goi1]
+  多謝: [do1, ze6]
+  對唔住: [deoi3, m4, zyu6]
+  唔緊要: [m4, gan2, jiu3]
+  冇問題: [mou5, man6, tai4]
+  得閒: [dak1, haan4]
+  一撇一捺: [jat1, pit3, jat1, naat6]
+  醍醐灌頂: [tai4, wu4, gun3, deng2]
+  醍醐: [tai4, wu4]
+  犄角旮旯: [gei1, gok3, gaa1, laa1]
+  山旮旯: [saan1, gaa1, laa1]
+  旮旯: [gaa1, laa1]
+  饕餮: [tou1, tit3]
+  囹圄: [ling4, jyu5]
+
+  # ============================================================================
+  # (E) 香港小學常用四字成語（全涵蓋多音字、易讀錯字與經典寓言成語）
+  # ============================================================================
+  畫蛇添足: [waak6, se4, tim1, zuk1]
+  畫龍點睛: [waak6, lung4, dim2, zing1]
+  畫餅充飢: [waak6, beng2, cung1, gei1]
+  狐假虎威: [wu4, gaa2, fu2, wai1]
+  拔苗助長: [bat6, miu4, zo6, zoeng2]
+  揠苗助長: [aat3, miu4, zo6, zoeng2]
+  葉公好龍: [jip6, gung1, hou3, lung4]
+  對牛彈琴: [deoi3, ngau4, taan4, kam4]
+  自相矛盾: [zi6, soeng1, maau4, teon5]
+  守株待兔: [sau2, zyu1, doi6, tou3]
+  亡羊補牢: [mong4, joeng4, bou2, lou4]
+  掩耳盜鈴: [jim2, ji5, dou6, ling4]
+  井底之蛙: [zeng2, dai2, zi1, waa1]
+  刻舟求劍: [hak1, zau1, kau4, gim3]
+  盲人摸象: [maang4, jan4, mo2, zoeng6]
+  濫竽充數: [laam6, jyu4, cung1, sou3]
+  南轅北轍: [naam4, jyun4, bak1, cit3]
+  買櫝還珠: [maai5, duk6, waan4, zyu1]
+  鄭人買履: [zeng6, jan4, maai5, lei5]
+  削足適履: [soek3, zuk1, sik1, lei5]
+  邯鄲學步: [hon4, daan1, hok6, bou6]
+  東施效顰: [dung1, si1, haau6, pan4]
+  班門弄斧: [baan1, mun4, lung6, fu2]
+  杞人憂天: [gei2, jan4, jau1, tin1]
+  杯弓蛇影: [bui1, gung1, se4, jing2]
+  驚弓之鳥: [ging1, gung1, zi1, niu5]
+  塞翁失馬: [coi3, jung1, sat1, maa5]
+  朝三暮四: [ziu1, saam1, mou6, sei3]
+  愚公移山: [jyu4, gung1, ji4, saan1]
+  精衛填海: [zing1, wai6, tin4, hoi2]
+  夸父追日: [kwaa1, fu6, zeoi1, jat6]
+  女媧補天: [neoi5, wo1, bou2, tin1]
+  望梅止渴: [mong6, mui4, zi2, hot3]
+  指鹿為馬: [zi2, luk6, wai4, maa5]
+  胸有成竹: [hung1, jau5, sing4, zuk1]
+  黔驢技窮: [kim4, leoi4, gei6, kung4]
+  狡兔三窟: [gaau2, tou3, saam1, fat1]
+  螳臂擋車: [tong4, bei3, dong2, ce1]
+  聞雞起舞: [man4, gai1, hei2, mou5]
+  臥薪嘗膽: [ngo6, san1, soeng4, daam2]
+  負荊請罪: [fu6, ging1, cing2, zeoi6]
+  完璧歸趙: [jyun4, bik1, gwai1, ziu6]
+  破釜沉舟: [po3, fu2, cam4, zau1]
+  背水一戰: [bui3, seoi2, jat1, zin3]
+  調虎離山: [diu6, fu2, lei4, saan1]
+  紙上談兵: [zi2, soeng6, taam4, bing1]
+  草木皆兵: [cou2, muk6, gaai1, bing1]
+  四面楚歌: [sei3, min6, co2, go1]
+  三顧草廬: [saam1, gu3, cou2, lou4]
+  程門立雪: [cing4, mun4, lap6, syut3]
+  鑿壁偷光: [zok6, bik1, tau1, gwong1]
+  囊螢映雪: [nong4, jing4, jing2, syut3]
+  懸樑刺股: [jyun4, loeng4, ci3, gu2]
+  孔融讓梨: [hung2, jung4, joeng6, lei4]
+  曹沖稱象: [cou4, cung1, cing1, zoeng6]
+  鐵杵磨針: [tit3, cyu5, mo4, zam1]
+  投筆從戎: [tau4, bat1, cung4, jung4]
+  杯水車薪: [bui1, seoi2, ce1, san1]
+  教學相長: [gaau3, hok6, soeng1, zoeng2]
+  因材施教: [jan1, coi4, si1, gaau3]
+  有教無類: [jau5, gaau3, mou4, leoi6]
+  尊師重道: [zyun1, si1, zung6, dou6]
+  溫故知新: [wan1, gu3, zi1, san1]
+  不恥下問: [bat1, ci2, haa6, man6]
+  學而不厭: [hok6, ji4, bat1, jim3]
+  誨人不倦: [fui3, jan4, bat1, gyun6]
+  循循善誘: [ceon4, ceon4, sin6, jau5]
+  潛移默化: [cim4, ji4, mak6, faa3]
+  耳濡目染: [ji5, jyu4, muk6, jim5]
+  博大精深: [bok3, daai6, zing1, sam1]
+  才高八斗: [coi4, gou1, baat3, dau2]
+  學富五車: [hok6, fu3, ng5, ce1]
+  出口成章: [ceot1, hau2, sing4, zoeng1]
+  妙筆生花: [miu6, bat1, sang1, faa1]
+  詩情畫意: [si1, cing4, waa2, ji3]
+  琴棋書畫: [kam4, kei4, syu1, waa2]
+  廢寢忘餐: [fai3, cam2, mong4, caan1]
+  孜孜不倦: [zi1, zi1, bat1, gyun6]
+  鍥而不捨: [kit3, ji4, bat1, se2]
+  持之以恆: [ci4, zi1, ji5, hang4]
+  堅持不懈: [gin1, ci4, bat1, haai6]
+  水滴石穿: [seoi2, dik6, sek6, cyun1]
+  繩鋸木斷: [sing4, geoi3, muk6, dyun6]
+  笨鳥先飛: [ban6, niu5, sin1, fei1]
+  勤能補拙: [kan4, nang4, bou2, zyut3]
+  熟能生巧: [suk6, nang4, sang1, haau2]
+  半途而廢: [bun3, tou4, ji4, fai3]
+  一暴十寒: [jat1, buk6, sap6, hon4]
+  一目十行: [jat1, muk6, sap6, hong4]
+  一知半解: [jat1, zi1, bun3, gaai2]
+  不求甚解: [bat1, kau4, sam6, gaai2]
+  恍然大悟: [fong2, jin4, daai6, ng6]
+  茅塞頓開: [maau4, sak1, deon6, hoi1]
+  聚精會神: [zeoi6, zing1, wui6, san4]
+  專心致志: [zyun1, sam1, zi3, zi3]
+  目不轉睛: [muk6, bat1, zyun2, zing1]
+  手不釋卷: [sau2, bat1, sik1, gyun2]
+  言簡意賅: [jin4, gaan2, ji3, goi1]
+  膾炙人口: [kui2, zek3, jan4, hau2]
+  栩栩如生: [heoi2, heoi2, jyu4, sang1]
+  助人為樂: [zo6, jan4, wai4, lok6]
+  樂善好施: [lok6, sin6, hou3, si1]
+  樂極生悲: [lok6, gik6, sang1, bei1]
+  樂不可支: [lok6, bat1, ho2, zi1]
+  津津樂道: [zeon1, zeon1, lok6, dou6]
+  安居樂業: [on1, geoi1, lok6, jip6]
+  飲水思源: [jam2, seoi2, si1, jyun4]
+  禮尚往來: [lai5, soeng6, wong5, loi4]
+  彬彬有禮: [ban1, ban1, jau5, lai5]
+  和睦共處: [wo4, muk6, gung6, cyu2]
+  設身處地: [cit3, san1, cyu2, dei6]
+  處之泰然: [cyu2, zi1, taai3, jin4]
+  恰到好處: [hap1, dou3, hou2, cyu3]
+  格格不入: [gaak3, gaak3, bat1, jap6]
+  不相上下: [bat1, soeng1, soeng6, haa6]
+  息息相關: [sik1, sik1, soeng1, gwaan1]
+  守望相助: [sau2, mong6, soeng1, zo6]
+  刮目相看: [gwaat3, muk6, soeng1, hon3]
+  代代相傳: [doi6, doi6, soeng1, cyun4]
+  黑白相間: [hak1, baak6, soeng1, gaan3]
+  挑撥離間: [tiu2, but6, lei4, gaan3]
+  挑肥揀瘦: [tiu1, fei4, gaan2, sau3]
+  見義勇為: [gin3, ji6, jung5, wai4]
+  捨己為人: [se2, gei2, wai4, jan4]
+  奮不顧身: [fan5, bat1, gu3, san1]
+  勇往直前: [jung5, wong5, zik6, cin4]
+  路不拾遺: [lou6, bat1, sap6, wai4]
+  夜不閉戶: [je6, bat1, bai3, wu6]
+  大公無私: [daai6, gung1, mou4, si1]
+  鐵面無私: [tit3, min6, mou4, si1]
+  實事求是: [sat6, si6, kau4, si6]
+  精益求精: [zing1, jik1, kau4, zing1]
+  集思廣益: [zaap6, si1, gwong2, jik1]
+  眾志成城: [zung3, zi3, sing4, sing4]
+  同心協力: [tung4, sam1, hip3, lik6]
+  齊心合力: [cai4, sam1, hap6, lik6]
+  一視同仁: [jat1, si6, tung4, jan4]
+  成人之美: [sing4, jan4, zi1, mei5]
+  雪中送炭: [syut3, zung1, sung3, taan3]
+  錦上添花: [gam2, soeng6, tim1, faa1]
+  落井下石: [lok6, zeng2, haa6, sek6]
+  斤斤計較: [gan1, gan1, gai3, gaau3]
+  盛氣凌人: [sing6, hei3, ling4, jan4]
+  拍手稱快: [paak3, sau2, cing1, faai3]
+  稱心如意: [can3, sam1, jyu4, ji3]
+  淡泊明志: [daam6, bok6, ming4, zi3]
+  省吃儉用: [saang2, hek3, gim2, jung6]
+  豐衣足食: [fung1, ji1, zuk1, sik6]
+  風調雨順: [fung1, tiu4, jyu5, seon6]
+  風和日麗: [fung1, wo4, jat6, lai6]
+  風平浪靜: [fung1, ping4, long6, zing6]
+  風雨同舟: [fung1, jyu5, tung4, zau1]
+  雷厲風行: [leoi4, lai6, fung1, hang4]
+  烏雲密布: [wu1, wan4, mat6, bou3]
+  晴空萬里: [cing4, hung1, maan6, lei5]
+  傾盆大雨: [king1, pun4, daai6, jyu5]
+  冰天雪地: [bing1, tin1, syut3, dei6]
+  烈日當空: [lit6, jat6, dong1, hung1]
+  春暖花開: [ceon1, nyun5, faa1, hoi1]
+  鳥語花香: [niu5, jyu5, faa1, hoeng1]
+  百花齊放: [baak3, faa1, cai4, fong3]
+  萬紫千紅: [maan6, zi2, cin1, hung4]
+  萬象更新: [maan6, zoeng6, gang1, san1]
+  百廢俱興: [baak3, fai3, keoi1, hing1]
+  欣欣向榮: [jan1, jan1, hoeng3, wing4]
+  蒸蒸日上: [zing1, zing1, jat6, soeng6]
+  水落石出: [seoi2, lok6, sek6, ceot1]
+  山明水秀: [saan1, ming4, seoi2, sau3]
+  湖光山色: [wu4, gwong1, saan1, sik1]
+  世外桃源: [sai3, ngoi6, tou4, jyun4]
+  柳暗花明: [lau5, am3, faa1, ming4]
+  落花流水: [lok6, faa1, lau4, seoi2]
+  煙消雲散: [jin1, siu1, wan4, saan3]
+  曇花一現: [taam4, faa1, jat1, jin6]
+  白駒過隙: [baak6, keoi1, gwo3, kwik1]
+  光陰似箭: [gwong1, jam1, ci5, zin3]
+  日月如梭: [jat6, jyut6, jyu4, so1]
+  滄海桑田: [cong1, hoi2, song1, tin4]
+  龍飛鳳舞: [lung4, fei1, fung6, mou5]
+  卧虎藏龍: [ngo6, fu2, cong4, lung4]
+  虎頭蛇尾: [fu2, tau4, se4, mei5]
+  鶴立雞群: [hok6, lap6, gai1, kwan4]
+  鴉雀無聲: [aa1, zoek3, mou4, sing1]
+  車水馬龍: [ce1, seoi2, maa5, lung4]
+  人山人海: [jan4, saan1, jan4, hoi2]
+  川流不息: [cyun1, lau4, bat1, sik1]
+  興高采烈: [hing3, gou1, coi2, lit6]
+  垂頭喪氣: [seoi4, tau4, song3, hei3]
+  眉開眼笑: [mei4, hoi1, ngaan5, siu3]
+  眉飛色舞: [mei4, fei1, sik1, mou5]
+  喜出望外: [hei2, ceot1, mong6, ngoi6]
+  喜氣洋洋: [hei2, hei3, joeng4, joeng4]
+  歡天喜地: [fun1, tin1, hei2, dei6]
+  載歌載舞: [zoi3, go1, zoi3, mou5]
+  捧腹大笑: [pung2, fuk1, daai6, siu3]
+  哄堂大笑: [hung6, tong4, daai6, siu3]
+  泣不成聲: [jap1, bat1, sing4, sing1]
+  嚎啕大哭: [hou4, tou4, daai6, huk1]
+  啞口無言: [aa2, hau2, mou4, jin4]
+  支支吾吾: [zi1, zi1, ng4, ng4]
+  吞吞吐吐: [tan1, tan1, tou3, tou3]
+  娓娓道來: [mei5, mei5, dou6, loi4]
+  異口同聲: [ji6, hau2, tung4, sing1]
+  津津有味: [zeon1, zeon1, jau5, mei6]
+  汗流浹背: [hon6, lau4, zip3, bui3]
+  驚慌失措: [ging1, fong1, sat1, cou3]
+  迫不及待: [bik1, bat1, kap6, doi6]
+  筋疲力盡: [gan1, pei4, lik6, zeon6]
+  不省人事: [bat1, sing2, jan4, si6]
+  不知不覺: [bat1, zi1, bat1, gok3]
+  原形畢露: [jyun4, jing4, bat1, lou6]
+  風餐露宿: [fung1, caan1, lou6, suk1]
+  不着邊際: [bat1, zoek6, bin1, zai3]
+  度日如年: [dou6, jat6, jyu4, nin4]
+  自圓其說: [zi6, jyun4, kei4, syut3]
+  遊說諸侯: [jau4, jyut6, zyu1, hau4]
+  供不應求: [gung1, bat1, jing3, kau4]
+  旗鼓相當: [kei4, gu2, soeng1, dong1]
+  調兵遣將: [diu6, bing1, hin2, zoeng3]
+  殘兵敗將: [caan4, bing1, baai6, zoeng3]
+  排憂解難: [paai4, jau1, gaai2, naan6]
+  進退兩難: [zeon3, teoi3, loeng5, naan4]
+  未雨綢繆: [mei6, jyu5, cau4, mau4]
+  居安思危: [geoi1, on1, si1, ngai4]
+  防微杜漸: [fong4, mei4, dou6, zim6]
+  一絲不苟: [jat1, si1, bat1, gau2]
+  整齊劃一: [zing2, cai4, waak6, jat1]
+  井井有條: [zeng2, zeng2, jau5, tiu4]
+  有條不紊: [jau5, tiu4, bat1, man6]
+  亂七八糟: [lyun6, cat1, baat3, zou1]
+  雜亂無章: [zaap6, lyun6, mou4, zoeng1]
+  岌岌可危: [ngap1, ngap1, ho2, ngai4]
+  千鈞一髮: [cin1, gwan1, jat1, faat3]
+  迫在眉睫: [bik1, zoi6, mei4, zit6]
+  刻不容緩: [hak1, bat1, jung4, wun6]
+  一舉兩得: [jat1, geoi2, loeng5, dak1]
+  一石二鳥: [jat1, sek6, ji6, niu5]
+  一箭雙鵰: [jat1, zin3, soeng1, diu1]
+  一模一樣: [jat1, mou4, jat1, joeng6]
+  一乾二淨: [jat1, gon1, ji6, zeng6]
+  一鳴驚人: [jat1, ming4, ging1, jan4]
+  一帆風順: [jat1, faan4, fung1, seon6]
+  一心一意: [jat1, sam1, jat1, ji3]
+  三心二意: [saam1, sam1, ji6, ji3]
+  三長兩短: [saam1, coeng4, loeng5, dyun2]
+  四通八達: [sei3, tung1, baat3, daat6]
+  五顏六色: [ng5, ngaan4, luk6, sik1]
+  五光十色: [ng5, gwong1, sap6, sik1]
+  六神無主: [luk6, san4, mou4, zyu2]
+  七上八下: [cat1, soeng6, baat3, haa6]
+  七嘴八舌: [cat1, zeoi2, baat3, sit3]
+  八仙過海: [baat3, sin1, gwo3, hoi2]
+  九牛一毛: [gau2, ngau4, jat1, mou4]
+  十全十美: [sap6, cyun4, sap6, mei5]
+  十拿九穩: [sap6, naa4, gau2, wan2]
+  百發百中: [baak3, faat3, baak3, zung3]
+  百戰百勝: [baak3, zin3, baak3, sing3]
+  百折不撓: [baak3, zit3, bat1, naau4]
+  千載難逢: [cin1, zoi2, naan4, fung4]
+  千辛萬苦: [cin1, san1, maan6, fu2]
+  千變萬化: [cin1, bin3, maan6, faa3]
+  萬眾一心: [maan6, zung3, jat1, sam1]
+  萬無一失: [maan6, mou4, jat1, sat1]
+  數不勝數: [sou2, bat1, sing1, sou2]
+  不可勝數: [bat1, ho2, sing1, sou2]
+  屈指可數: [wat1, zi2, ho2, sou2]
+  寥寥可數: [liu4, liu4, ho2, sou2]
+  寥寥無幾: [liu4, liu4, mou4, gei2]
+  不計其數: [bat1, gai3, kei4, sou3]
+  參差不齊: [cam1, ci1, bat1, cai4]
+  陰差陽錯: [jam1, caa1, joeng4, co3]
+
+  # ============================================================================
+  # (F) 師生多音姓氏與固定詞組切換規則
+  # ============================================================================
+  曾經: [cang4, ging1]
+  未曾: [mei6, cang4]
+  何曾: [ho4, cang4]
+  不曾: [bat1, cang4]
+  似曾相識: [ci5, cang4, soeng1, sik1]
+  仇恨: [cau4, han6]
+  仇人: [cau4, jan4]
+  報仇: [bou3, cau4]
+  復仇: [fuk6, cau4]
+  世仇: [sai3, cau4]
+  仇敵: [cau4, dik6]
+  仇視: [cau4, si6]
+  單老師: [sin6, lou5, si1]
+  單先生: [sin6, sin1, sang1]
+  單小姐: [sin6, siu2, ze2]
+  單女士: [sin6, neoi5, si6]
+  單同學: [sin6, tung4, hok6]
+  單校長: [sin6, haau6, zoeng2]
+  單主任: [sin6, zyu2, jam6]
+  查老師: [zaa1, lou5, si1]
+  查先生: [zaa1, sin1, sang1]
+  查小姐: [zaa1, siu2, ze2]
+  查女士: [zaa1, neoi5, si6]
+  查同學: [zaa1, tung4, hok6]
+  查校長: [zaa1, haau6, zoeng2]
+  查主任: [zaa1, zyu2, jam6]
+
+  # ============================================================================
+  # (G) 通用高頻二至三字同字異音詞彙
+  # ============================================================================
+  校對: [gaau3, deoi3]
+  校訂: [gaau3, ding3]
+  豬圈: [zyu1, gyun6]
+  羊圈: [joeng4, gyun6]
+  句讀: [geoi3, dau6]
+  請客: [ceng2, haak3]
+  請飲: [ceng2, jam2]
+  正月: [zing1, jyut6]
+  好正: [hou2, zeng3]
+  平靚正: [peng4, leng3, zeng3]
+  勉強: [min5, koeng5]
+  打更: [daa2, gaang1]
+  三更: [saam1, gaang1]
+  可汗: [hak1, hon4]
+  女紅: [neoi5, gung1]
+  青蛙: [ceng1, waa1]
+  青菜: [ceng1, coi3]
+  條命: [tiu4, meng6]
+  算命: [syun3, meng6]
+  長命: [coeng4, meng6]
+  口吃: [hau2, gat1]
+  折本: [sit6, bun2]
+  折墮: [sit6, do6]
+  衣着: [ji1, zoek3]
+  星宿: [sing1, sau3]
+  般若: [bo1, je5]
+  行路: [haang4, lou6]
+  行人: [haang4, jan4]
+  行街: [haang4, gaai1]
+  流行: [lau4, haang4]
+  步行: [bou6, hang4]
+  行為: [hang4, wai4]
+  行動: [hang4, dung6]
+  旅行: [leoi5, hang4]
+  進行: [zeon3, hang4]
+  舉行: [geoi2, hang4]
+  實行: [sat6, hang4]
+  執行: [zap1, hang4]
+  飛行: [fei1, hang4]
+  銀行: [ngan4, hong4]
+  行業: [hong4, jip6]
+  同行: [tung4, hong4]
+  行家: [hong4, gaa1]
+  快樂: [faai3, lok6]
+  樂趣: [lok6, ceoi3]
+  樂意: [lok6, ji3]
+  歡樂: [fun1, lok6]
+  音樂: [jam1, ngok6]
+  樂隊: [ngok6, deoi2]
+  樂器: [ngok6, hei3]
+  聲樂: [sing1, ngok6]
+  長度: [coeng4, dou6]
+  長短: [coeng4, dyun2]
+  長期: [coeng4, kei4]
+  擅長: [sin6, coeng4]
+  長大: [zoeng2, daai6]
+  校長: [haau6, zoeng2]
+  家長: [gaa1, zoeng2]
+  成長: [sing4, zoeng2]
+  重要: [zung6, jiu3]
+  重量: [cung5, loeng6]
+  嚴重: [jim4, zung6]
+  尊重: [zyun1, zung6]
+  重視: [zung6, si6]
+  注重: [zyu3, zung6]
+  重點: [zung6, dim2]
+  重心: [zung6, sam1]
+  沉重: [cam4, zung6]
+  重複: [cung4, fuk1]
+  重新: [cung4, san1]
+  重疊: [cung4, dip6]
+  重逢: [cung4, fung4]
+  重陽: [cung4, joeng4]
+  重陽節: [cung4, joeng4, zit3]
+  傳統: [cyun4, tung2]
+  傳說: [cyun4, syut3]
+  流傳: [lau4, cyun4]
+  宣傳: [syun1, cyun4]
+  傳記: [zyun6, gei3]
+  自傳: [zi6, zyun6]
+  數學: [sou3, hok6]
+  數目: [sou3, muk6]
+  數字: [sou3, zi6]
+  數量: [sou3, loeng6]
+  數一數: [sou2, jat1, sou2]
+  點數: [dim2, sou2]
+  感覺: [gam2, gok3]
+  覺悟: [gok3, ng6]
+  發覺: [faat3, gok3]
+  自覺: [zi6, gok3]
+  睡覺: [seoi6, gaau3]
+  午覺: [ng5, gaau3]
+  方便: [fong1, bin6]
+  便利: [bin6, lei6]
+  隨便: [ceoi4, bin6]
+  便宜: [pen4, ji4]
+  參加: [caam1, gaa1]
+  參考: [caam1, haau2]
+  參觀: [caam1, gun1]
+  參與: [caam1, jyu5]
+  人參: [jan4, sam1]
+  海參: [hoi2, sam1]
+  參差: [cam1, ci1]
+  差錯: [caa1, co3]
+  差別: [caa1, bit6]
+  差距: [caa1, keoi5]
+  差不多: [caa1, bat1, do1]
+  出差: [ceot1, caai1]
+  郵差: [jau4, caai1]
+  朝早: [ziu1, zou2]
+  朝氣: [ziu1, hei3]
+  今朝: [gam1, ziu1]
+  朝代: [ciu4, doi6]
+  朝廷: [ciu4, ting4]
+  唐朝: [tong4, ciu4]
+  調查: [tiu4, caa4]
+  調整: [tiu4, zing2]
+  調味: [tiu4, mei6]
+  協調: [hip3, tiu4]
+  調動: [diu6, dung6]
+  聲調: [sing1, diu6]
+  語調: [jyu5, diu6]
+  音調: [jam1, diu6]
+  盡量: [zeon6, loeng6]
+  能量: [nang4, loeng6]
+  力量: [lik6, loeng6]
+  量度: [loeng4, dok6]
+  測量: [cak1, loeng4]
+  商量: [soeng1, loeng4]
+  省錢: [saang2, cin2]
+  節省: [zit3, saang2]
+  省份: [saang2, fan6]
+  反省: [faan2, sing2]
+  省悟: [sing2, ng6]
+  提供: [tai4, gung1]
+  供應: [gung1, jing3]
+  供給: [gung1, kap1]
+  供奉: [gung3, fung6]
+  供品: [gung3, ban2]
+  當然: [dong1, jin4]
+  當時: [dong1, si4]
+  當地: [dong1, dei6]
+  當作: [dong3, zok3]
+  上當: [soeng5, dong3]
+  恰當: [hap1, dong3]
+  相信: [soeng1, seon3]
+  相同: [soeng1, tung4]
+  互相: [wu6, soeng1]
+  相片: [soeng2, pin2]
+  影相: [jing2, soeng2]
+  相機: [soeng2, gei1]
+  宰相: [zoi2, soeng3]
+  面相: [min6, soeng3]
+  到處: [dou3, cyu3]
+  處處: [cyu3, cyu3]
+  好處: [hou2, cyu3]
+  辦事處: [baan6, si6, cyu3]
+  處理: [cyu2, lei5]
+  處分: [cyu2, fan6]
+  相處: [soeng1, cyu2]
+  困難: [kwan3, naan4]
+  難題: [naan4, tai4]
+  難得: [naan4, dak1]
+  難民: [naan6, man4]
+  災難: [zoi1, naan6]
+  避難: [bei6, naan6]
+  假裝: [gaa2, zong1]
+  真假: [zan1, gaa2]
+  假如: [gaa2, jyu4]
+  放假: [fong3, gaa3]
+  假期: [gaa3, kei4]
+  暑假: [syu2, gaa3]
+  降低: [gong3, dai1]
+  下降: [haa6, gong3]
+  降落: [gong3, lok6]
+  投降: [tau4, hong4]
+  散步: [saan3, bou6]
+  分散: [fan1, saan3]
+  散會: [saan3, wui2]
+  鬆散: [sung1, saan2]
+  零散: [ling4, saan2]
+  執著: [zap1, zoek3]
+  穿著: [cyun1, zoek3]
+  著急: [zoek6, gap1]
+  睡著: [seoi6, zoek6]
+  著火: [zoek6, fo2]
+  著名: [zyu3, ming4]
+  著作: [zyu3, zok3]
+  顯著: [hin2, zyu3]
+  名著: [ming4, zyu3]
+  盛大: [sing6, daai6]
+  茂盛: [mau6, sing6]
+  盛開: [sing6, hoi1]
+  盛飯: [sing4, faan6]
+  挑戰: [tiu1, zin3]
+  挑剔: [tiu1, tik1]
+  挑選: [tiu1, syun2]
+  挑撥: [tiu2, but6]
+  背包: [bui3, baau1]
+  背後: [bui3, hau6]
+  背景: [bui3, ging2]
+  背書: [bui6, syu1]
+  背誦: [bui6, zung6]
+  率領: [seot1, ling5]
+  坦率: [taan2, seot1]
+  效率: [haau6, leot6]
+  頻率: [pan4, leot6]
+  機率: [gei1, leot6]
+  匯率: [wui6, leot6]
+  彈琴: [taan4, kam4]
+  彈性: [taan4, sing3]
+  反彈: [faan2, taan4]
+  子彈: [zi2, daan6]
+  炸彈: [zaa3, daan6]
+  塞車: [sak1, ce1]
+  阻塞: [zo2, sak1]
+  邊塞: [bin1, coi3]
+  塞外: [coi3, ngoi6]
+  泊車: [paak3, ce1]
+  停泊: [ting4, paak3]
+  漂泊: [piu1, bok6]
+  湖泊: [wu4, bok6]
+  解決: [gaai2, kyut3]
+  解釋: [gaai2, sik1]
+  了解: [liu5, gaai2]
+  押解: [aat3, gaai3]
+  隱藏: [jan2, cong4]
+  收藏: [sau1, cong4]
+  西藏: [sai1, zong6]
+  寶藏: [bou2, zong6]
+  稱讚: [cing1, zaan3]
+  稱呼: [cing1, fu1]
+  對稱: [deoi3, can3]
+  稱職: [can3, zik1]
+  計劃: [gai3, waak6]
+  筆劃: [bat1, waak6]
+  划算: [waa4, syun3]
+  男仔: [naam4, zai2]
+  女仔: [neoi5, zai2]
+  公仔: [gung1, zai2]
+  仔細: [zi2, sai3]
+  呢度: [ne1, dou6]
+  呢個: [ne1, go3]
+  呢啲: [ne1, di1]
+  呢絨: [nei4, jung4]
+  下面: [haa6, min6]
+  下午: [haa6, ng5]
+  下班: [haa6, baan1]
+  等一下: [dang2, jat1, haa5]
+  睇一下: [tai2, jat1, haa5]
+  試一下: [si3, jat1, haa5]
+  大聲: [daai6, seng1]
+  細聲: [sai3, seng1]
+  出聲: [ceot1, seng1]
+  笑聲: [siu3, seng1]
+  掌聲: [zoeng2, seng1]
+  歌聲: [go1, seng1]
+  畫畫: [waak6, waa2]
+  畫家: [waa6, gaa1]
+  畫線: [waak6, sin3]
+  畫圈: [waak6, hyun1]
+  病毒: [bing6, duk6]
+  疾病: [zat6, bing6]
+  成日: [seng4, jat6]
+  成個: [seng4, go3]
+  倔強: [gwat6, goeng6]
+  乾淨: [gon1, zeng6]
+  聆聽: [ling4, ting3]
+  聽覺: [ting3, gok3]
+  時間: [si4, gaan1]
+  中間: [zung1, gaan1]
+  間接: [gaan3, zip3]
+  應該: [jing1, goi1]
+  答應: [daap3, jing3]
+  教書: [gaau3, syu1]
+  好學: [hou3, hok6]
+  好奇: [hou3, kei4]
+  還錢: [waan4, cin2]
+  歸還: [gwai1, waan4]
+  幾乎: [gei1, fu4]
+  幾個: [gei2, go3]
+  看守: [hon1, sau2]
+  看見: [hon3, gin3]
+  角色: [gok3, sik1]
+  主角: [zyu2, gok3]
+  遊說: [jau4, jyut6]
+  要求: [jiu1, kau4]
+  會計: [wui6, gai3]
+  一切: [jat1, cai3]
+  度過: [dou6, gwo3]
+
+# ------------------------------------------------------------------------------
+# 4. 漢字 14 種標準結構自動組字公式 (compound_characters)
+#    所有部件均統一使用「旁 / 頭 / 底 / 心 / 疊 / 框」標注，且所有來源字 100% 選自
+#    香港小學常用字表（Free-HK-Kai_4700.ttf），並支援遞迴組合：
+#      - 左右結構：    [lr, 左偏旁, 右偏旁]
+#      - 左中右結構：  [lmr, 左偏旁, 中間部件, 右偏旁]
+#      - 上下結構：    [tb, 上部件, 下部件]
+#      - 上中下結構：  [tmb, 上部件, 中腰部件, 下部件]
+#      - 全包圍結構：  [enc, 外圍框, 內部部件]
+#      - 上三包圍結構：[u3, 上左右外框, 內部部件]
+#      - 下三包圍結構：[d3, 下左右外框, 內部部件]
+#      - 左三包圍結構：[l3, 上下左外框, 內部部件]
+#      - 左上包圍結構：[ul, 左上外圍部件, 右下內部部件]
+#      - 左下包圍結構：[dl, 左下外圍部件, 右上內部部件]
+#      - 右上包圍結構：[ur, 右上外圍部件, 左下內部部件]
+#      - 品字形三疊：  [tri, 上疊部件, 左下疊部件, 右下疊部件]
+#      - 田字形四疊：  [quad, 左上疊, 右上疊, 左下疊, 右下疊]
+#      - 單體部件還原：[solo, 獨體部件]
+# ------------------------------------------------------------------------------
+compound_characters:
+  # 中間偏旁漢字（100% 由小學生字組合，供後續字詞遞迴引用）
+  勘: [lr, 甚旁, 力旁]
+  欽: [lr, 金旁, 欠旁]
+  弘: [lr, 弓旁, 厶旁]
+  恣: [tb, 次頭, 心底]
+  廷: [dl, 廴底, 壬心]
+  匝: [l3, 匚框, 巾心]
+  顥: [lr, 景旁, 頁旁]
+  頃水: [tb, 匕頭, 水底]
+
+  # 香港地名與港鐵站缺字
+  鰂: [lr, 魚旁, 則旁]
+  硤: [lr, 石旁, 夾旁]
+  磡: [lr, 石旁, 勘]
+  鱲: [lr, 魚旁, 巤旁]
+  邨: [lr, 屯旁, 耳旁]
+  筲: [tb, 竹頭, 肖旁]
+  脷: [lr, 月旁, 利旁]
+  埗: [lr, 土旁, 步旁]
+
+  # 香港生活證件與地道美食缺字
+  咭: [lr, 口旁, 吉旁]
+  嘟: [lr, 口旁, 都旁]
+  撻: [lr, 手旁, 達旁]
+  糍: [lr, 米旁, 茲旁]
+  缽: [lr, 缶旁, 本旁]
+  砵: [lr, 石旁, 本旁]
+  戟: [lr, 𠦝旁, 戈旁]
+  醮: [lr, 酉旁, 焦旁]
+
+  # 全校師生姓名常見字表外用字（405 字完整覆蓋，100% 選自小學生字部件）
+  峰: [lr, 山旁, 夆旁]
+  煒: [lr, 火旁, 韋旁]
+  昱: [tb, 日頭, 立旁]
+  煜: [lr, 火旁, 昱]
+  燁: [lr, 火旁, 華旁]
+  炫: [lr, 火旁, 玄旁]
+  梓: [lr, 木旁, 辛底]
+  樺: [lr, 木旁, 華旁]
+  楠: [lr, 木旁, 南旁]
+  榕: [lr, 木旁, 容旁]
+  皓: [lr, 白旁, 告旁]
+  昊: [tb, 日頭, 天底]
+  晞: [lr, 日旁, 希旁]
+  曦: [lr, 日旁, 羲旁]
+  昕: [lr, 日旁, 斤旁]
+  暄: [lr, 日旁, 宣旁]
+  琳: [lr, 王旁, 林旁]
+  琪: [lr, 王旁, 其旁]
+  瑋: [lr, 王旁, 韋旁]
+  璇: [lr, 王旁, 旋旁]
+  瑜: [lr, 王旁, 俞旁]
+  瑤: [lr, 王旁, 䍃旁]
+  琛: [lr, 王旁, 罙旁]
+  彤: [lr, 丹旁, 彡旁]
+  懿: [lr, 壹旁, 恣]
+  婷: [lr, 女旁, 亭旁]
+  妍: [lr, 女旁, 开旁]
+  雯: [tb, 雨頭, 文旁]
+  霖: [tb, 雨頭, 林頭]
+  霆: [tb, 雨頭, 廷]
+  霏: [tb, 雨頭, 非頭]
+  泓: [lr, 水旁, 弘]
+  浚: [lr, 水旁, 夋旁]
+  淳: [lr, 水旁, 享旁]
+  瀚: [lr, 水旁, 翰旁]
+  銘: [lr, 金旁, 名旁]
+  鈞: [lr, 金旁, 匀旁]
+  鈺: [lr, 金旁, 玉旁]
+  恒: [lr, 心旁, 亘旁]
+  奐: [solo, 奐旁]
+  丞: [tb, 丞頭, 一底]
+  芯: [tb, 草頭, 心底]
+  玥: [lr, 王旁, 月右旁]
+  妤: [lr, 女旁, 予旁]
+  沚: [lr, 水旁, 止旁]
+  枘: [lr, 木旁, 內旁]
+  杰: [tb, 木頭, 火底]
+  祉: [lr, 示旁, 止旁]
+  伽: [lr, 人旁, 加]
+  桀: [solo, 桀旁]
+  鎧: [lr, 金旁, 豈旁]
+  鍇: [lr, 金旁, 皆旁]
+  翱: [lr, 敖旁, 羽旁]
+  斐: [tb, 非頭, 文底]
+  姍: [lr, 女旁, 冊]
+  灝: [lr, 水旁, 顥]
+  熹: [tb, 喜頭, 火底]
+  暘: [lr, 日旁, 昜旁]
+  焯: [lr, 火旁, 卓旁]
+  楣: [lr, 木旁, 眉旁]
+  勛: [lr, 員旁, 力旁]
+  襄: [solo, 襄旁]
+  鄯: [lr, 善旁, 耳旁]
+  愷: [lr, 心旁, 豈旁]
+  珈: [lr, 王旁, 加]
+  淥: [lr, 水旁, 彔旁]
+  葆: [tb, 草頭, 保底]
+  潁: [lr, 頃水, 頁旁]
+  烔: [lr, 火旁, 同旁]
+  潼: [lr, 水旁, 童旁]
+  瓏: [lr, 王旁, 龍旁]
+  貽: [lr, 貝旁, 台旁]
+  𣘼: [lr, 木旁, 喬旁]
+  萱: [tb, 草頭, 宣底]
+  菁: [tb, 草頭, 青底]
+  瑚: [lr, 王旁, 胡旁]
+  姬: [lr, 女旁, 𦣞旁]
+  錡: [lr, 金旁, 奇旁]
+  玟: [lr, 王旁, 文旁]
+  泗: [lr, 水旁, 四旁]
+  咏: [lr, 口旁, 永旁]
+  琼: [lr, 王旁, 京旁]
+  衛: [lmr, 彳旁, 韋心, 亍旁]
+  芸: [tb, 草頭, 云底]
+
+  # 品字形三疊（tri）與田字形四疊（quad）漢字（註：「森、晶、品、眾、磊」已於小學字表內建）
+  淼: [tri, 水疊, 水疊, 水疊]
+  焱: [tri, 火疊, 火疊, 火疊]
+  鑫: [tri, 金疊, 金疊, 金疊]
+  垚: [tri, 土疊, 土疊, 土疊]
+  犇: [tri, 牛疊, 牛疊, 牛疊]
+  燚: [quad, 火疊, 火疊, 火疊, 火疊]
+  朤: [quad, 月疊, 月疊, 月疊, 月疊]
+
+  # 小學四字成語字表外用字補全（100% 選自小學生字部件）
+  膾: [lr, 月旁, 會旁]
+  栩: [lr, 木旁, 羽旁]
+  釜: [tb, 父頭, 金底]
+  紊: [tb, 文頭, 糸底]
+  岌: [tb, 山頭, 及底]
+  揠: [lr, 手旁, 區心]
+  黔: [lr, 黑旁, 今旁]
+  螳: [lr, 虫旁, 堂旁]
+  曇: [tb, 日頭, 雲底]
+  濡: [lr, 水旁, 需旁]
+  賅: [lr, 貝旁, 亥旁]
+  繆: [lr, 糸旁, 翏旁]
+  孜: [lr, 子旁, 攵旁]
+  鍥: [lr, 金旁, 契旁]
+  夸: [tb, 大頭, 亏底]
+  媧: [lr, 女旁, 咼旁]
+  竽: [tb, 竹頭, 于底]
+  轅: [lr, 車旁, 袁旁]
+  轍: [lr, 車旁, 徹右旁]
+  櫝: [lr, 木旁, 賣旁]
+  邯: [lr, 甘旁, 耳旁]
+  鄲: [lr, 單旁, 耳旁]
+  杞: [lr, 木旁, 己旁]
+  鵰: [lr, 周旁, 鳥旁]
+  砸: [lr, 石旁, 匝]
+  杵: [lr, 木旁, 午旁]
+  顰: [tb, 頻頭, 卑底]
+
+  # 《生僻字》歌詞與進階成語缺字
+  旮: [tb, 九頭, 日底]
+  旯: [tb, 日頭, 九底]
+  醍: [lr, 酉旁, 是旁]
+  醐: [lr, 酉旁, 胡旁]
+  犄: [lr, 牛旁, 奇旁]
+  殄: [lr, 歹旁, 㐱旁]
+  饕: [tb, 號頭, 食底]
+  餮: [tb, 殄, 食底]
+  囹: [enc, 圍框, 令旁]
+  圄: [enc, 圍框, 吾旁]
+
+  # 粵語日常口語缺字
+  唔: [lr, 口旁, 吾旁]
+  佢: [lr, 人旁, 巨旁]
+  哋: [lr, 口旁, 地旁]
+  嗰: [lr, 口旁, 個旁]
+  攞: [lr, 手旁, 羅旁]
+  拎: [lr, 手旁, 令旁]
+  撳: [lr, 手旁, 欽]
+  喇: [lr, 口旁, 剌旁]
+  喺: [lr, 口旁, 係旁]
+  嘅: [lr, 口旁, 既旁]
+  咗: [lr, 口旁, 左旁]
+  啲: [lr, 口旁, 的旁]
+  嘢: [lr, 口旁, 野旁]
+  㗎: [lr, 口旁, 架旁]
+  𠲖: [lr, 口旁, 依旁]
+  嚟: [lr, 口旁, 黎旁]
+  咩: [lr, 口旁, 乜旁]
+  咁: [lr, 口旁, 甘旁]
+  嘞: [lr, 口旁, 勒旁]
+  喎: [lr, 口旁, 咼旁]
+  啩: [lr, 口旁, 卦旁]
+  啵: [lr, 口旁, 波旁]
+  喂: [lr, 口旁, 畏旁]
+  睇: [lr, 目旁, 弟旁]
+  瞓: [lr, 目旁, 訓旁]
+  諗: [lr, 言旁, 念旁]
+  搵: [lr, 手旁, 昷旁]
+  掟: [lr, 手旁, 定旁]
+  抌: [lr, 手旁, 沈旁]
+
+# ------------------------------------------------------------------------------
+# 5. 小學生字偏旁提取來源表 (subpart_sources)
+#    所有來源字 100% 選自香港小學常用字表（Free-HK-Kai_4700.ttf）
+#    格式：
+#      - 水平切割：[來源小學生字, 最小X比例, 最大X比例]
+#      - 2D 區域切割：[來源小學生字, 最小X比例, 最大X比例, 最小Y比例, 最大Y比例]
+# ------------------------------------------------------------------------------
+subpart_sources:
+  # --- 左偏旁 (XX旁) ---
+  山旁: [崎, 0.00, 0.36]
+  火旁: [煙, 0.00, 0.38]
+  木旁: [松, 0.00, 0.41]
+  日旁: [晴, 0.00, 0.35]
+  王旁: [理, 0.00, 0.36]
+  女旁: [媽, 0.00, 0.38]
+  口旁: [唱, 0.00, 0.34]
+  目旁: [眼, 0.00, 0.34]
+  言旁: [話, 0.00, 0.36]
+  手旁: [打, 0.00, 0.38]
+  土旁: [地, 0.00, 0.36]
+  人旁: [他, 0.00, 0.34]
+  月旁: [肚, 0.00, 0.36]
+  石旁: [破, 0.00, 0.38]
+  米旁: [粒, 0.00, 0.50]
+  魚旁: [鯉, 0.00, 0.47]
+  白旁: [的, 0.00, 0.38]
+  酉旁: [配, 0.00, 0.53]
+  缶旁: [缺, 0.00, 0.48]
+  𠦝旁: [乾, 0.00, 0.53]
+  牛旁: [物, 0.00, 0.45]
+  歹旁: [殘, 0.00, 0.41]
+  水旁: [江, 0.00, 0.36]
+  金旁: [銀, 0.00, 0.44]
+  弓旁: [張, 0.00, 0.42]
+  丹旁: [丹, 0.00, 1.00]
+  壹旁: [壹, 0.00, 1.00]
+  屯旁: [頓, 0.00, 0.48]
+  甚旁: [甚, 0.00, 1.00]
+  黑旁: [默, 0.00, 0.52]
+  虫旁: [蛇, 0.00, 0.40]
+  貝旁: [財, 0.00, 0.48]
+  糸旁: [紅, 0.00, 0.44]
+  子旁: [孩, 0.00, 0.38]
+  車旁: [輪, 0.00, 0.42]
+  甘旁: [甜, 0.00, 0.44]
+  單旁: [單, 0.00, 1.00]
+  周旁: [周, 0.00, 1.00]
+  心旁: [快, 0.00, 0.34]
+  示旁: [社, 0.00, 0.42]
+  敖旁: [傲, 0.28, 1.00]
+  景旁: [景, 0.00, 1.00]
+  員旁: [員, 0.00, 1.00]
+  善旁: [善, 0.00, 1.00]
+  彳旁: [行, 0.00, 0.45]
+
+  # --- 右偏旁與獨體部件 (XX旁) ---
+  耳旁: [邦, 0.54, 1.00]
+  夆旁: [蜂, 0.38, 1.00]
+  韋旁: [偉, 0.30, 1.00]
+  華旁: [嘩, 0.28, 1.00]
+  玄旁: [弦, 0.35, 1.00]
+  南旁: [南, 0.00, 1.00]
+  容旁: [溶, 0.28, 1.00]
+  告旁: [酷, 0.45, 1.00]
+  希旁: [稀, 0.38, 1.00]
+  羲旁: [犧, 0.33, 1.00]
+  斤旁: [新, 0.54, 1.00]
+  宣旁: [宣, 0.00, 1.00]
+  林旁: [淋, 0.28, 1.00]
+  其旁: [旗, 0.43, 1.00]
+  旋旁: [旋, 0.00, 1.00]
+  俞旁: [愉, 0.33, 1.00]
+  䍃旁: [搖, 0.33, 1.00]
+  罙旁: [深, 0.32, 1.00]
+  彡旁: [形, 0.56, 1.00]
+  亭旁: [停, 0.26, 1.00]
+  开旁: [研, 0.38, 1.00]
+  厶旁: [私, 0.44, 1.00]
+  夋旁: [俊, 0.32, 1.00]
+  享旁: [享, 0.00, 1.00]
+  翰旁: [翰, 0.00, 1.00]
+  名旁: [名, 0.00, 1.00]
+  匀旁: [均, 0.36, 1.00]
+  玉旁: [玉, 0.00, 1.00]
+  立旁: [位, 0.32, 1.00]
+  文旁: [紋, 0.36, 1.00]
+  肖旁: [消, 0.28, 1.00]
+  則旁: [測, 0.28, 1.00]
+  夾旁: [狹, 0.28, 1.00]
+  力旁: [助, 0.48, 1.00]
+  欠旁: [吹, 0.32, 1.00]
+  巤旁: [獵, 0.35, 1.00]
+  利旁: [利, 0.00, 1.00]
+  步旁: [涉, 0.28, 1.00]
+  吉旁: [結, 0.34, 1.00]
+  都旁: [賭, 0.36, 1.00]
+  達旁: [達, 0.00, 1.00]
+  茲旁: [滋, 0.33, 1.00]
+  本旁: [體, 0.38, 1.00]
+  戈旁: [找, 0.34, 1.00]
+  焦旁: [焦, 0.00, 1.00]
+  是旁: [題, 0.00, 0.56]
+  胡旁: [湖, 0.28, 1.00]
+  奇旁: [崎, 0.36, 1.00]
+  㐱旁: [珍, 0.41, 1.00]
+  吾旁: [語, 0.34, 1.00]
+  巨旁: [拒, 0.32, 1.00]
+  地旁: [地, 0.00, 1.00]
+  個旁: [個, 0.00, 1.00]
+  羅旁: [羅, 0.00, 1.00]
+  令旁: [冷, 0.28, 1.00]
+  剌旁: [刺, 0.00, 0.58]
+  係旁: [係, 0.00, 1.00]
+  既旁: [既, 0.00, 1.00]
+  左旁: [佐, 0.28, 1.00]
+  的旁: [的, 0.00, 1.00]
+  野旁: [野, 0.00, 1.00]
+  架旁: [架, 0.00, 1.00]
+  依旁: [依, 0.00, 1.00]
+  黎旁: [黎, 0.00, 1.00]
+  乜旁: [乜, 0.00, 1.00]
+  甘旁: [甜, 0.42, 1.00]
+  勒旁: [勒, 0.00, 1.00]
+  咼旁: [禍, 0.32, 1.00]
+  卦旁: [掛, 0.32, 1.00]
+  波旁: [波, 0.00, 1.00]
+  畏旁: [餵, 0.42, 1.00]
+  弟旁: [梯, 0.34, 1.00]
+  訓旁: [訓, 0.00, 1.00]
+  念旁: [念, 0.00, 1.00]
+  昷旁: [溫, 0.28, 1.00]
+  定旁: [定, 0.00, 1.00]
+  沈旁: [沈, 0.00, 1.00]
+  會旁: [會, 0.00, 1.00]
+  羽旁: [羽, 0.00, 1.00]
+  今旁: [今, 0.00, 1.00]
+  堂旁: [堂, 0.00, 1.00]
+  需旁: [需, 0.00, 1.00]
+  亥旁: [該, 0.36, 1.00]
+  翏旁: [膠, 0.36, 1.00]
+  攵旁: [放, 0.44, 1.00]
+  契旁: [契, 0.00, 1.00]
+  徹右旁: [徹, 0.30, 1.00]
+  賣旁: [賣, 0.00, 1.00]
+  己旁: [己, 0.00, 1.00]
+  鳥旁: [鴨, 0.46, 1.00]
+  午旁: [許, 0.38, 1.00]
+  亘旁: [恆, 0.35, 1.00]
+  奐旁: [喚, 0.35, 1.00]
+  月右旁: [明, 0.44, 1.00]
+  予旁: [預, 0.00, 0.46]
+  止旁: [址, 0.36, 1.00]
+  內旁: [納, 0.42, 1.00]
+  桀旁: [傑, 0.34, 1.00]
+  豈旁: [凱, 0.00, 0.62]
+  皆旁: [階, 0.34, 1.00]
+  頁旁: [頂, 0.44, 1.00]
+  昜旁: [陽, 0.34, 1.00]
+  卓旁: [卓, 0.00, 1.00]
+  眉旁: [眉, 0.00, 1.00]
+  襄旁: [讓, 0.35, 1.00]
+  彔旁: [綠, 0.38, 1.00]
+  同旁: [同, 0.00, 1.00]
+  童旁: [童, 0.00, 1.00]
+  龍旁: [龍, 0.00, 1.00]
+  台旁: [台, 0.00, 1.00]
+  喬旁: [橋, 0.36, 1.00]
+  𦣞旁: [熙, 0.00, 0.56, 0.25, 1.00]
+  四旁: [四, 0.00, 1.00]
+  永旁: [永, 0.00, 1.00]
+  京旁: [京, 0.00, 1.00]
+  亍旁: [行, 0.52, 1.00]
+
+  # --- 上下、包圍與三疊／四疊部件 (XX頭 / XX底 / XX心 / XX疊 / XX框) ---
+  九頭: [染, 0.36, 1.00, 0.46, 1.00]
+  九底: [究, 0.00, 1.00, 0.00, 0.45]
+  日頭: [星, 0.00, 1.00, 0.54, 1.00]
+  日底: [音, 0.00, 1.00, 0.00, 0.46]
+  天底: [吳, 0.00, 1.00, 0.00, 0.54]
+  辛底: [宰, 0.00, 1.00, 0.00, 0.72]
+  竹頭: [笑, 0.00, 1.00, 0.56, 1.00]
+  草頭: [花, 0.00, 1.00, 0.68, 1.00]
+  雨頭: [雪, 0.00, 1.00, 0.46, 1.00]
+  林頭: [禁, 0.00, 1.00, 0.45, 1.00]
+  非頭: [悲, 0.00, 1.00, 0.36, 1.00]
+  次頭: [次, 0.00, 1.00, 0.00, 1.00]
+  心底: [想, 0.00, 1.00, 0.00, 0.34]
+  號頭: [號, 0.00, 1.00, 0.00, 1.00]
+  食底: [養, 0.00, 1.00, 0.00, 0.50]
+  廴底: [庭, 0.00, 0.42, 0.00, 1.00]
+  壬心: [任, 0.30, 1.00, 0.00, 1.00]
+  父頭: [父, 0.00, 1.00, 0.00, 1.00]
+  金底: [金, 0.00, 1.00, 0.00, 1.00]
+  文頭: [文, 0.00, 1.00, 0.00, 1.00]
+  文底: [文, 0.00, 1.00, 0.00, 1.00]
+  糸底: [緊, 0.00, 1.00, 0.00, 0.48]
+  山頭: [岸, 0.00, 1.00, 0.68, 1.00]
+  及底: [及, 0.00, 1.00, 0.00, 1.00]
+  區心: [區, 0.25, 0.90, 0.15, 0.85]
+  雲底: [雲, 0.00, 1.00, 0.00, 1.00]
+  大頭: [奇, 0.00, 1.00, 0.55, 1.00]
+  亏底: [誇, 0.40, 1.00, 0.00, 0.48]
+  于底: [于, 0.00, 1.00, 0.00, 1.00]
+  袁旁: [園, 0.22, 0.78, 0.16, 0.84]
+  匚框: [區, 0.00, 0.30, 0.00, 1.00]
+  巾心: [巾, 0.00, 1.00, 0.00, 1.00]
+  頻頭: [頻, 0.00, 1.00, 0.00, 1.00]
+  卑底: [卑, 0.00, 1.00, 0.00, 1.00]
+  丞頭: [蒸, 0.15, 0.85, 0.24, 0.74]
+  一底: [一, 0.00, 1.00, 0.00, 1.00]
+  木頭: [杏, 0.00, 1.00, 0.42, 1.00]
+  火底: [照, 0.00, 1.00, 0.00, 0.25]
+  喜頭: [喜, 0.00, 1.00, 0.00, 1.00]
+  保底: [保, 0.00, 1.00, 0.00, 1.00]
+  匕頭: [比, 0.00, 0.48, 0.00, 1.00]
+  水底: [水, 0.00, 1.00, 0.00, 1.00]
+  宣底: [宣, 0.00, 1.00, 0.00, 1.00]
+  青底: [青, 0.00, 1.00, 0.00, 1.00]
+  云底: [雲, 0.00, 1.00, 0.00, 0.54]
+  韋心: [偉, 0.30, 1.00, 0.00, 1.00]
+  水疊: [水, 0.00, 1.00, 0.00, 1.00]
+  火疊: [火, 0.00, 1.00, 0.00, 1.00]
+  金疊: [金, 0.00, 1.00, 0.00, 1.00]
+  土疊: [堂, 0.00, 1.00, 0.00, 0.38]
+  牛疊: [牛, 0.00, 1.00, 0.00, 1.00]
+  月疊: [月, 0.00, 1.00, 0.00, 1.00]
+
+# ------------------------------------------------------------------------------
+# 6. 左右結構偏旁比例微調參數 (radical_styles)
+#    格式：左偏旁: [垂直縮放, 垂直偏移, 左最小X, 左最大X, 右最小X, 右最大X]
+# ------------------------------------------------------------------------------
+radical_styles:
+  口旁: [0.52, 42, 0.06, 0.31, 0.34, 0.94]
+  目旁: [0.92, 0,  0.06, 0.31, 0.34, 0.94]
+  言旁: [0.94, 0,  0.06, 0.32, 0.35, 0.94]
+  手旁: [0.96, 0,  0.06, 0.32, 0.35, 0.94]
+  土旁: [0.94, 0,  0.06, 0.32, 0.35, 0.94]
+  人旁: [0.96, 0,  0.06, 0.31, 0.34, 0.94]
+  月旁: [0.95, 0,  0.06, 0.32, 0.35, 0.94]
+  石旁: [0.90, 6,  0.06, 0.36, 0.39, 0.94]
+  米旁: [0.94, 0,  0.06, 0.35, 0.38, 0.94]
+  魚旁: [0.94, 0,  0.05, 0.44, 0.47, 0.95]
+  酉旁: [0.94, 0,  0.06, 0.38, 0.41, 0.94]
+  缶旁: [0.94, 0,  0.06, 0.38, 0.41, 0.94]
+  𠦝旁: [0.95, 0,  0.06, 0.50, 0.53, 0.94]
+  牛旁: [0.95, 0,  0.06, 0.35, 0.38, 0.94]
+  歹旁: [0.94, 0,  0.06, 0.36, 0.39, 0.94]
+  山旁: [0.92, 0,  0.06, 0.34, 0.37, 0.94]
+  火旁: [0.94, 0,  0.06, 0.35, 0.38, 0.94]
+  弓旁: [0.94, 0,  0.06, 0.36, 0.39, 0.94]
+  甚旁: [0.94, 0,  0.06, 0.56, 0.59, 0.94]
+  丹旁: [0.92, 0,  0.08, 0.52, 0.56, 0.94]
+  木旁: [0.95, 0,  0.06, 0.35, 0.38, 0.94]
+  白旁: [0.92, 0,  0.06, 0.35, 0.38, 0.94]
+  日旁: [0.92, 0,  0.06, 0.33, 0.36, 0.94]
+  王旁: [0.94, 0,  0.06, 0.34, 0.37, 0.94]
+  壹旁: [0.92, 0,  0.06, 0.48, 0.51, 0.94]
+  女旁: [0.94, 0,  0.06, 0.36, 0.39, 0.94]
+  水旁: [0.95, 0,  0.06, 0.30, 0.33, 0.94]
+  金旁: [0.95, 0,  0.06, 0.40, 0.43, 0.94]
+  黑旁: [0.94, 0,  0.06, 0.45, 0.48, 0.94]
+  虫旁: [0.94, 0,  0.06, 0.35, 0.38, 0.94]
+  貝旁: [0.94, 0,  0.06, 0.38, 0.41, 0.94]
+  糸旁: [0.94, 0,  0.06, 0.36, 0.39, 0.94]
+  子旁: [0.94, 0,  0.06, 0.34, 0.37, 0.94]
+  車旁: [0.94, 0,  0.06, 0.38, 0.41, 0.94]
+  甘旁: [0.92, 0,  0.06, 0.42, 0.45, 0.94]
+  單旁: [0.94, 0,  0.06, 0.58, 0.61, 0.94]
+  周旁: [0.94, 0,  0.06, 0.46, 0.49, 0.94]
+  心旁: [0.95, 0,  0.06, 0.33, 0.36, 0.94]
+  示旁: [0.94, 0,  0.06, 0.36, 0.39, 0.94]
+  敖旁: [0.94, 0,  0.06, 0.56, 0.59, 0.94]
+  景旁: [0.94, 0,  0.06, 0.46, 0.49, 0.94]
+  員旁: [0.94, 0,  0.06, 0.56, 0.59, 0.94]
+  善旁: [0.94, 0,  0.06, 0.58, 0.61, 0.94]
+  頃水: [0.94, 0,  0.06, 0.48, 0.51, 0.94]

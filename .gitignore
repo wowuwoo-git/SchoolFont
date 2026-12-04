@@ -1,0 +1,15 @@
+# 排除超過 50 MB 的單一離線打包網頁（避免超過 GitHub 容量限制）
+*_Offline_*.html
+
+# 排除舊版字型備份與本地原始素材資料夾
+版本字型檔/
+原始檔/
+
+# 排除 Office 編輯時產生的暫存鎖定檔與系統暫存檔
+~$*
+*.bak
+*.tmp
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

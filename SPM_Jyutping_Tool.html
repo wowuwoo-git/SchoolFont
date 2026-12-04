@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPM粵拼（雙色無聲調）即時測試與分層書寫工具 v2.800｜匡智紹邦晨輝學校</title>
+  <!-- 載入 Tailwind CSS 與 Inter 字體 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 載入三套雙色粵拼字型（執行 Python 腳本時會自動替換為 Base64 供 iPhone / iPad 離線使用） */
+    @font-face {
+      font-family: 'SPMJyutpingSolid';
+      src: url('./SPMJyutping_Solid_v2.800.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'SPMJyutpingDotted';
+      src: url('./SPMJyutping_Dotted_v2.800.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'SPMJyutpingHollow';
+      src: url('./SPMJyutping_Hollow_v2.800.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 16px;
+    }
+
+    /* 套用雙色粵拼字型的編輯區樣式（啟用 OpenType calt 多音詞自動變音） */
+    .spm-jyutping-text {
+      font-family: 'SPMJyutpingSolid', serif;
+      font-feature-settings: "calt" 1;
+      -webkit-font-feature-settings: "calt" 1;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      min-height: 160px;
+      outline: none;
+    }
+
+    .fallback-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto space-y-5">
+    <!-- 頂部標題與版本資訊 -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">
+            匡智紹邦晨輝學校 開發
+          </span>
+          <span class="inline-flex items-center text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+            v2.800
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          SPM粵拼（雙色無聲調）即時測試與分層書寫工具
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500 mt-1">
+          支援小學四字成語、中小學科目、多音詞語、香港特色詞彙及全校師生姓氏自動變音，可即時切換<strong class="text-slate-700 font-semibold">實心認讀、虛線描寫、中空軌道</strong>三層書寫模式及自由更改漢字顏色（支援電腦及 iPhone／iPad）。
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-medium text-slate-600 bg-slate-100 px-3.5 py-2 rounded-xl self-start sm:self-center shrink-0">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#C47D63]"></span>
+        <span>聲母</span>
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#1E9AD6] ml-2"></span>
+        <span>韻母</span>
+      </div>
+    </header>
+
+    <!-- 控制面板：分層書寫模式、預設測試句與排版微調 -->
+    <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+      <!-- 三層書寫模式切換按鈕列 -->
+      <div class="space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">分層書寫學習模式：</span>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="mode-solid"
+            onclick="setWritingMode('solid')"
+            class="mode-btn px-4 py-2 text-sm font-semibold rounded-xl bg-blue-600 text-white shadow-xs transition cursor-pointer"
+          >
+            實心字（認讀）
+          </button>
+          <button
+            type="button"
+            id="mode-dotted"
+            onclick="setWritingMode('dotted')"
+            class="mode-btn px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            虛線字（沿筆畫線描寫）
+          </button>
+          <button
+            type="button"
+            id="mode-hollow"
+            onclick="setWritingMode('hollow')"
+            class="mode-btn px-4 py-2 text-sm font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            中空字（依軌道寫字）
+          </button>
+        </div>
+      </div>
+
+      <!-- 預設同字異音測試句按鈕列 -->
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">學校簡介、小學四字成語、香港特色詞彙與同字異音測試句：</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setPreset('default')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            學校簡介（預設）
+          </button>
+          <button type="button" onclick="setPreset('idioms')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition cursor-pointer">
+            小學四字成語（多音字精選）
+          </button>
+          <button type="button" onclick="setPreset('hk_special')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 transition cursor-pointer">
+            香港特色詞彙（綠在區區／港鐵／茶餐廳）
+          </button>
+          <button type="button" onclick="setPreset('surnames')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 transition cursor-pointer">
+            多音姓氏測試（區／曾／仇／單／查）
+          </button>
+          <button type="button" onclick="setPreset('heteronym1')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 transition cursor-pointer">
+            多音詞測試（行／樂／長／重）
+          </button>
+          <button type="button" onclick="setPreset('heteronym2')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 transition cursor-pointer">
+            多音詞測試（星期／奇怪／其實／宿舍）
+          </button>
+          <button type="button" onclick="setPreset('cantonese')" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition cursor-pointer">
+            香港粵語口語句子
+          </button>
+        </div>
+      </div>
+
+      <!-- 滑桿排版與漢字顏色微調 -->
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-5">
+        <!-- 字體大小 -->
+        <label class="flex items-center gap-2.5 text-sm text-slate-600">
+          <span class="font-medium whitespace-nowrap">字體大小</span>
+          <input id="fontSizeSlider" type="range" min="28" max="72" value="46" oninput="updateTypography()" class="w-28 sm:w-32 accent-blue-600 cursor-pointer" />
+          <span id="fontSizeVal" class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 w-12 text-center">46px</span>
+        </label>
+
+        <!-- 行距 -->
+        <label class="flex items-center gap-2.5 text-sm text-slate-600">
+          <span class="font-medium whitespace-nowrap">行距</span>
+          <input id="lineHeightSlider" type="range" min="1.5" max="2.4" step="0.05" value="1.9" oninput="updateTypography()" class="w-24 sm:w-28 accent-blue-600 cursor-pointer" />
+          <span id="lineHeightVal" class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 w-11 text-center">1.9</span>
+        </label>
+
+        <!-- 漢字轉色控制（上方粵拼保持雙色） -->
+        <div class="flex items-center gap-1.5 text-sm text-slate-600">
+          <span class="font-medium whitespace-nowrap mr-0.5">漢字顏色</span>
+          <button type="button" onclick="resetDefaultTextColor()" class="px-2 py-1 text-xs rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer" title="恢復當前模式預設顏色">預設</button>
+          <button type="button" onclick="setTextColor('#DC2626')" class="w-6 h-6 rounded-full bg-[#DC2626] border border-slate-300 cursor-pointer" title="紅色"></button>
+          <button type="button" onclick="setTextColor('#2563EB')" class="w-6 h-6 rounded-full bg-[#2563EB] border border-slate-300 cursor-pointer" title="藍色"></button>
+          <button type="button" onclick="setTextColor('#16A34A')" class="w-6 h-6 rounded-full bg-[#16A34A] border border-slate-300 cursor-pointer" title="綠色"></button>
+          <button type="button" onclick="setTextColor('#94A3B8')" class="w-6 h-6 rounded-full bg-[#94A3B8] border border-slate-300 cursor-pointer" title="淺灰（適合描寫）"></button>
+          <input id="customColorPicker" type="color" value="#232323" oninput="setTextColor(this.value)" class="w-7 h-7 p-0 border-0 bg-transparent cursor-pointer" title="自訂漢字顏色" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 可編輯雙色粵拼畫布區 -->
+    <main class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium text-slate-400">點擊下方框內直接輸入或貼上文章：</span>
+        <button type="button" onclick="clearEditor()" class="text-xs text-slate-400 hover:text-rose-600 transition px-2 py-1 rounded cursor-pointer">清空文字</button>
+      </div>
+
+      <div id="canvasWrapper" class="fallback-box rounded-xl border-2 border-dashed border-slate-300 bg-white p-5 sm:p-10 transition-colors">
+        <div
+          id="editorBox"
+          contenteditable="true"
+          spellcheck="false"
+          class="spm-jyutping-text outline-none min-h-[160px] text-[#232323]"
+          style="font-size: 46px; line-height: 1.9; color: #232323;"
+        >匡智紹邦晨輝學校位於香港東涌，秉持「孩子為先」理念，為智障兒童提供教育及宿舍服務。</div>
+      </div>
+    </main>
+
+    <!-- 頁尾開發單位、顧問、開發人員及版本資訊署名 -->
+    <footer class="text-center text-xs text-slate-400 pt-2 pb-4 leading-relaxed">
+      開發單位：匡智紹邦晨輝學校｜顧問：校長石偉強博士、言語治療師團隊｜開發人員：胡健新老師<br />
+      版本：v2.800｜開發日期：2026年12月
+    </footer>
+  </div>
+
+  <script>
+    // 預設測試句庫
+    const PRESETS = {
+      default: "匡智紹邦晨輝學校位於香港東涌，秉持「孩子為先」理念，為智障兒童提供教育及宿舍服務。",
+      idioms: "畫蛇添足、詩情畫意、葉公好龍、拔苗助長、對牛彈琴、一目十行、一模一樣、塞翁失馬、朝三暮四、載歌載舞、屈指可數、不計其數、膾炙人口、栩栩如生。",
+      hk_special: "我們去綠在區區回收，再搭港鐵去調景嶺、鰂魚涌、石硤尾和紅磡，然後食西多士、蛋撻和糯米糍。",
+      surnames: "區家明、曾詠詩、仇志強、單老師和查先生住在葵青區，他們曾經合作解決難題，從不計較仇恨。",
+      heteronym1: "銀行行人行路去旅行；音樂樂隊帶來快樂；校長看著長大的學生量度長度，重新重視重量。",
+      heteronym2: "請圈出正確答案：星期日大家都去深水埗區參觀，其實宿舍裡有直尺，假若覺得奇怪請舉手發問。",
+      cantonese: "喺呢度睇書好方便，唔使驚買錯嘢，做完功課先至去飲茶啦！等一下一齊搭車返屋企。"
+    };
+
+    const MODE_DEFAULT_COLORS = {
+      solid: "#232323",
+      dotted: "#526680",
+      hollow: "#475569"
+    };
+
+    const editorBox = document.getElementById("editorBox");
+    let currentMode = "solid";
+    let currentFontFamily = "'SPMJyutpingSolid', serif";
+    let isCustomColor = false;
+
+    // 切換分層書寫字體模式（實心 / 虛線 / 中空）
+    function setWritingMode(mode) {
+      const fontMap = {
+        solid: "'SPMJyutpingSolid', serif",
+        dotted: "'SPMJyutpingDotted', serif",
+        hollow: "'SPMJyutpingHollow', serif"
+      };
+      currentMode = mode;
+      currentFontFamily = fontMap[mode] || fontMap.solid;
+      editorBox.style.fontFamily = currentFontFamily;
+
+      if (!isCustomColor) {
+        const defColor = MODE_DEFAULT_COLORS[mode] || "#232323";
+        editorBox.style.color = defColor;
+        document.getElementById("customColorPicker").value = defColor;
+      }
+
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.classList.remove("bg-blue-600", "text-white", "shadow-xs");
+        btn.classList.add("bg-slate-100", "hover:bg-slate-200", "text-slate-700");
+      });
+      const activeBtn = document.getElementById("mode-" + mode);
+      if (activeBtn) {
+        activeBtn.classList.remove("bg-slate-100", "hover:bg-slate-200", "text-slate-700");
+        activeBtn.classList.add("bg-blue-600", "text-white", "shadow-xs");
+      }
+    }
+
+    // 更改漢字顏色（上方雙色粵拼保持不變）
+    function setTextColor(hexColor) {
+      isCustomColor = true;
+      editorBox.style.color = hexColor;
+      document.getElementById("customColorPicker").value = hexColor;
+    }
+
+    // 恢復當前模式的預設漢字顏色
+    function resetDefaultTextColor() {
+      isCustomColor = false;
+      const defColor = MODE_DEFAULT_COLORS[currentMode] || "#232323";
+      editorBox.style.color = defColor;
+      document.getElementById("customColorPicker").value = defColor;
+    }
+
+    // 切換預設測試句子
+    function setPreset(key) {
+      if (PRESETS[key]) {
+        editorBox.innerText = PRESETS[key];
+      }
+    }
+
+    // 清空編輯區
+    function clearEditor() {
+      editorBox.innerText = "";
+      editorBox.focus();
+    }
+
+    // 更新字體大小與行距
+    function updateTypography() {
+      const size = document.getElementById("fontSizeSlider").value;
+      const lineHeight = document.getElementById("lineHeightSlider").value;
+      document.getElementById("fontSizeVal").textContent = size + "px";
+      document.getElementById("lineHeightVal").textContent = lineHeight;
+      editorBox.style.fontSize = size + "px";
+      editorBox.style.lineHeight = lineHeight;
+    }
+  </script>
+</body>
+</html>
