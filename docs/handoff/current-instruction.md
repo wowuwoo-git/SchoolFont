@@ -4,15 +4,15 @@
 > Antigravity 完成每個 PR 後，將 checkpoint 寫入 PR 分支的 `docs/handoff/checkpoint.md`，並在 PR 描述附同一內容。
 > 巡航已按健新指示停用（慳額度）；流程為人手觸發：健新將 checkpoint/PR 連結貼回 SchoolFont Bot，Muse 即時 gate review；merge 需健新批准（今輪規則）。
 >
-> **狀態（2026-12-07 10:38 HKT）**：PR1（B）已 merge（PR #1，`eca6a5f`）；PR2（A）已 merge（PR #2，merge commit `be944e1`；Tool.html 與 index.html L50–54 一致、CI 綠燈、gate PASS）。現行任務：**PR3（C）**，分兩階段——第一階段只做詞庫審計（`tests/audit_dict.py`）並寫 checkpoint 停低等 gate 決定增補清單；第二階段按批准清單改詞庫、重建、驗收。推送一律由健新 PowerShell 親手做（Antigravity 非互動環境推唔到），Muse 開 PR 並 gate review。
+> **狀態（2026-12-07 12:49 HKT）**：PR1（B）已 merge（PR #1，`eca6a5f`）；PR2（A）已 merge（PR #2，`be944e1`）；PR3（C）已 merge（PR #3，`777471d`）；PR4 字形修復 + v2.900 已 merge（PR #4，merge commit `1ea05c4`；靚／煲／口旁／豈按健新參考字形修復，冇、乜先刪去待補，audit 零問題、verify 84/84、CI 綠燈、gate PASS）。現行版本 **v2.900**（glyphs 19,117／20,457／19,163；GSUB 53,358，餘量 12,178；cmap 14,158）。待辦：Pages 實機再驗 v2.900（讀音 + 字形）；冇、乜補字方案（評估全字庫字形授權）；index.html「切換只讀預覽」按鈕去留未定。推送一律由健新 PowerShell 親手做（Antigravity 非互動環境推唔到、額度 2026-12-14 08:40 HKT 刷新），Muse 開 PR 並 gate review。
 
 ## 角色與守則
 
 - Muse：規劃、gate review、報告百分比；不直接改字型檔案。
 - Antigravity：本機 `C:\Users\wowuw\OneDrive\Desktop\SchoolFont` 施工與測試；一個 PR 一個模組；完成即停，等 gate。
 - 健新：決定 merge、iPhone 最終驗收、升版決定。
-- 版本維持 **2.800**（不升版）。授權護欄：自由香港楷書 CC BY 4.0、Nunito Bold SIL OFL 1.1、Rime 粵拼 CC BY 4.0、fontTools/Tailwind MIT——不得移除或改動任何歸屬聲明。
-- 開工前必讀 `GEMINI.md` 全文並跟從（含第 5 節：重建前問版本號——今輪已定維持 2.800；同步更新 .md；維護 work_logs/）。
+- 版本現行 **v2.900**（升版須健新決定）。授權護欄：自由香港楷書 CC BY 4.0、Nunito Bold SIL OFL 1.1、Rime 粵拼 CC BY 4.0、fontTools/Tailwind MIT——不得移除或改動任何歸屬聲明。
+- 開工前必讀 `GEMINI.md` 全文並跟從（含第 5 節：重建前問版本號；同步更新 .md；維護 work_logs/）。
 - 額度守則：只讀本檔列明檔案，唔好全 repo 探索、唔好用 subagent；Medium effort；每步 checkpoint；週額度剩 <25% 即停低報告；任何一步 15 分鐘無進展即報告卡點與已試方法。
 - 基準（2026-12-04 已驗證）：glyphs Solid 19,087／Dotted 20,446／Hollow 19,135（/65,535）；GSUB 53,186 bytes（上限 65,536，餘量約 11KB）；零 overflowed 警告；無 LookupType 7；含 rclt+calt+GDEF。
 
