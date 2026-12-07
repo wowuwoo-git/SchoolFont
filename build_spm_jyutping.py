@@ -1950,9 +1950,9 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg,
     cpal.version = 0
     cpal.numPaletteEntries = 3
     cpal.palettes = [[
-        C_P_A_L_.Color(*hanzi_color),
-        C_P_A_L_.Color(*cfg["color_onset"]),
-        C_P_A_L_.Color(*cfg["color_rime"]),
+        C_P_A_L_.Color(red=hanzi_color[0], green=hanzi_color[1], blue=hanzi_color[2], alpha=hanzi_color[3]),
+        C_P_A_L_.Color(red=cfg["color_onset"][0], green=cfg["color_onset"][1], blue=cfg["color_onset"][2], alpha=cfg["color_onset"][3]),
+        C_P_A_L_.Color(red=cfg["color_rime"][0], green=cfg["color_rime"][1], blue=cfg["color_rime"][2], alpha=cfg["color_rime"][3]),
     ]]
     cjk_font["CPAL"] = cpal
 
