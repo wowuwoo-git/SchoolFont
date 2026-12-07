@@ -12,4 +12,5 @@
    * **Git Commit 與待辦事項**
 
 ## 近期日誌索引
+* [2026-12-07.md](./2026-12-07.md)：PR1（B 地基）建立字型自動化驗收腳本 `tests/verify_spm_fonts.py`、驗收詞表及 GitHub Actions CI；於 v2.800 基準實測發現 `post` format 3.0 導致 `jp_*` 名稱不保留於 `.ttf` 之卡點並回報 gate review。
 * [2026-12-04.md](./2026-12-04.md)：排查並修復 iPhone 瀏覽器多音詞自動變音（`GSUB` `calt`/`rclt`）失效問題，並建立每日工作紀錄機制與更新技術文件。

@@ -84,6 +84,14 @@
 * **`Final glyphs count: 19087 / 65535 (29.1% used, 46448 remaining)`**：顯示目前字形總數與剩餘容量，只要低於 $100\%$ 即代表完全正常。
 * **建置過程應無 `overflowed` 警告**：目前建置程式會自動壓縮合併雙字詞並拆分查找表（同時編譯 `rclt`、`calt` 與 `GDEF`），將 `GSUB` 維持在 $64\text{ KB}$ 內（約 $53\text{ KB}$）以確保 iPhone／iPad 變音正常；若未來因大幅擴充詞庫而出現 `Contextual format 3 ... overflowed` 警告，需注意 iOS 裝置的多音詞自動變音可能失效。
 
+### 建置後驗收
+每次建置完成後、安裝或推送至 GitHub 之前，請務必執行自動化驗收腳本檢查三套 `.ttf` 字型（檔案齊備、字形數低於 $65,535$、`GSUB` 大小與餘量、無 `LookupType 7`、具備 `rclt`/`calt`/`GDEF`/`COLR`/`CPAL`/Format 12 `cmap` 與驗收詞表）：
+```powershell
+py tests\verify_spm_fonts.py
+```
+*(若系統提示找不到 `py`，請改輸入 `python tests\verify_spm_fonts.py`)*
+* **驗收原則**：若輸出出現任何 `FAIL`（回傳碼非 `0`），**請勿發布或推送至 GitHub**，應先排查失敗項目並修正後再重新驗收，待全數 `PASS` 後才進行安裝與同步上線。
+
 ---
 
 ## 第四章：如何在本機 Windows 電腦更新安裝字型
