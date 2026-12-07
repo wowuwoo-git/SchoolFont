@@ -26,6 +26,7 @@
   * **《自由香港楷書》**（Free Hong Kong Font Project）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
   * **Nunito Bold**（Google Fonts / Vernon Adams）：SIL 開源字型授權 1.1（SIL OFL 1.1）。
   * **Rime 粵拼詞庫**（`rime-cantonese`）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
+  * **全字庫正楷體**（中華民國數位發展部 [2022] [全字庫]，CNS11643）：SIL 開源字型授權 1.1（SIL OFL 1.1），按需抽字補缺。
   * **fontTools** & **Tailwind CSS**：MIT License。
 
 ## 相關文件與工作紀錄
