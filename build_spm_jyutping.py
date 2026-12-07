@@ -316,7 +316,8 @@ def load_local_rime_dict(cfg, custom_dict):
     fallback_canto = custom_dict["fallback_canto_jp"]
     priority_dict = custom_dict["priority_words"]
 
-    # 1. 讀取 Rime 單字表
+    # 1. 讀取 Rime 單字表（預設讀音：無百分比欄的主讀音優先，否則取最高百分比）
+    char_entries = {}
     with open("jyut6ping3.chars.dict.yaml", "r", encoding="utf-8") as f:
         for line in f:
             if "\t" in line and not line.startswith("#"):
@@ -331,8 +332,17 @@ def load_local_rime_dict(cfg, custom_dict):
                         or (char in extra_canto_chars)
                         or (char in fallback_canto)
                     )
-                    if is_cjk and char not in char_map:
-                        char_map[char] = jp
+                    if is_cjk:
+                        pct = None
+                        if len(parts) >= 3 and parts[2].strip().endswith("%"):
+                            try:
+                                pct = float(parts[2].strip().rstrip("%"))
+                            except ValueError:
+                                pct = None
+                        char_entries.setdefault(char, []).append((jp, pct))
+    for char, readings in char_entries.items():
+        main_reading = next((jp for jp, pct in readings if pct is None), None)
+        char_map[char] = main_reading if main_reading is not None else max(readings, key=lambda item: item[1])[0]
 
     # 套用 YAML 單字預設讀音覆蓋與粵語口語字保底讀音
     for ch, jp in default_overrides.items():
@@ -368,14 +378,75 @@ def load_local_rime_dict(cfg, custom_dict):
     for ch, (_, jp) in missing_char_candidates.items():
         char_map[ch] = jp
 
-    for weight, word, jps in raw_word_entries:
-        if all(c in char_map for c in word):
-            if any(char_map.get(c) != j for c, j in zip(word, jps)):
-                word_list.append((weight, word, jps))
+    # 3. 每詞先選最佳條目（避懶音、貼近預設、權重高），再以 YAML priority_words 強制覆寫
+    def _toneless(jp):
+        return jp.rstrip("123456")
+
+    def _is_lazy_reading(main_toneless, variant_toneless):
+        if main_toneless == variant_toneless:
+            return False
+        candidates = set()
+        if main_toneless.endswith("ing"):
+            candidates.add(main_toneless[:-3] + "eng")
+        if main_toneless.startswith("n") and not main_toneless.startswith("ng"):
+            candidates.add("l" + main_toneless[1:])
+        if main_toneless.startswith("l"):
+            candidates.add("n" + main_toneless[1:])
+        if main_toneless.startswith("ng"):
+            candidates.add(main_toneless[2:])
+        candidates.add("ng" + main_toneless)
+        if main_toneless.startswith("gw"):
+            candidates.add("g" + main_toneless[2:])
+        if main_toneless.startswith("kw"):
+            candidates.add("k" + main_toneless[2:])
+        if "aa" in main_toneless:
+            candidates.add(main_toneless.replace("aa", "a", 1))
+        if main_toneless.endswith("aau"):
+            candidates.add(main_toneless[:-3] + "ou")
+        elif main_toneless.endswith("au"):
+            candidates.add(main_toneless[:-2] + "ou")
+        if main_toneless.startswith("z"):
+            candidates.add("j" + main_toneless[1:])
+        if main_toneless.endswith("ei"):
+            candidates.add(main_toneless[:-2] + "e")
+        elif main_toneless.endswith("e"):
+            candidates.add(main_toneless[:-1] + "i")
+        if main_toneless.endswith("ou"):
+            candidates.add(main_toneless[:-2] + "u")
+        if "eoi" in main_toneless:
+            candidates.add(main_toneless.replace("eoi", "oi", 1))
+        return variant_toneless in candidates
+
+    from fontTools.ttLib import TTFont as _TTFont
+
+    _base_cmap = _TTFont("Free-HK-Kai_4700.ttf").getBestCmap()
+    covered_chars = {chr(cp) for cp in _base_cmap}
+    covered_chars.update(c for c in custom_dict.get("compound_characters", {}) if len(c) == 1)
+    covered_chars.update(fallback_canto)
+    covered_chars.update(cfg.get("twkai_replace_chars", ""))
+    covered_chars.update(c for w in priority_dict for c in w)
+    covered_chars.update("冇乜")
+
+    best_entries = {}
+    for idx, (weight, word, jps) in enumerate(raw_word_entries):
+        if not all(c in char_map for c in word):
+            continue
+        toneless_matches = sum(1 for c, j in zip(word, jps) if _toneless(j) == _toneless(char_map[c]))
+        exact_matches = sum(1 for c, j in zip(word, jps) if j == char_map[c])
+        lazy_count = sum(1 for c, j in zip(word, jps) if _is_lazy_reading(_toneless(char_map[c]), _toneless(j)))
+        key = (-lazy_count, toneless_matches, weight, exact_matches, -idx)
+        if word not in best_entries or key > best_entries[word][0]:
+            best_entries[word] = (key, weight, jps)
+
+    word_list = []
+    for word, (key, weight, jps) in best_entries.items():
+        if not all(c in covered_chars for c in word):
+            continue
+        diffs = [(c, j) for c, j in zip(word, jps) if _toneless(j) != _toneless(char_map[c])]
+        if diffs and any(not _is_lazy_reading(_toneless(char_map[c]), _toneless(j)) for c, j in diffs):
+            word_list.append((weight, word, jps))
 
     word_list.sort(key=lambda x: x[0], reverse=True)
-
-    # 3. 先從 Rime 詞庫選取高頻多音詞，再以 YAML priority_words 強制覆寫
     max_words = cfg["max_words"]
     word_map = {}
     for _, w, j in word_list:
@@ -389,7 +460,8 @@ def load_local_rime_dict(cfg, custom_dict):
         f"Loaded {len(char_map)} common chars, {len(word_map)} core multi-pronunciation words "
         f"(including {len(priority_dict)} custom YAML rules)."
     )
-    return char_map, word_map
+    candidate_chars = {c for w in best_entries for c in w}
+    return char_map, word_map, candidate_chars
 
 
 def draw_text_outline(latin_font, target_glyf, text, scale, start_x, y_offset):
@@ -1167,7 +1239,7 @@ def build_standalone_iphone_html(cfg, font_paths):
     print(f"SUCCESS! Generated standalone iPhone HTML: {output_html} ({size_mb:.2f} MB)")
 
 
-def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg):
+def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg, candidate_chars):
     """建置單一字型變體（實心版、虛線描寫版 或 中空軌道版）。"""
     style_mode = variant_cfg["mode"]
     output_path = variant_cfg["output_path"]
@@ -1226,6 +1298,7 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
         target_chars = set()
         for w in word_map:
             target_chars.update(w)
+        target_chars.update(candidate_chars)
         target_chars.update(custom_dict["fallback_canto_jp"].keys())
         target_chars.update(cfg.get("twkai_replace_chars", ""))
         target_chars.update("冇乜")
@@ -1943,7 +2016,7 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
 def build_font():
     """讀取外部 YAML 設定與字典，依序生成帶版本號的實心字、虛線字、中空字及 iOS 離線版。"""
     cfg, custom_dict = load_all_configs()
-    char_map, word_map = load_local_rime_dict(cfg, custom_dict)
+    char_map, word_map, candidate_chars = load_local_rime_dict(cfg, custom_dict)
 
     variants = [
         {
@@ -1974,7 +2047,7 @@ def build_font():
         variants = [v for v in variants if v["mode"] == only]
         assert variants, f"unknown variant: {only}"
     for variant_cfg in variants:
-        build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
+        build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg, candidate_chars)
 
     if only:
         print(f"Skipped standalone offline HTML (single-variant build: {only})")

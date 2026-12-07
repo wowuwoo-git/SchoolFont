@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # SPM粵拼（雙色無聲調）字型外觀、色彩與排版設定檔 (spm_config.yaml)
 # 開發單位：匡智紹邦晨輝學校
 # 說明：修改本檔案的版本號、顏色或參數後，直接雙擊 build_spm_jyutping.bat 即可生效，
@@ -14,6 +14,7 @@ files:
   fallback_cjk_fonts: ["TW-Kai.ttf", "TW-Kai-Ext-B.ttf", "TW-Kai-Plus.ttf", "TW-Kai-Ext-G.ttf"]
   fallback_priority: "compound_first"   # 模式 B：自由香港楷書 > 組字 > TW-Kai 補缺
   twkai_replace_chars: "淼焱鑫垚犇燚朤旮旯饕芯曇煲靚捺筲餮囹圄昱玥枘桀鎧楣勛襄鄯愷葆潁"
+  twkai_missing_chars: "𫫃𫬷𭉝"  # 全字庫四檔皆無此三字，audit [6] 豁免
   output_solid_prefix: "SPMJyutping_Solid"
   output_dotted_prefix: "SPMJyutping_Dotted"
   output_hollow_prefix: "SPMJyutping_Hollow"
@@ -37,7 +38,7 @@ colors:
   hanzi_hollow: "#475569"     # 中空字軌道邊線顏色（石板灰）
 
 typography:
-  max_words: 6000             # 最多收錄多音詞與四字成語數量（總字形約 19,087（29.1%），遠低於 65,535 上限）
+  max_words: 3000             # 最多收錄多音詞與四字成語數量（總字形約 21,305（32.5%），遠低於 65,535 上限；GSUB 48,242 bytes）
   pinyin_scale: 0.34          # 上方粵拼字母相對於漢字的縮放比例
   pinyin_y_offset: 870        # 上方粵拼字母的垂直基準高度
   line_ascender: 1350         # 字型上行高度（預留充足空間顯示上方粵拼，避免裁切）

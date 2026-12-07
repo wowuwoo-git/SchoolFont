@@ -81,8 +81,9 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
    - `COLR` v0 底層漢字使用 OpenType 保留前景色索引 **`0xFFFF`**（讓使用者在 Word / PowerPoint / 網頁自由更改文字顏色而不影響上方雙色粵拼）；上方粵拼以 `pinyin_scale * (cjk_upem / latin_upem)` 縮放、置中對齊漢字外框並放置於 `pinyin_y_offset`，以 `ly_o_{onset}_{x}`（colorID `1`）與 `ly_r_{rime}_{x}`（colorID `2`）共用圖層字形。
 5. **OpenType `rclt` / `calt` 上下文多音規則與 `GDEF`（CoreText 相容架構）**：
    - 依詞長由長至短排序 `word_map` 確保長詞優先；僅在詞中字元讀音不同於 `char_map` 預設時建立變體字形 `jp_{code:04X}_{onset}_{rime}`。
+   - 讀音揀選（PR6）：單字預設用 Rime 主讀音（無百分比欄條目優先，否則最高百分比），自定義覆蓋優先；詞彙每詞揀最佳條目（避懶音 > 貼近預設 > 權重），懶音模式（ing→eng、n/l 互換、ng 脫落、gw/kw 簡化、aa→a 等）唔入規則；`max_words` 上限 3,000（priority 768 條強制收錄，不受上限影響）；全字庫抽字目標包括所有最佳條目詞彙出現字。
    - **防止 64 KB 溢出與 `LookupType 7`（`ExtensionSubst`）策略**：`3` 字以上詞組依詞長與詞組邊界拆分為多個獨立 lookup（每組不超過 `250` 條）；`2` 字詞依 `(輸入字, 目標字)` 合併為字形類別 `[...]` 並放入 `spm_w2`（且第 2 字回溯規則置於第 1 字前瞻規則之前以維持詞組優先權）。
-   - 將所有 lookups 同時註冊於 **`rclt`** 與 **`calt`**（涵蓋 `DFLT`、`latn`、`hani` 及 `ZHH`/`ZHT`/`ZHS`），並一併寫入 **`GDEF`**（`GlyphClassDef`）表，使整張 `GSUB` 維持在 **64 KB 以內**（目前約 `53 KB`）、**不產生 `LookupType 7` 擴展包裝**，確保 Apple CoreText（iOS Safari / Chrome / Pages）與 Windows HarfBuzz 皆能正常觸發變音。
+   - 將所有 lookups 同時註冊於 **`rclt`** 與 **`calt`**（涵蓋 `DFLT`、`latn`、`hani` 及 `ZHH`/`ZHT`/`ZHS`），並一併寫入 **`GDEF`**（`GlyphClassDef`）表，使整張 `GSUB` 維持在 **64 KB 以內**（目前約 `47 KB`）、**不產生 `LookupType 7` 擴展包裝**，確保 Apple CoreText（iOS Safari / Chrome / Pages）與 Windows HarfBuzz 皆能正常觸發變音。
    - 若未來大幅擴增詞庫導致建置終端機再次出現 `Contextual format 3 ... overflowed` 警告，代表 `GSUB` 超出 64 KB，須檢視拆分／合併策略以免影響 iOS 變音。
 6. **版本中繼資料與離線打包**：
    - 寫入 `head.fontRevision`、`name` 表（含英文名與 `0x0C04`／`0x0404` 繁中名稱、版本與建置時間戳）及補齊 `vmtx`。
@@ -96,10 +97,10 @@ TrueType / OpenType 單一字型檔案硬性上限為 **65,535 個 glyphs**。�
 `Final glyphs count: <N> / 65535 (<pct>% used, <rem> remaining)`
 
 ### 3.1 目前容量組成（`v3.000`，`max_words: 6000`）
-依據建置輸出統計，單一字型總字形數約 **19,926 個**（實心版約佔 **30.4%**，虛線版 21,338 個約 **32.6%**，中空版 19,973 個約 **30.5%**），尚餘逾 **44,000** 個空間；GSUB 為 61,662 bytes（餘量 3,874），cmap 14,524：
+依據建置輸出統計，單一字型總字形數約 **21,305 個**（實心版約佔 **32.5%**，虛線版 23,228 個約 **35.4%**，中空版 21,355 個約 **32.6%**），尚餘逾 **42,000** 個空間；GSUB 為 48,242 bytes（餘量 17,294），cmap 16,128：
 - 基礎楷書（`Free-HK-Kai_4700.ttf` 原有字形）：約 `5,100`
 - 自組缺字（`hkscs_*`）：約 `152`
-- 全字庫正楷體抽字（`twkai_*`，模式 B 補缺）：`394`
+- 全字庫正楷體抽字（`twkai_*`，模式 B 補缺）：`1,998`
 - 聲韻母圖層（`ly_o_*` / `ly_r_*`）：約 `4,500`
 - 多音變體（`jp_*`）：約 `9,300`
 
