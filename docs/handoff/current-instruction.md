@@ -119,3 +119,14 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 7. 驗證：audit 歸零、verify 84/84、輸出 cmap 含煲冇捺浹靚咩乜、GSUB 餘量報告、預覽圖 docs/handoff/preview_pr3.png（煲仔飯/冇問題/一撇一捺/汗流浹背/平靚正/咩咁邯/樂團行長銀行校長）供肉眼 gate。預覽字形明顯錯誤可調整 crop 帶一次重建再預覽；第二次仍錯即停低報告。
 8. Fallback：部件來源字不在基礎 cmap 即停低報告（唔好估替代）；GSUB overflowed 或 ≥65,536 先撤行長+樂團重建，仍超限停低報告，唔自行改 max_words。
 
+
+
+---
+
+## 狀態更新（2026-12-07 11:39 HKT）
+
+- **PR3 已 merge**：PR #3，merge commit `777471d`（head `836e96f`）。Gate PASS：詞庫 diff 與裁決吻合、本機 audit 零問題、verify 84/84、GSUB 53,424 bytes（餘量 12,112）、CI verify-fonts passing（含 audit 步驟）、預覽圖字形可辨。
+- **A+B+C 三個 PR 全部完成**：PR1（B 驗收 harness+CI）`eca6a5f`、PR2（A Tool.html rclt）`be944e1`、PR3（C 詞庫審計與缺字增補）`777471d`。版本維持 v2.800。
+- **下一步（健新）**：本機 `git checkout main; git pull` 同步，重新安裝三套字型，iPhone 實機測試句子「銀行行人行路去旅行」及新字詞（煲仔飯、冇問題、樂團、行長）。
+- **待決定**：2.900 升版（升版前按 GEMINI.md §5 先確認版本號並同步文件）；index.html「切換只讀預覽」按鈕去留。
+- **巡航**：`schoolfont-autopilot` 維持停用（健新 2026-12-07 指示慳額度）；Antigravity baseline quota 2026-12-14 08:40 HKT 刷新。
