@@ -21,3 +21,9 @@ scan_ver.py
 edit_pr5.py
 fix_audit.py
 bump_v3000.py
+diag_defaults*.py
+diag_extract.py
+edit_pr6.py
+edit_pr6b.py
+defaults_change.txt
+suspicious.txt

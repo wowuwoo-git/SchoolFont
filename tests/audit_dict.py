@@ -91,6 +91,7 @@ def parse_syllables(val: object) -> list[str]:
 def load_rime_chars(path: Path, fallback_canto: dict[str, str], default_overrides: dict[str, str]) -> dict[str, str]:
     extra_canto_chars = "𠲖𠺬𠺖𠹌𠹻𣘼"
     char_map: dict[str, str] = {}
+    char_entries: dict[str, list[tuple[str, float | None]]] = {}
     with path.open("r", encoding="utf-8") as f:
         for line in f:
             if "\t" in line and not line.startswith("#"):
@@ -105,8 +106,17 @@ def load_rime_chars(path: Path, fallback_canto: dict[str, str], default_override
                         or (ch in extra_canto_chars)
                         or (ch in fallback_canto)
                     )
-                    if is_cjk and ch not in char_map:
-                        char_map[ch] = jp
+                    if is_cjk:
+                        pct = None
+                        if len(parts) >= 3 and parts[2].strip().endswith("%"):
+                            try:
+                                pct = float(parts[2].strip().rstrip("%"))
+                            except ValueError:
+                                pct = None
+                        char_entries.setdefault(ch, []).append((jp, pct))
+    for ch, readings in char_entries.items():
+        main_reading = next((jp for jp, pct in readings if pct is None), None)
+        char_map[ch] = main_reading if main_reading is not None else max(readings, key=lambda item: item[1])[0]
     for ch, jp in default_overrides.items():
         char_map[ch] = jp
     for ch, jp in fallback_canto.items():
@@ -119,6 +129,7 @@ def load_rime_words_index(
     char_map: dict[str, str],
     priority_dict: dict[str, list[str]],
     max_words: int,
+    covered_chars: set[str],
 ) -> tuple[dict[str, list[tuple[int, list[str], str, float]]], dict[str, list[str]]]:
     """Index all entries in jyut6ping3.words.dict.yaml and simulate build_spm_jyutping word_map."""
     all_rows: dict[str, list[tuple[int, list[str], str, float]]] = defaultdict(list)
@@ -147,11 +158,60 @@ def load_rime_words_index(
     for ch, (_, jp) in missing_char_candidates.items():
         sim_char_map[ch] = jp
 
+    def _toneless(jp: str) -> str:
+        return jp.rstrip("123456")
+
+    def _is_lazy_reading(main_toneless: str, variant_toneless: str) -> bool:
+        if main_toneless == variant_toneless:
+            return False
+        candidates: set[str] = set()
+        if main_toneless.endswith("ing"):
+            candidates.add(main_toneless[:-3] + "eng")
+        if main_toneless.startswith("n") and not main_toneless.startswith("ng"):
+            candidates.add("l" + main_toneless[1:])
+        if main_toneless.startswith("l"):
+            candidates.add("n" + main_toneless[1:])
+        if main_toneless.startswith("ng"):
+            candidates.add(main_toneless[2:])
+        candidates.add("ng" + main_toneless)
+        if main_toneless.startswith("gw"):
+            candidates.add("g" + main_toneless[2:])
+        if main_toneless.startswith("kw"):
+            candidates.add("k" + main_toneless[2:])
+        if "aa" in main_toneless:
+            candidates.add(main_toneless.replace("aa", "a", 1))
+        if main_toneless.endswith("aau"):
+            candidates.add(main_toneless[:-3] + "ou")
+        elif main_toneless.endswith("au"):
+            candidates.add(main_toneless[:-2] + "ou")
+        if main_toneless.startswith("z"):
+            candidates.add("j" + main_toneless[1:])
+        if main_toneless.endswith("ei"):
+            candidates.add(main_toneless[:-2] + "e")
+        elif main_toneless.endswith("e"):
+            candidates.add(main_toneless[:-1] + "i")
+        if main_toneless.endswith("ou"):
+            candidates.add(main_toneless[:-2] + "u")
+        if "eoi" in main_toneless:
+            candidates.add(main_toneless.replace("eoi", "oi", 1))
+        return variant_toneless in candidates
+
+    best_entries: dict[str, tuple[tuple, float, list[str]]] = {}
+    for idx, (weight, word, jps) in enumerate(raw_word_entries):
+        if not all(c in sim_char_map and c in covered_chars for c in word):
+            continue
+        toneless_matches = sum(1 for c, j in zip(word, jps) if _toneless(j) == _toneless(sim_char_map[c]))
+        exact_matches = sum(1 for c, j in zip(word, jps) if j == sim_char_map[c])
+        lazy_count = sum(1 for c, j in zip(word, jps) if _is_lazy_reading(_toneless(sim_char_map[c]), _toneless(j)))
+        key = (-lazy_count, toneless_matches, weight, exact_matches, -idx)
+        if word not in best_entries or key > best_entries[word][0]:
+            best_entries[word] = (key, weight, jps)
+
     word_list: list[tuple[float, str, list[str]]] = []
-    for weight, word, jps in raw_word_entries:
-        if all(c in sim_char_map for c in word):
-            if any(sim_char_map.get(c) != j for c, j in zip(word, jps)):
-                word_list.append((weight, word, jps))
+    for word, (key, weight, jps) in best_entries.items():
+        diffs = [(c, j) for c, j in zip(word, jps) if _toneless(j) != _toneless(sim_char_map[c])]
+        if diffs and any(not _is_lazy_reading(_toneless(sim_char_map[c]), _toneless(j)) for c, j in diffs):
+            word_list.append((weight, word, jps))
     word_list.sort(key=lambda x: x[0], reverse=True)
 
     word_map: dict[str, list[str]] = {}
@@ -300,8 +360,19 @@ def main() -> int:
     char_map = load_rime_chars(
         repo_root / "jyut6ping3.chars.dict.yaml", fallback_canto, default_overrides
     )
+    _replace_chars = ""
+    for _line in (repo_root / "spm_config.yaml").read_text(encoding="utf-8").splitlines():
+        if _line.startswith("twkai_replace_chars:"):
+            _replace_chars = _line.split(":", 1)[1].strip().strip('"').strip("'")
+            break
+    covered_chars = {chr(cp) for cp in base_cmap}
+    covered_chars.update(c for c in compound_map if len(c) == 1)
+    covered_chars.update(fallback_canto)
+    covered_chars.update(_replace_chars)
+    covered_chars.update(c for w in priority_dict for c in w)
+    covered_chars.update("冇乜")
     rime_words, sim_word_map = load_rime_words_index(
-        repo_root / "jyut6ping3.words.dict.yaml", char_map, priority_dict, max_words
+        repo_root / "jyut6ping3.words.dict.yaml", char_map, priority_dict, max_words, covered_chars
     )
 
     print("[5] Candidate words audit (jyut6ping3.words.dict.yaml + current build word_map):")
@@ -342,8 +413,49 @@ def main() -> int:
             tw_missing.append(ttf_name)
     print()
 
+    print("[7] Default-reading sanity check (no 0% default unless overridden):")
+    zero_pct_defaults: list[str] = []
+    chars_entries: dict[str, list[tuple[str, float | None]]] = {}
+    chars_path = Path("jyut6ping3.chars.dict.yaml")
+    if chars_path.exists():
+        for line in chars_path.read_text(encoding="utf-8").splitlines():
+            if "\t" in line and not line.startswith("#"):
+                parts = line.split("\t")
+                ch, jp = parts[0].strip(), parts[1].strip()
+                if len(ch) == 1:
+                    pct = None
+                    if len(parts) >= 3 and parts[2].strip().endswith("%"):
+                        try:
+                            pct = float(parts[2].strip().rstrip("%"))
+                        except ValueError:
+                            pct = None
+                    chars_entries.setdefault(ch, []).append((jp, pct))
+    overrides_map: dict[str, str] = {}
+    in_overrides = False
+    for line in Path("spm_custom_dict.yaml").read_text(encoding="utf-8").splitlines():
+        if line.startswith("default_char_overrides:"):
+            in_overrides = True
+            continue
+        if in_overrides and line and not line.startswith(" "):
+            break
+        if in_overrides and ":" in line:
+            key, _, val = line.strip().partition(":")
+            if len(key) == 1:
+                overrides_map[key] = val.strip()
+    for ch, readings in chars_entries.items():
+        if ch in overrides_map:
+            continue
+        main_reading = next((jp for jp, pct in readings if pct is None), None)
+        effective = main_reading if main_reading is not None else max(readings, key=lambda item: item[1])[0]
+        pct_of_effective = next((pct for jp, pct in readings if jp == effective), None)
+        if pct_of_effective == 0.0:
+            zero_pct_defaults.append(ch)
+    print(f"  - chars with 0% default reading: {len(zero_pct_defaults)} {''.join(zero_pct_defaults[:40])}")
+    print()
+
     has_issues = bool(
         syllable_mismatches
+        or zero_pct_defaults
         or total_dups
         or unresolved_parts
         or subpart_missing_src
