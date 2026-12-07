@@ -31,8 +31,8 @@ font_names:
 
 colors:
   # 支援 #RRGGBB 或 #RRGGBBAA 十六進位色碼
-  onset: "#D32F2F"            # 聲母顏色（暖陶磚紅）
-  rime: "#00897B"             # 韻母顏色（晴空天藍）
+  onset: "#FF0000"            # 聲母顏色（暖陶磚紅）
+  rime: "#008B8B"             # 韻母顏色（晴空天藍）
   hanzi_solid: "#232323"      # 實心字筆畫顏色（深炭灰）
   hanzi_dotted: "#526680"     # 虛線字筆畫顏色（清晰灰藍，方便沿線描寫且不遮蓋筆跡）
   hanzi_hollow: "#475569"     # 中空字軌道邊線顏色（石板灰）
