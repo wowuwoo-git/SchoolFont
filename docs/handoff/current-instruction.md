@@ -130,3 +130,26 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 - **下一步（健新）**：本機 `git checkout main; git pull` 同步，重新安裝三套字型，iPhone 實機測試句子「銀行行人行路去旅行」及新字詞（煲仔飯、冇問題、樂團、行長）。
 - **待決定**：2.900 升版（升版前按 GEMINI.md §5 先確認版本號並同步文件）；index.html「切換只讀預覽」按鈕去留。
 - **巡航**：`schoolfont-autopilot` 維持停用（健新 2026-12-07 指示慳額度）；Antigravity baseline quota 2026-12-14 08:40 HKT 刷新。
+
+
+## PR5 指示：全字庫正楷體缺字補充（2026-12-07 規劃，待健新定模式）
+
+背景：冇、乜組字未達字形標準已刪去；健新提供《全字庫正楷體》整合設計文件（tw_kai.md）。Muse 已核實：授權為政府資料開放授權條款（GODL-1.0，須注明來源）＋ SIL OFL 1.1 雙授權；TW-Kai UPM 1024（縮放 1000/1024）；主字型 39,191 字形（BMP CJK 20,920 + Ext-A 6,582），另有 Ext-B、Plus 兩檔；下載：政府資料開放平臺 dataset 5961「全字庫楷體字型檔」Fonts_Kai.zip（約 55 MB，含三個 TTF）。
+
+### 模式（待健新決定，Muse 建議 B 先行）
+- 模式 B（compound_first，建議第一期）：現有 183 自組字保留（健新已逐字驗收），TW-Kai 只補基礎字型同組字都冇嘅字（冇、乜及 char_map 其他缺字）。風險最低。
+- 模式 A（tw_kai_first）：TW-Kai 原裝字形優先，組字只作保底／港式覆蓋。會換走大部分已驗收組字，須先出對照圖逐字揀，工作量大，建議第二期再評估。
+
+### 執行步驟（零額度路線，健新本機）
+0. 前置（人手）：健新下載 Fonts_Kai.zip，解壓三個 TW-Kai*.ttf 入 SchoolFont 資料夾；`git pull` 到最新 main。
+1. 唯讀診斷（先行，唔改任何檔）：驗證三檔存在、UPM、cmap 含冇（U+5187）／乜（U+4E5C）／𠲖（U+20C96）；統計 char_map 中基礎字型缺、TW-Kai 有嘅字數（dry-run 預期數）。輸出貼回 Bot，Muse 確認先入第 2 步。
+2. 改動：
+   - `.gitignore` 加 `TW-Kai*.ttf`。
+   - `spm_config.yaml` files 區加 `fallback_cjk_fonts: ["TW-Kai-98_1.ttf", "TW-Kai-Ext-B-98_1.ttf", "TW-Kai-Plus-98_1.ttf"]`、`fallback_priority: "compound_first"`（或健新定嘅模式）；`load_all_configs` 解析（缺檔自動略過並警告，唔報錯停機）。
+   - `build_spm_jyutping.py`：喺 `ensure_unicode_cmap_format12` 之後、組字引擎之前，加入按需抽字：目標字 = char_map ∪ fallback_canto_jp ∪ priority_words 用字，減基礎 cmap；模式 B 再減 compound_characters 單字鍵。抽字：DecomposingRecordingPen 展開、UPM 縮放、邊界框超出 y∈[-110,855] 或寬>1000 時等比微縮置中；命名 `twkai_XXXXX`，登錄 glyf/hmtx（adv 1000）同 cmap Format 4+12（跟現有 L1464–1468 寫法）。抽字喺虛線／中空轉換之前完成，自動繼承三層轉換同 0xFFFF 轉色。
+   - `spm_custom_dict.yaml`：加回 `乜: mat1`（fallback_canto_jp）同 `冇問題: [mou5, man6, tai4]`（priority_words）。
+   - 授權歸屬：README、Documentation、index.html 頁尾、GEMINI 護欄加入全字庫來源標示（中華民國數位發展部 [2022] [全字庫]；政府資料開放授權條款 https://data.gov.tw/license；SIL OFL 1.1）。衍生字型名維持 SPM粵拼（唔用 TW-Kai 名）。
+   - `tests/audit_dict.py`：加檢查——抽字目標字喺三套 TTF cmap 齊全；其餘檢查不變。
+3. 驗證：實心單建 → audit 零問題 → verify 84/84 → 預覽（冇問題、乜嘢、平靚正、煲仔飯 + 183 組字全圖確認無變）→ 全建 → 提交 PR5（分支 `feat/twkai-fallback`）。預期 glyphs 只加少量（抽字數以第 1 步 dry-run 為準），GSUB 餘量充足。
+4. Fallback：TW-Kai 檔缺失 → 建置略過抽字並警告，audit 會報冇／乜缺字（預期，唔好刪檢查遷就）；抽字邊界異常 → 該字略過並列入 checkpoint 報告，唔好猜測修正；任何一步 15 分鐘無進展 → 停低報告卡點。
+5. Gate：Muse 核對抽字清單、授權歸屬、預覽字形（冇須符合健新參考：丿斜跨一、𠂢下置）；merge 需健新批准；版本維持 v2.900 定升 v3.000 由健新定（重建前先問）。
