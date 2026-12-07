@@ -47,8 +47,11 @@
     /* 套用雙色粵拼字型的編輯區樣式（啟用 OpenType calt 多音詞自動變音） */
     .spm-jyutping-text {
       font-family: 'SPMJyutpingSolid', serif;
-      font-feature-settings: "calt" 1;
-      -webkit-font-feature-settings: "calt" 1;
+      font-variant-ligatures: contextual;
+      -webkit-font-variant-ligatures: contextual;
+      font-feature-settings: "rclt" 1, "calt" 1;
+      -webkit-font-feature-settings: "rclt" 1, "calt" 1;
+      text-rendering: optimizeLegibility;
       word-break: break-word;
       overflow-wrap: break-word;
       min-height: 160px;
