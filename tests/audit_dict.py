@@ -130,7 +130,7 @@ def load_rime_words_index(
     priority_dict: dict[str, list[str]],
     max_words: int,
     covered_chars: set[str],
-) -> tuple[dict[str, list[tuple[int, list[str], str, float]]], dict[str, list[str]]]:
+) -> tuple[dict[str, list[tuple[int, list[str], str, float]]], dict[str, list[str]], set[str]]:
     """Index all entries in jyut6ping3.words.dict.yaml and simulate build_spm_jyutping word_map."""
     all_rows: dict[str, list[tuple[int, list[str], str, float]]] = defaultdict(list)
     missing_char_candidates: dict[str, tuple[float, str]] = {}
@@ -198,7 +198,7 @@ def load_rime_words_index(
 
     best_entries: dict[str, tuple[tuple, float, list[str]]] = {}
     for idx, (weight, word, jps) in enumerate(raw_word_entries):
-        if not all(c in sim_char_map and c in covered_chars for c in word):
+        if not all(c in sim_char_map for c in word):
             continue
         toneless_matches = sum(1 for c, j in zip(word, jps) if _toneless(j) == _toneless(sim_char_map[c]))
         exact_matches = sum(1 for c, j in zip(word, jps) if j == sim_char_map[c])
@@ -207,8 +207,11 @@ def load_rime_words_index(
         if word not in best_entries or key > best_entries[word][0]:
             best_entries[word] = (key, weight, jps)
 
+    candidate_chars = {c for w in best_entries for c in w}
     word_list: list[tuple[float, str, list[str]]] = []
     for word, (key, weight, jps) in best_entries.items():
+        if not all(c in covered_chars for c in word):
+            continue
         diffs = [(c, j) for c, j in zip(word, jps) if _toneless(j) != _toneless(sim_char_map[c])]
         if diffs and any(not _is_lazy_reading(_toneless(sim_char_map[c]), _toneless(j)) for c, j in diffs):
             word_list.append((weight, word, jps))
@@ -221,7 +224,7 @@ def load_rime_words_index(
             if len(word_map) >= max(0, max_words - len(priority_dict)):
                 break
     word_map.update(priority_dict)
-    return all_rows, word_map
+    return all_rows, word_map, candidate_chars
 
 
 def main() -> int:
@@ -371,7 +374,7 @@ def main() -> int:
     covered_chars.update(_replace_chars)
     covered_chars.update(c for w in priority_dict for c in w)
     covered_chars.update("冇乜")
-    rime_words, sim_word_map = load_rime_words_index(
+    rime_words, sim_word_map, candidate_chars = load_rime_words_index(
         repo_root / "jyut6ping3.words.dict.yaml", char_map, priority_dict, max_words, covered_chars
     )
 
@@ -393,13 +396,18 @@ def main() -> int:
     print("[6] TW-Kai extraction targets in TTF cmaps:")
     cfg_text = (repo_root / "spm_config.yaml").read_text(encoding="utf-8")
     tw_targets = set("冇乜")
+    tw_targets.update(candidate_chars)
     tw_targets.update(fallback_canto.keys())
     for w in sim_word_map:
         tw_targets.update(w)
     for line in cfg_text.splitlines():
         if "twkai_replace_chars:" in line:
             tw_targets.update(line.split('"')[1])
-    tw_needed = {c for c in tw_targets if ord(c) not in base_cmap and c not in compound_map}
+    tw_missing_exempt = set()
+    for line in cfg_text.splitlines():
+        if "twkai_missing_chars:" in line:
+            tw_missing_exempt.update(line.split('"')[1])
+    tw_needed = {c for c in tw_targets if ord(c) not in base_cmap and c not in compound_map and c not in tw_missing_exempt}
     tw_missing: list[str] = []
     for ttf_name in ("SPMJyutping_Solid", "SPMJyutping_Dotted", "SPMJyutping_Hollow"):
         ttf_paths = sorted(repo_root.glob(ttf_name + "_v*.ttf"))

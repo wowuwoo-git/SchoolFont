@@ -429,7 +429,7 @@ def load_local_rime_dict(cfg, custom_dict):
 
     best_entries = {}
     for idx, (weight, word, jps) in enumerate(raw_word_entries):
-        if not all(c in char_map and c in covered_chars for c in word):
+        if not all(c in char_map for c in word):
             continue
         toneless_matches = sum(1 for c, j in zip(word, jps) if _toneless(j) == _toneless(char_map[c]))
         exact_matches = sum(1 for c, j in zip(word, jps) if j == char_map[c])
@@ -440,6 +440,8 @@ def load_local_rime_dict(cfg, custom_dict):
 
     word_list = []
     for word, (key, weight, jps) in best_entries.items():
+        if not all(c in covered_chars for c in word):
+            continue
         diffs = [(c, j) for c, j in zip(word, jps) if _toneless(j) != _toneless(char_map[c])]
         if diffs and any(not _is_lazy_reading(_toneless(char_map[c]), _toneless(j)) for c, j in diffs):
             word_list.append((weight, word, jps))
@@ -458,7 +460,8 @@ def load_local_rime_dict(cfg, custom_dict):
         f"Loaded {len(char_map)} common chars, {len(word_map)} core multi-pronunciation words "
         f"(including {len(priority_dict)} custom YAML rules)."
     )
-    return char_map, word_map
+    candidate_chars = {c for w in best_entries for c in w}
+    return char_map, word_map, candidate_chars
 
 
 def draw_text_outline(latin_font, target_glyf, text, scale, start_x, y_offset):
@@ -1236,7 +1239,7 @@ def build_standalone_iphone_html(cfg, font_paths):
     print(f"SUCCESS! Generated standalone iPhone HTML: {output_html} ({size_mb:.2f} MB)")
 
 
-def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg):
+def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg, candidate_chars):
     """建置單一字型變體（實心版、虛線描寫版 或 中空軌道版）。"""
     style_mode = variant_cfg["mode"]
     output_path = variant_cfg["output_path"]
@@ -1295,6 +1298,7 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
         target_chars = set()
         for w in word_map:
             target_chars.update(w)
+        target_chars.update(candidate_chars)
         target_chars.update(custom_dict["fallback_canto_jp"].keys())
         target_chars.update(cfg.get("twkai_replace_chars", ""))
         target_chars.update("冇乜")
@@ -2012,7 +2016,7 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
 def build_font():
     """讀取外部 YAML 設定與字典，依序生成帶版本號的實心字、虛線字、中空字及 iOS 離線版。"""
     cfg, custom_dict = load_all_configs()
-    char_map, word_map = load_local_rime_dict(cfg, custom_dict)
+    char_map, word_map, candidate_chars = load_local_rime_dict(cfg, custom_dict)
 
     variants = [
         {
@@ -2043,7 +2047,7 @@ def build_font():
         variants = [v for v in variants if v["mode"] == only]
         assert variants, f"unknown variant: {only}"
     for variant_cfg in variants:
-        build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
+        build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg, candidate_chars)
 
     if only:
         print(f"Skipped standalone offline HTML (single-variant build: {only})")
