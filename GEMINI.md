@@ -35,12 +35,12 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
 - `SPM粵拼文字測試.docx`：Word 字型實測文件。
 
 ### 1.4 建置產出與 `.gitignore` 排除項目
-- 產出字型（以 `spm_config.yaml` 的 `project.version` 命名，目前為 `v2.800`）：
-  - `SPMJyutping_Solid_v2.800.ttf`（實心認讀版）
-  - `SPMJyutping_Dotted_v2.800.ttf`（虛線描寫版）
-  - `SPMJyutping_Hollow_v2.800.ttf`（中空軌道版）
+- 產出字型（以 `spm_config.yaml` 的 `project.version` 命名，目前為 `v2.900`）：
+  - `SPMJyutping_Solid_v2.900.ttf`（實心認讀版）
+  - `SPMJyutping_Dotted_v2.900.ttf`（虛線描寫版）
+  - `SPMJyutping_Hollow_v2.900.ttf`（中空軌道版）
 - `.gitignore` 已排除：
-  - `*_Offline_*.html`（如 `SPM_Jyutping_iOS_Offline_v2.800.html`，約 66–70 MB，超過 GitHub 單檔上限）
+  - `*_Offline_*.html`（如 `SPM_Jyutping_iOS_Offline_v2.900.html`，約 66–70 MB，超過 GitHub 單檔上限）
   - `版本字型檔/`（舊版字型封存）、`原始檔/`（本地原始素材）
   - Office 鎖定檔 `~$*`、`.bak`、`.tmp`、`__pycache__/` 等。
 
@@ -95,10 +95,10 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
 TrueType / OpenType 單一字型檔案硬性上限為 **65,535 個 glyphs**。開發或調整參數時必須嚴格監控建置輸出日誌：
 `Final glyphs count: <N> / 65535 (<pct>% used, <rem> remaining)`
 
-### 3.1 目前容量組成（`v2.800`，`max_words: 6000`）
-依據專案說明文件統計，單一字型總字形數約 **19,087 個**（實心版約佔 **29.1%**，虛線版約 **31.2%**），尚餘逾 **45,000** 個空間：
+### 3.1 目前容量組成（`v2.900`，`max_words: 6000`）
+依據專案說明文件統計，單一字型總字形數約 **19,117 個**（實心版約佔 **29.2%**，虛線版約 **31.2%**），尚餘逾 **45,000** 個空間：
 - 基礎楷書（`Free-HK-Kai_4700.ttf` 原有字形）：約 `5,100`
-- 自組缺字（`hkscs_*`）：約 `150`
+- 自組缺字（`hkscs_*`）：約 `183`
 - 聲韻母圖層（`ly_o_*` / `ly_r_*`）：約 `4,500`
 - 多音變體（`jp_*`）：約 `9,300`
 
