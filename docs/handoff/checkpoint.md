@@ -109,3 +109,20 @@ Audit completed. Integrity issues found: YES
 
 ## 額度讀數
 * 本執行環境未提供週額度百分比 API 讀數。
+
+---
+
+## PR3 第二階段 Checkpoint（2026-12-07，健新 PowerShell 零額度路線執行，Muse 補記）
+
+* **任務**：PR3 第二階段修復與增補（gate 裁決 main `4b199b7`，健新批准連行長）。
+* **分支 / Commit**：`feat/dict-audit`，stage-2 commit `f9c4f2f`（7 files）。
+* **改動檔案**：`spm_custom_dict.yaml`、`tests/audit_dict.py`（有問題 exit 1）、`.github/workflows/verify-fonts.yml`（加 audit 步驟）、三套 `.ttf`、`docs/handoff/preview_pr3.png`。
+* **修復內容**：刪重複甘旁 L1503；乜改組字 [tb, 乜頭（羚丿裁切 [羚, 0.30, 0.45, 0.82, 0.95]）, 乙]，咩改用乜；煲 [tb, 保, 火底]、冇 [tb, 希頭（希頂部𠂉 [希, 0.00, 1.00, 0.70, 1.00]）, 乙]、捺 [lr, 手旁, 奈]、浹 [lr, 水旁, 夾]、靚 [lr, 青旁（請）, 見]（連 radical_styles 青旁）；priority_words 加樂團 [ngok6, tyun4]、行長 [hong4, zoeng2]。
+* **根因實測**：楷書輪廓合併，裁切以輪廓中心判定；「有」三條輪廓中心皆不在原裁切框，乜/冇初版組字落空。實測後改用「希」頂部輪廓（cy=0.868，𠂉）與全字型掃描搵到「羚」分離丿輪廓（cx=0.371, cy=0.881）。
+* **驗證結果（本機，2026-12-07 11:31 HKT）**：重建零 overflowed；audit `Integrity issues found: NO`（765 條 0 mismatch、重複 0、未解析部件 0、缺字 0）；verify 84/84 PASS；GSUB 53,424 bytes（餘量 12,112）；glyphs Solid 19,110 / Dotted 20,463 / Hollow 19,157；cmap 14,160，煲冇捺浹靚咩乜全部存在。
+* **預覽圖**：`docs/handoff/preview_pr3.png`（PIL 渲染只顯示預設讀音，語境變音以 GSUB 模擬驗證為準）。
+* **已完成**：第二階段全部修復、重建、驗收、預覽、提交推送；PR #3 已開。
+* **未完成**：Muse gate review（連預覽圖字形）、健新批准 merge；merge 後本機重裝字型及 iPhone 實機測試。
+* **風險**：組字字形（尤其冇、靚、煲）為部件拼合，比例以預覽圖肉眼驗收為準；行長讀音來源為銀行 hong4 + 校長 zoeng2 組合推定（Rime 詞庫未收錄），已由健新批准加入。
+* **下一步**：gate review 通過後健新批准 merge；其後 2.900 升版決定。
+* **額度**：Antigravity baseline quota 2026-12-14 08:40 HKT 刷新；本階段以零額度路線完成。
