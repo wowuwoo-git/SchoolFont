@@ -158,3 +158,4 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 淼、焱、鑫、垚、犇、燚、朤、旮、旯、饕、芯、曇、煲、靚、捺、筲、餮、囹、圄、昱、玥、枘、桀、鎧、楣、勛、襄、鄯、愷、葆、潁。
 （健新附讀音：淼 miu5、焱 jim6、鑫 jam1、垚 jiu4、犇 ban1、燚 jik6、朤 long5、旮 gaa1、旯 laa1、饕 tou1、芯 sam1、曇 taam4、餮 tit3、囹 ling4、圄 jyu5。）
 執行前診斷須逐字確認：TW-Kai 收錄、讀音來源（chars 詞庫／fallback／priority，缺讀音要補 fallback_canto_jp 先刪組字）、有冇其他組字用佢做部件（有就保留組字或同步改部件來源）。
+讀音原則（健新 2026-12-07 15:36 HKT）：繼續採用香港語言學學會粵語拼音方案（LSHK Jyutping，Rime 粵拼詞庫）；TW-Kai 只供應字形輪廓，唔改任何讀音；新增 fallback 讀音一律用 LSHK 粵拼（帶聲調數字作內部標記，顯示無聲調數字不變）。
