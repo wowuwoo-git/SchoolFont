@@ -1,0 +1,104 @@
+# SchoolFont 交接檔：A+B+C 升級（2026-12-07）
+
+> 本檔由 Muse（規劃/覆核）維護於 main。Antigravity（本機施工）開工前先 `git pull` 再讀本檔最新章節。
+> Antigravity 完成每個 PR 後，將 checkpoint 寫入 PR 分支的 `docs/handoff/checkpoint.md`，並在 PR 描述附同一內容。
+> Muse 巡航（每 40 分鐘輕量模式）會檢查 checkpoint/PR 並做 gate review；merge 需健新批准（今輪規則）。
+
+## 角色與守則
+
+- Muse：規劃、gate review、報告百分比；不直接改字型檔案。
+- Antigravity：本機 `C:\Users\wowuw\OneDrive\Desktop\SchoolFont` 施工與測試；一個 PR 一個模組；完成即停，等 gate。
+- 健新：決定 merge、iPhone 最終驗收、升版決定。
+- 版本維持 **2.800**（不升版）。授權護欄：自由香港楷書 CC BY 4.0、Nunito Bold SIL OFL 1.1、Rime 粵拼 CC BY 4.0、fontTools/Tailwind MIT——不得移除或改動任何歸屬聲明。
+- 開工前必讀 `GEMINI.md` 全文並跟從（含第 5 節：重建前問版本號——今輪已定維持 2.800；同步更新 .md；維護 work_logs/）。
+- 額度守則：只讀本檔列明檔案，唔好全 repo 探索、唔好用 subagent；Medium effort；每步 checkpoint；週額度剩 <25% 即停低報告；任何一步 15 分鐘無進展即報告卡點與已試方法。
+- 基準（2026-12-04 已驗證）：glyphs Solid 19,087／Dotted 20,446／Hollow 19,135（/65,535）；GSUB 53,186 bytes（上限 65,536，餘量約 11KB）；零 overflowed 警告；無 LookupType 7；含 rclt+calt+GDEF。
+
+## PR1（B 地基）：自動化驗收腳本 + CI
+
+分支：`feat/verify-harness`
+
+### 範圍
+1. 新增 `tests/acceptance_words.txt`，每行格式 `詞<TAB>字<TAB>onset<TAB>rime`，內容：
+   - 銀行 行 h ong
+   - 旅行 行 h ang
+   - 音樂 樂 ng ok
+   - 樂隊 樂 ng ok
+   - 校長 長 z oeng
+   - 長大 長 z oeng
+   - 量度 度 d ok
+   - 重視 重 z ung
+   - 綠在區區 區 k eoi
+   - 塞翁失馬 塞 c oi
+   - 仇恨 仇 c au
+   - 曾經 曾 c ang
+   - 一目十行 行 h ong
+2. 新增 `tests/verify_spm_fonts.py`（用 fontTools；讀 `spm_config.yaml` 版本號定位三套 TTF；逐項印 PASS/FAIL；任一 FAIL 以 exit 1 結束）：
+   - 三套字型存在；glyph 數 < 65,535 並印出數字
+   - GSUB 大小 < 65,536 bytes；GSUB lookups 無 LookupType 7；features 含 rclt、calt；GDEF 存在
+   - COLR、CPAL 存在；cmap 含 Format 12
+   - cmap 含 峰、𠲖（U+20A6E）、鰂、膾、栩
+   - acceptance_words 每行：字形 `jp_{字碼:04X}_{onset}_{rime}` 存在於 glyph order
+   - 印出 GSUB 餘量（65,536 − 實際大小）
+3. 新增 `.github/workflows/verify-fonts.yml`：push/PR 時安裝 fontTools 後執行 `python tests/verify_spm_fonts.py`（只驗證已提交 TTF，不重建字型）。
+4. 文件：`SPM_Operation_Manual.md` 新增「建置後驗收」一節（跑 verify，FAIL 不發布）；`GEMINI.md` 第 1.3 節加入 tests/ 兩檔與 CI；`work_logs/2026-12-07.md` 新建並更新 `work_logs/README.md` 索引。
+
+### 驗證（預期結果）
+- 本機 `py tests\verify_spm_fonts.py` 對現有 v2.800 字型全 PASS；glyphs 約 19087/20446/19135；GSUB 約 53186。
+- 若基準有 FAIL：停，checkpoint 報告邊項，唔好改腳本遷就結果。
+- PR 的 CI（verify-fonts）必須綠燈。
+
+### Checkpoint 內容
+任務、分支、commit、PR 連結、改動檔案、verify 完整輸出、CI 結果、已完成/未完成、風險、下一步、額度讀數（如可讀）。
+
+## PR2（A）：Tool.html 補 rclt + config 註解修正
+
+分支：`feat/tool-rclt`（PR1 merge 後才開工，開工前 pull 最新 main）
+
+### 範圍
+1. `SPM_Jyutping_Tool.html` 第 50–51 行：`"calt" 1` → `"rclt" 1, "calt" 1`（兩行）；`.spm-jyutping-text` 加入與 `index.html` 第 50–54 行一致的三行：
+   - `font-variant-ligatures: contextual;`
+   - `-webkit-font-variant-ligatures: contextual;`
+   - `text-rendering: optimizeLegibility;`
+2. `spm_config.yaml` 第 37 行註解：總字形「約 12,400」→「約 19,087（29.1%）」。
+3. `work_logs/2026-12-07.md` 追加 A 段落。
+
+### 驗證
+- grep Tool.html：rclt×2、font-variant-ligatures×2。
+- `git diff` 只涉及上述檔案；CI 綠燈。
+- 本機重建一次（版本維持 2.800）：無 overflowed；verify 全 PASS；離線 HTML 產生成功。checkpoint 附建置關鍵行。
+
+## PR3（C）：詞庫審計 + 增補 + 重建
+
+分支：`feat/dict-audit`（PR2 merge 後才開工）
+
+### 第一步：審計（唯讀，先審計後改）
+新增 `tests/audit_dict.py`（fontTools 讀 `Free-HK-Kai_4700.ttf` cmap），檢查並輸出審計表：
+1. `priority_words` 每條音節數 == 字數（不符即列出）
+2. 各 section 重複 key（列出）
+3. `compound_characters` 部件全部存在於 `subpart_sources`；subpart 來源字全部在基礎字型 cmap
+4. `priority_words` 每字在基礎 cmap 或 `compound_characters` 內（否則列出缺字）
+5. 候選詞查證（先 grep `jyut6ping3.words.dict.yaml` 收錄與讀音，再決定）：
+   - 樂器 [ngok6, hei3]、樂團 [ngok6, tyun4]、行業 [hong4, jip6]、行為 [hang4, wai4]、朝代 [ciu4, doi6]、行長 [hong4, zoeng2]
+   - 規則：未收錄或讀音不符才加入 `priority_words`；已正確收錄不加；查不到可靠來源不加，列入「待健新決定」並附證據行。
+
+### 第二步：修復與增補
+- 第 1–4 項問題先修復，修復後重跑審計至全綠。
+- 增補上限 10 詞（保護 GSUB 餘量）；每詞附查證證據。
+
+### 第三步：重建與驗收
+- `py build_spm_jyutping.py`：預期無 overflowed；glyphs 與基準相近（加詞可輕微上升）；verify 全 PASS；GSUB 仍 < 65,536 並報告餘量。
+- Fallback：overflowed 或 GSUB ≥ 65,536 → 停，報告 GSUB 大小，撤回新增詞中最後加入的一半，重建再驗；仍超限全撤新增詞並報告；不得自行改 `max_words`。
+- 建置逾 15 分鐘未完：報告最後輸出段落，不重跑第二次。
+- 文件：`work_logs/2026-12-07.md` 追加 C 段落（審計表、增補清單、建置數據）。
+
+## 通用 Fallback
+
+- `git status` 非 clean 或 HEAD 與預期不符：停，報告實際輸出，不自行 reset/clean。
+- push 被權限擋：停，報告錯誤原文；由健新用 VS Code Source Control 推，或將 `git diff` 貼回 Muse；不用其他帳號/token。
+- 權限提示：選 2（本對話允許）；push 前望一望指令內容。
+- 每個 PR 完成後停低等 gate；不自行 merge、不自行開下一 PR。
+
+## Gate 標準（Muse 覆核）
+
+Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量有報告；授權聲明未動；版本號未擅改；work_logs 已更新。Gate 通過後 Muse 報告健新，健新批准才 merge；merge 後 Muse 核實 main 與 Pages，再開下一 PR。
