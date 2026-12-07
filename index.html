@@ -244,7 +244,6 @@
       <div class="flex items-center justify-between mb-2 gap-2">
         <span class="text-xs font-medium text-slate-400">點擊下方框內直接輸入或貼上文章（初次開啟載入字型約需 1–2 秒）：</span>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="readOnlyBtn" onclick="toggleReadOnly()" class="text-xs text-slate-500 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 transition px-2.5 py-1 rounded cursor-pointer">切換只讀預覽</button>
           <button type="button" onclick="clearEditor()" class="text-xs text-slate-400 hover:text-rose-600 transition px-2 py-1 rounded cursor-pointer">清空文字</button>
         </div>
       </div>
@@ -341,21 +340,6 @@
       editorBox.focus();
     }
 
-    function toggleReadOnly() {
-      const btn = document.getElementById("readOnlyBtn");
-      const isEditable = editorBox.getAttribute("contenteditable") === "true";
-      if (isEditable) {
-        editorBox.setAttribute("contenteditable", "false");
-        btn.textContent = "恢復編輯模式";
-        btn.classList.remove("text-slate-500", "bg-slate-100");
-        btn.classList.add("text-blue-700", "bg-blue-100");
-      } else {
-        editorBox.setAttribute("contenteditable", "true");
-        btn.textContent = "切換只讀預覽";
-        btn.classList.remove("text-blue-700", "bg-blue-100");
-        btn.classList.add("text-slate-500", "bg-slate-100");
-      }
-    }
 
     function updateTypography() {
       const size = document.getElementById("fontSizeSlider").value;
