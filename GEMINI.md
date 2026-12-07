@@ -29,6 +29,8 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
 - `index.html`：GitHub Pages 線上測試與最新 `.ttf` 下載首頁。
 - `SPM_Jyutping_Tool.html`：本機網頁測試工具，同時作為 iOS 離線打包的 `template_html`。
 - `SPM_Jyutping_Documentation.md`、`SPM_Operation_Manual.md`、`README.md`：專案技術說明書與操作手冊。
+- `tests/verify_spm_fonts.py`、`tests/acceptance_words.txt`：字型自動化驗收腳本與標準驗收詞表（檢查字形數、`GSUB` 大小／`LookupType 7`／`rclt`/`calt`、`GDEF`/`COLR`/`CPAL`、Format 12 `cmap` 及驗收詞字形）。
+- `.github/workflows/verify-fonts.yml`：GitHub Actions CI 工作流程（push/PR 時執行 `verify_spm_fonts.py` 驗證已提交 `.ttf`）。
 - `work_logs/`：每日開發工作紀錄資料夾（`README.md` 與 `YYYY-MM-DD.md`），記錄排查過程、建置數據與後續備忘，供 AI 助手接續工作時優先讀取。
 - `SPM粵拼文字測試.docx`：Word 字型實測文件。
 

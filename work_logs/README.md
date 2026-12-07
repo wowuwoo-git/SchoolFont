@@ -12,4 +12,5 @@
    * **Git Commit 與待辦事項**
 
 ## 近期日誌索引
+* [2026-12-07.md](./2026-12-07.md)：PR1（B 地基）建立字型自動化驗收腳本 `tests/verify_spm_fonts.py`、驗收詞表及 GitHub Actions CI；查明 `post` format 3.0 根因並依 Gate 裁決（`ef64b82`）改以 GSUB LookupType 6 模擬 + COLR 結構 + 同音組一致性驗證，取得 **84/84 PASS**。
 * [2026-12-04.md](./2026-12-04.md)：排查並修復 iPhone 瀏覽器多音詞自動變音（`GSUB` `calt`/`rclt`）失效問題，並建立每日工作紀錄機制與更新技術文件。
