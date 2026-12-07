@@ -1,4 +1,4 @@
-# SPM粵拼（雙色無聲調）字型系統與分層書寫工具（v2.900）
+# SPM粵拼（雙色無聲調）字型系統與分層書寫工具（v3.000）
 
 * **開發單位**：匡智紹邦晨輝學校（Hong Chi Shiu Pong Morninghope School）
 * **專案顧問**：校長石偉強博士、言語治療隊
@@ -11,10 +11,10 @@
 
 本專案為專為特殊教育及初學粵語拼讀學生設計的開源雙色粵拼（Jyutping）TrueType OpenType 彩色字型系統。系統將香港教育局標準楷書與無聲調雙色粵拼融合（**聲母為暖陶磚紅 `#C47D63`、韻母為晴空天藍 `#1E9AD6`**），採用 OpenType `GSUB`（`rclt` / `calt`）與 `GDEF` 精簡編譯結構（`< 64 KB`），在 Windows（Word／PowerPoint／Chrome）與 Apple 平台（iPhone／iPad／Mac 瀏覽器及 Pages）均支援多音詞語、小學四字成語、香港中小學科目、香港特色詞彙及全校師生姓氏自動語境變音，並透過 `COLR` `0xFFFF` 前景色支援自由更改漢字顏色。
 
-### 三層分層書寫字型（v2.900）
-1. **SPM粵拼實心（`SPMJyutping_Solid_v2.900.ttf`）**：保留完整楷書筆畫，適合課文閱讀與認字卡。
-2. **SPM粵拼虛線（`SPMJyutping_Dotted_v2.900.ttf`）**：提取筆畫正中央單線虛線，適合學生沿線描寫筆順。
-3. **SPM粵拼中空（`SPMJyutping_Hollow_v2.900.ttf`）**：保留外輪廓並向內掏空形成書寫軌道，訓練控筆能力。
+### 三層分層書寫字型（v3.000）
+1. **SPM粵拼實心（`SPMJyutping_Solid_v3.000.ttf`）**：保留完整楷書筆畫，適合課文閱讀與認字卡。
+2. **SPM粵拼虛線（`SPMJyutping_Dotted_v3.000.ttf`）**：提取筆畫正中央單線虛線，適合學生沿線描寫筆順。
+3. **SPM粵拼中空（`SPMJyutping_Hollow_v3.000.ttf`）**：保留外輪廓並向內掏空形成書寫軌道，訓練控筆能力。
 
 ---
 
@@ -26,6 +26,7 @@
   * **《自由香港楷書》**（Free Hong Kong Font Project）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
   * **Nunito Bold**（Google Fonts / Vernon Adams）：SIL 開源字型授權 1.1（SIL OFL 1.1）。
   * **Rime 粵拼詞庫**（`rime-cantonese`）：創用 CC 姓名標示 4.0 國際授權（CC BY 4.0）。
+  * **全字庫正楷體**（中華民國數位發展部 [2022] [全字庫]，CNS11643）：SIL 開源字型授權 1.1（SIL OFL 1.1），按需抽字補缺。
   * **fontTools** & **Tailwind CSS**：MIT License。
 
 ## 相關文件與工作紀錄

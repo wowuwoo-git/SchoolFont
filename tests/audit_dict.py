@@ -243,7 +243,8 @@ def main() -> int:
             in_compound = p in compound_map
             in_base_cmap = len(p) == 1 and ord(p) in base_cmap
             in_builtin = p in ("圍框", "囗")
-            if not (in_subpart or in_compound or in_base_cmap or in_builtin):
+            in_built_ttf = len(p) == 1 and any(ord(p) in cm for cm in ttf_cmaps.values())
+            if not (in_subpart or in_compound or in_base_cmap or in_builtin or in_built_ttf):
                 unresolved_parts.append((line_no, ch, p))
         if len(ch) == 1:
             missing_fonts = [fn for fn, cm in ttf_cmaps.items() if ord(ch) not in cm]
@@ -278,7 +279,7 @@ def main() -> int:
             in_base = ord(ch) in base_cmap
             in_comp = ch in compound_map
             missing_ttf = [fn for fn, cm in ttf_cmaps.items() if ord(ch) not in cm]
-            if not (in_base or in_comp) or missing_ttf:
+            if missing_ttf:
                 missing_pw_chars.append((line_no, word, ch, missing_ttf))
 
     print(f"[4] priority_words char coverage check: {len(missing_pw_chars)} missing char issue(s)")
@@ -318,6 +319,29 @@ def main() -> int:
                 eq = jps == cand_jp
                 print(f"    jyut6ping3.words.dict.yaml L{ln}: {jps} (weight={w_str}) matches_candidate={eq}")
 
+    print("[6] TW-Kai extraction targets in TTF cmaps:")
+    cfg_text = (repo_root / "spm_config.yaml").read_text(encoding="utf-8")
+    tw_targets = set("冇乜")
+    tw_targets.update(fallback_canto.keys())
+    for w in sim_word_map:
+        tw_targets.update(w)
+    for line in cfg_text.splitlines():
+        if "twkai_replace_chars:" in line:
+            tw_targets.update(line.split('"')[1])
+    tw_needed = {c for c in tw_targets if ord(c) not in base_cmap and c not in compound_map}
+    tw_missing: list[str] = []
+    for ttf_name in ("SPMJyutping_Solid", "SPMJyutping_Dotted", "SPMJyutping_Hollow"):
+        ttf_paths = sorted(repo_root.glob(ttf_name + "_v*.ttf"))
+        if not ttf_paths:
+            tw_missing.append(ttf_name + " (file missing)")
+            continue
+        ttf_cmap = TTFont(ttf_paths[-1]).getBestCmap()
+        miss = sorted(c for c in tw_needed if ord(c) not in ttf_cmap)
+        print(f"  {ttf_paths[-1].name}: targets={len(tw_needed)}, missing={len(miss)} {''.join(miss)}")
+        if miss:
+            tw_missing.append(ttf_name)
+    print()
+
     has_issues = bool(
         syllable_mismatches
         or total_dups
@@ -325,6 +349,7 @@ def main() -> int:
         or subpart_missing_src
         or compound_missing_in_ttf
         or missing_pw_chars
+        or tw_missing
     )
     print()
     print(f"Audit completed. Integrity issues found: {'YES' if has_issues else 'NO'}")

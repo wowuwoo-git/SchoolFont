@@ -199,6 +199,9 @@ def load_all_configs():
         "version": version_str,
         "base_cjk_font": str(files_sec.get("base_cjk_font", "Free-HK-Kai_4700.ttf")),
         "base_latin_font": str(files_sec.get("base_latin_font", "Nunito-Bold.ttf")),
+        "fallback_cjk_fonts": [str(x).strip() for x in files_sec.get("fallback_cjk_fonts", [])] if isinstance(files_sec.get("fallback_cjk_fonts", []), list) else [],
+        "fallback_priority": str(files_sec.get("fallback_priority", "compound_first")).strip(),
+        "twkai_replace_chars": str(files_sec.get("twkai_replace_chars", "")).strip(),
         "output_solid_font": output_solid_font,
         "output_dotted_font": output_dotted_font,
         "output_hollow_font": output_hollow_font,
@@ -1208,6 +1211,74 @@ def build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
     compound_chars = custom_dict["compound_characters"]
     subpart_cache = {}
     building_stack = set()
+
+    # --------------------------------------------------------------------------
+    # 0. 全字庫正楷體按需抽字（模式 B：自由香港楷書 > 組字 > TW-Kai 補缺）
+    # --------------------------------------------------------------------------
+    fallback_fonts = []
+    for fb_path in cfg.get("fallback_cjk_fonts", []):
+        if os.path.exists(fb_path):
+            fb_font = TTFont(fb_path)
+            fallback_fonts.append((fb_path, fb_font, fb_font.getBestCmap()))
+        else:
+            print(f"[Warning] 補充字型檔不存在，略過：{fb_path}")
+    if fallback_fonts:
+        target_chars = set()
+        for w in word_map:
+            target_chars.update(w)
+        target_chars.update(custom_dict["fallback_canto_jp"].keys())
+        target_chars.update(cfg.get("twkai_replace_chars", ""))
+        target_chars.update("冇乜")
+        compound_keys = {k for k in compound_chars if len(k) == 1}
+        extracted = []
+        missing_fb = []
+        for ch in sorted(target_chars):
+            cp = ord(ch)
+            if cp in cmap or ch in compound_keys:
+                continue
+            src = None
+            for fb_path, fb_font, fb_cmap in fallback_fonts:
+                if cp in fb_cmap:
+                    src = (fb_font, fb_cmap[cp])
+                    break
+            if src is None:
+                missing_fb.append(ch)
+                continue
+            fb_font, src_gname = src
+            src_glyf = fb_font["glyf"]
+            src_g = src_glyf[src_gname]
+            src_g.recalcBounds(src_glyf)
+            scale = cjk_font["head"].unitsPerEm / fb_font["head"].unitsPerEm
+            x0, x1 = src_g.xMin * scale, src_g.xMax * scale
+            y1 = src_g.yMax * scale
+            fit = 1.0
+            if x1 - x0 > 980:
+                fit = min(fit, 980 / (x1 - x0))
+            if y1 > 855:
+                fit = min(fit, 855 / y1)
+            total = scale * fit
+            cx_src = (src_g.xMin + src_g.xMax) / 2
+            ox = 500 - cx_src * total
+            pen = TTGlyphPen(glyf)
+            tpen = TransformPen(pen, (total, 0, 0, total, ox, 0))
+            dpen = DecomposingRecordingPen(src_glyf)
+            src_g.draw(dpen, src_glyf)
+            for op, args in dpen.value:
+                getattr(tpen, op)(*args)
+            new_gname = f"twkai_{cp:05X}"
+            glyf[new_gname] = pen.glyph()
+            glyf[new_gname].recalcBounds(glyf)
+            hmtx[new_gname] = (1000, int(glyf[new_gname].xMin))
+            for table in cjk_font["cmap"].tables:
+                if table.format == 4 and cp <= 0xFFFF:
+                    table.cmap[cp] = new_gname
+                elif table.format == 12:
+                    table.cmap[cp] = new_gname
+            extracted.append(ch)
+        cmap = cjk_font.getBestCmap()
+        print(f"TW-Kai extracted {len(extracted)} glyphs: {''.join(extracted)}")
+        if missing_fb:
+            print(f"[Warning] TW-Kai missing {len(missing_fb)} target chars: {''.join(missing_fb)}")
 
     def fit_parts_into_boxes(pen, boxes):
         """將多個部件精準縮放並放入各自的標準漢字結構定位框中。"""
