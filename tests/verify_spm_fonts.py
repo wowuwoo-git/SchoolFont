@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-import os
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
@@ -88,6 +88,114 @@ def record_check(results: list[bool], label: str, passed: bool, detail: str) -> 
     results.append(passed)
 
 
+def _apply_single_subst(glyph: str, sub_lookup) -> str:
+    if sub_lookup.LookupType != 1:
+        return glyph
+    for st in sub_lookup.SubTable:
+        if glyph in st.mapping:
+            return st.mapping[glyph]
+    return glyph
+
+
+def _apply_subst_records(seq: list[str], pos: int, records, lookups) -> None:
+    for rec in records:
+        target_idx = pos + rec.SequenceIndex
+        if 0 <= target_idx < len(seq):
+            seq[target_idx] = _apply_single_subst(seq[target_idx], lookups[rec.LookupListIndex])
+
+
+def _get_feature_lookup_indices(gsub_table, tag: str) -> list[int]:
+    if not gsub_table.FeatureList:
+        return []
+    indices: list[int] = []
+    seen: set[int] = set()
+    for fr in gsub_table.FeatureList.FeatureRecord:
+        if fr.FeatureTag == tag:
+            for idx in fr.Feature.LookupListIndex:
+                if idx not in seen:
+                    seen.add(idx)
+                    indices.append(idx)
+    return indices
+
+
+def simulate_gsub_lookup6(gsub_table, input_glyphs: list[str]) -> list[str]:
+    """Simulate GSUB LookupType 6 (Format 1 & Format 3) in rclt/calt order."""
+    if not gsub_table.LookupList:
+        return list(input_glyphs)
+    lookups = gsub_table.LookupList.Lookup
+    lookup_indices = _get_feature_lookup_indices(gsub_table, "rclt")
+    if not lookup_indices:
+        lookup_indices = _get_feature_lookup_indices(gsub_table, "calt")
+    if not lookup_indices:
+        lookup_indices = list(range(len(lookups)))
+
+    seq = list(input_glyphs)
+    for lk_idx in lookup_indices:
+        lk = lookups[lk_idx]
+        if lk.LookupType != 6:
+            continue
+        i = 0
+        while i < len(seq):
+            matched = False
+            for st in lk.SubTable:
+                if st.Format == 1:
+                    cov_glyphs = st.Coverage.glyphs
+                    if seq[i] in cov_glyphs:
+                        rule_set = st.ChainSubRuleSet[cov_glyphs.index(seq[i])]
+                        for rule in rule_set.ChainSubRule:
+                            b, inp, la = rule.Backtrack, rule.Input, rule.LookAhead
+                            if i >= len(b) and i + 1 + len(inp) + len(la) <= len(seq):
+                                ok = (
+                                    all(seq[i - 1 - k] == b[k] for k in range(len(b)))
+                                    and all(seq[i + 1 + k] == inp[k] for k in range(len(inp)))
+                                    and all(
+                                        seq[i + 1 + len(inp) + k] == la[k]
+                                        for k in range(len(la))
+                                    )
+                                )
+                                if ok:
+                                    _apply_subst_records(seq, i, rule.SubstLookupRecord, lookups)
+                                    matched = True
+                                    break
+                elif st.Format == 3:
+                    b_cov = st.BacktrackCoverage
+                    i_cov = st.InputCoverage
+                    l_cov = st.LookAheadCoverage
+                    if i >= len(b_cov) and i + len(i_cov) + len(l_cov) <= len(seq):
+                        ok = (
+                            all(seq[i - 1 - k] in b_cov[k].glyphs for k in range(len(b_cov)))
+                            and all(seq[i + k] in i_cov[k].glyphs for k in range(len(i_cov)))
+                            and all(
+                                seq[i + len(i_cov) + k] in l_cov[k].glyphs
+                                for k in range(len(l_cov))
+                            )
+                        )
+                        if ok:
+                            _apply_subst_records(seq, i, st.SubstLookupRecord, lookups)
+                            matched = True
+                if matched:
+                    break
+            i += 1
+    return seq
+
+
+def _check_colr_structure(colr_table, glyph_name: str, onset: str, rime: str) -> tuple[bool, str]:
+    layers = colr_table.ColorLayers.get(glyph_name)
+    if not layers:
+        return False, f"no COLR layers for {glyph_name}"
+    color_ids = [layer.colorID for layer in layers]
+    missing_roles: list[str] = []
+    if 0xFFFF not in color_ids:
+        missing_roles.append("base(0xFFFF)")
+    if onset and 1 not in color_ids:
+        missing_roles.append("onset(1)")
+    if rime and 2 not in color_ids:
+        missing_roles.append("rime(2)")
+    if missing_roles:
+        return False, f"COLR missing {', '.join(missing_roles)} in {color_ids}"
+    return True, f"COLR layers={len(layers)} colorIDs={color_ids}"
+
+
 def verify_font(
     variant_name: str,
     font_path: Path,
@@ -101,7 +209,6 @@ def verify_font(
 
     with TTFont(font_path) as tt:
         glyph_order = tt.getGlyphOrder()
-        glyph_set = set(glyph_order)
         glyph_count = len(glyph_order)
         record_check(
             results,
@@ -111,7 +218,12 @@ def verify_font(
         )
 
         has_gsub = "GSUB" in tt
-        record_check(results, f"{variant_name} GSUB_present", has_gsub, "GSUB table exists" if has_gsub else "missing GSUB")
+        record_check(
+            results,
+            f"{variant_name} GSUB_present",
+            has_gsub,
+            "GSUB table exists" if has_gsub else "missing GSUB",
+        )
         if has_gsub:
             gsub_bytes = len(tt.getTableData("GSUB"))
             gsub_remaining = MAX_GSUB_BYTES - gsub_bytes
@@ -174,15 +286,128 @@ def verify_font(
                 f"U+{cp:04X} -> {best_cmap.get(cp, 'MISSING')}",
             )
 
+        has_colr = "COLR" in tt
+        gsub_table = tt["GSUB"].table if has_gsub else None
+        colr_table = tt["COLR"] if has_colr else None
+
+        # First pass: simulate GSUB LookupType 6 for all acceptance words
+        sim_rows: list[dict[str, object]] = []
+        homophone_groups: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+        char_reading_glyphs: dict[str, dict[tuple[str, str], set[str]]] = defaultdict(
+            lambda: defaultdict(set)
+        )
+
         for word, ch, onset, rime in acceptance_words:
-            gname = f"jp_{ord(ch):04X}_{onset}_{rime}"
-            ok = gname in glyph_set
-            record_check(
-                results,
-                f"{variant_name} acceptance_{word}_{ch}",
-                ok,
-                f"{gname} {'found' if ok else 'MISSING'}",
+            if not has_gsub or not has_colr:
+                sim_rows.append(
+                    {
+                        "word": word,
+                        "ch": ch,
+                        "onset": onset,
+                        "rime": rime,
+                        "ok": False,
+                        "detail": "missing GSUB or COLR table",
+                    }
+                )
+                continue
+
+            missing_chars = [c for c in word if ord(c) not in best_cmap]
+            if missing_chars:
+                sim_rows.append(
+                    {
+                        "word": word,
+                        "ch": ch,
+                        "onset": onset,
+                        "rime": rime,
+                        "ok": False,
+                        "detail": f"cmap missing chars: {missing_chars}",
+                    }
+                )
+                continue
+
+            in_glyphs = [best_cmap[ord(c)] for c in word]
+            out_glyphs = simulate_gsub_lookup6(gsub_table, in_glyphs)
+            target_indices = [idx for idx, c in enumerate(word) if c == ch]
+
+            substituted_glyphs = [out_glyphs[idx] for idx in target_indices]
+            orig_glyph = best_cmap[ord(ch)]
+            changed = bool(target_indices) and all(g != orig_glyph for g in substituted_glyphs)
+            unique_out = set(substituted_glyphs)
+
+            if not changed:
+                sim_rows.append(
+                    {
+                        "word": word,
+                        "ch": ch,
+                        "onset": onset,
+                        "rime": rime,
+                        "ok": False,
+                        "detail": f"no GSUB substitution ({orig_glyph} -> {substituted_glyphs})",
+                    }
+                )
+                continue
+
+            if len(unique_out) != 1:
+                sim_rows.append(
+                    {
+                        "word": word,
+                        "ch": ch,
+                        "onset": onset,
+                        "rime": rime,
+                        "ok": False,
+                        "detail": f"inconsistent target glyph within word: {substituted_glyphs}",
+                    }
+                )
+                continue
+
+            out_glyph = substituted_glyphs[0]
+            colr_ok, colr_detail = _check_colr_structure(colr_table, out_glyph, onset, rime)
+            homophone_groups[(ch, onset, rime)].add(out_glyph)
+            char_reading_glyphs[ch][(onset, rime)].add(out_glyph)
+
+            sim_rows.append(
+                {
+                    "word": word,
+                    "ch": ch,
+                    "onset": onset,
+                    "rime": rime,
+                    "ok": colr_ok,
+                    "orig_glyph": orig_glyph,
+                    "out_glyph": out_glyph,
+                    "colr_detail": colr_detail,
+                    "detail": colr_detail if not colr_ok else "",
+                }
             )
+
+        # Second pass: verify homophone-group consistency and emit one check per row
+        for row in sim_rows:
+            word = str(row["word"])
+            ch = str(row["ch"])
+            onset = str(row["onset"])
+            rime = str(row["rime"])
+            if not row["ok"]:
+                record_check(results, f"{variant_name} acceptance_{word}_{ch}", False, str(row["detail"]))
+                continue
+
+            out_glyph = str(row["out_glyph"])
+            orig_glyph = str(row["orig_glyph"])
+            colr_detail = str(row["colr_detail"])
+
+            same_group_glyphs = homophone_groups[(ch, onset, rime)]
+            other_reading_glyphs = set()
+            for reading_key, glyphs in char_reading_glyphs[ch].items():
+                if reading_key != (onset, rime):
+                    other_reading_glyphs.update(glyphs)
+
+            same_group_ok = len(same_group_glyphs) == 1
+            distinct_reading_ok = out_glyph not in other_reading_glyphs
+            ok = same_group_ok and distinct_reading_ok
+            detail = (
+                f"{orig_glyph} -> {out_glyph}, {colr_detail}, "
+                f"homophone_group_size={len(same_group_glyphs)}, "
+                f"distinct_from_other_readings={distinct_reading_ok}"
+            )
+            record_check(results, f"{variant_name} acceptance_{word}_{ch}", ok, detail)
 
     return results
 

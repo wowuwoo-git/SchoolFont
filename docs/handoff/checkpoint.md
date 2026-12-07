@@ -1,23 +1,34 @@
 # Checkpoint — PR1（B 地基）：自動化驗收腳本 + CI
 
-* **任務**：PR1（B 地基）自動化驗收腳本 + CI（依 [current-instruction.md](./current-instruction.md)）
+* **任務**：PR1（B 地基）自動化驗收腳本 + CI（依 [current-instruction.md](./current-instruction.md) 及 Gate 裁決 `ef64b82`）
 * **分支**：`feat/verify-harness`
-* **Commit**：見本分支最新 commit（建立於 `main` `eadadc5` 之上）
-* **PR 連結**：待開立（本機未安裝 `gh` CLI；push 後於 `https://github.com/wowuwoo-git/SchoolFont/pull/new/feat/verify-harness` 開 PR）
+* **Commit 歷程**：
+  * `0c2c061`：初版 PR1 實作與 checkpoint（報出 39 項 `jp_*` FAIL）
+  * merge `origin/main`（`ef64b82`：Gate 裁決：PR1 驗收改用 GSUB 模擬）
+  * 最新 commit：依 Gate 裁決修正 `tests/verify_spm_fonts.py` 並更新文件（不 amend）
+* **PR 連結**：待健新推送後於 `https://github.com/wowuwoo-git/SchoolFont/pull/new/feat/verify-harness` 開 PR（並將本檔內容貼入 PR 描述）
 * **版本狀態**：維持 `2.800`（未改動 `spm_config.yaml`；未改動任何授權聲明）
 
+## Gate 裁決引用與根因說明
+* **引用裁決**：`origin/main` commit `ef64b82`（「Gate 裁決：PR1 驗收改用 GSUB 模擬（post 3.0 無 glyph names）」）及 [current-instruction.md](./current-instruction.md) 第 40–41 行。
+* **根因（`post` format 3.0）**：基礎字型 `Free-HK-Kai_4700.ttf` 與三套產出 `.ttf` 的 `post` 表皆為 `formatType = 3.0`，二進位字型檔不儲存未映射 `cmap` 的字形名稱（`jp_*`、`ly_*`），讀回 `.ttf` 時一律顯示為 `glyphXXXXX`。另交接檔原 `𠲖（U+20A6E）` 亦已修正為正確碼位 `U+20C96`。
+* **新驗收實作**：移除 `jp_*` 名稱檢查，改於 `tests/verify_spm_fonts.py` 實作：
+  1. **GSUB `LookupType 6`（Format 1 + Format 3）模擬**：按 `rclt`/`calt` lookup 順序模擬每行 `acceptance_words`，確認目標字確實觸發上下文替換（`out_glyph != orig_glyph`）。
+  2. **COLR 結構檢查**：確認替換後 `out_glyph` 於 `COLR` 表具備完整雙色圖層結構（含底層 `0xFFFF`、聲母 `1`、韻母 `2`）。
+  3. **同音組一致性檢查**：同 `(字, onset, rime)` 群組（如 `銀行 [行]` 與 `一目十行 [行]`、`音樂 [樂]` 與 `樂隊 [樂]`、`校長 [長]` 與 `長大 [長]`）必須替換成同一字形；同字不同讀音（如 `銀行 [行]` 與 `旅行 [行]`）必須替換成不同字形。
+  4. 其餘 45 項基礎檢查維持不變。
+
 ## 改動檔案
-* 新增 `tests/acceptance_words.txt`（13 條驗收詞表，Tab 分隔：`詞<TAB>字<TAB>onset<TAB>rime`）
-* 新增 `tests/verify_spm_fonts.py`（純 `fontTools` + 標準庫驗證腳本，讀取 `spm_config.yaml` 版本定位三套 TTF）
-* 新增 `.github/workflows/verify-fonts.yml`（Workflow 名稱 `verify-fonts`；push/PR 安裝 `fonttools` 後執行 `python tests/verify_spm_fonts.py`）
-* 更新 `SPM_Operation_Manual.md`（於第三章新增「建置後驗收」小節：執行 verify，任一 FAIL 不發布）
-* 更新 `GEMINI.md`（於第 1.3 節加入 `tests/verify_spm_fonts.py`、`tests/acceptance_words.txt` 與 `.github/workflows/verify-fonts.yml`）
-* 新增 `work_logs/2026-12-07.md` 並更新 `work_logs/README.md` 索引
-* 新增 `docs/handoff/checkpoint.md`
+* `tests/acceptance_words.txt`（13 條驗收詞表，Tab 分隔：`詞<TAB>字<TAB>onset<TAB>rime`）
+* `tests/verify_spm_fonts.py`（純 `fontTools` + 標準庫驗證腳本：45 項基礎檢查 + 39 項 GSUB/COLR/同音組模擬檢查）
+* `.github/workflows/verify-fonts.yml`（Workflow 名稱 `verify-fonts`；push/PR 安裝 `fonttools` 後執行 `python tests/verify_spm_fonts.py`）
+* `SPM_Operation_Manual.md`（第三章新增「建置後驗收」小節）
+* `GEMINI.md`（第 1.3 節補入 `tests/` 兩檔與 CI）
+* `work_logs/2026-12-07.md`、`work_logs/README.md`
+* `docs/handoff/checkpoint.md`
 
 ## 本機 verify 完整輸出
-執行指令：`C:\Users\wowuw\AppData\Local\Programs\Python\Python315\python.exe tests\verify_spm_fonts.py`
-（註：本機 `py` 啟動器於沙盒內回報 `No installed Python found!`，故直接呼叫已安裝 `fontTools 4.69.1` 之 Python 3.15；回傳碼：`1`）
+執行指令：`C:\Users\wowuw\AppData\Local\Programs\Python\Python315\python.exe tests\verify_spm_fonts.py`（exit code：`0`）
 
 ```text
 SPM Jyutping Font Verification (version v2.800, 13 acceptance rows)
@@ -36,19 +47,19 @@ SPM Jyutping Font Verification (version v2.800, 13 acceptance rows)
 [PASS] Solid cmap_char_鰂: U+9C02 -> uni9C02
 [PASS] Solid cmap_char_膾: U+81BE -> uni81BE
 [PASS] Solid cmap_char_栩: U+6829 -> uni6829
-[FAIL] Solid acceptance_銀行_行: jp_884C_h_ong MISSING
-[FAIL] Solid acceptance_旅行_行: jp_884C_h_ang MISSING
-[FAIL] Solid acceptance_音樂_樂: jp_6A02_ng_ok MISSING
-[FAIL] Solid acceptance_樂隊_樂: jp_6A02_ng_ok MISSING
-[FAIL] Solid acceptance_校長_長: jp_9577_z_oeng MISSING
-[FAIL] Solid acceptance_長大_長: jp_9577_z_oeng MISSING
-[FAIL] Solid acceptance_量度_度: jp_5EA6_d_ok MISSING
-[FAIL] Solid acceptance_重視_重: jp_91CD_z_ung MISSING
-[FAIL] Solid acceptance_綠在區區_區: jp_5340_k_eoi MISSING
-[FAIL] Solid acceptance_塞翁失馬_塞: jp_585E_c_oi MISSING
-[FAIL] Solid acceptance_仇恨_仇: jp_4EC7_c_au MISSING
-[FAIL] Solid acceptance_曾經_曾: jp_66FE_c_ang MISSING
-[FAIL] Solid acceptance_一目十行_行: jp_884C_h_ong MISSING
+[PASS] Solid acceptance_銀行_行: uni884C -> glyph17951, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_旅行_行: uni884C -> glyph17981, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_音樂_樂: uni6A02 -> glyph19071, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_樂隊_樂: uni6A02 -> glyph19071, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_校長_長: uni9577 -> glyph17877, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_長大_長: uni9577 -> glyph17877, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_量度_度: uni5EA6 -> glyph18456, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_重視_重: uni91CD -> glyph17940, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_綠在區區_區: uni5340 -> glyph17870, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_塞翁失馬_塞: uni585E -> glyph17914, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_仇恨_仇: uni4EC7 -> glyph19057, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_曾經_曾: uni66FE -> glyph18033, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Solid acceptance_一目十行_行: uni884C -> glyph17951, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
 [PASS] Dotted file: C:\Users\wowuw\OneDrive\Desktop\SchoolFont\SPMJyutping_Dotted_v2.800.ttf
 [PASS] Dotted glyph_count: 20446 / 65535 (31.2%)
 [PASS] Dotted GSUB_present: GSUB table exists
@@ -64,19 +75,19 @@ SPM Jyutping Font Verification (version v2.800, 13 acceptance rows)
 [PASS] Dotted cmap_char_鰂: U+9C02 -> uni9C02
 [PASS] Dotted cmap_char_膾: U+81BE -> uni81BE
 [PASS] Dotted cmap_char_栩: U+6829 -> uni6829
-[FAIL] Dotted acceptance_銀行_行: jp_884C_h_ong MISSING
-[FAIL] Dotted acceptance_旅行_行: jp_884C_h_ang MISSING
-[FAIL] Dotted acceptance_音樂_樂: jp_6A02_ng_ok MISSING
-[FAIL] Dotted acceptance_樂隊_樂: jp_6A02_ng_ok MISSING
-[FAIL] Dotted acceptance_校長_長: jp_9577_z_oeng MISSING
-[FAIL] Dotted acceptance_長大_長: jp_9577_z_oeng MISSING
-[FAIL] Dotted acceptance_量度_度: jp_5EA6_d_ok MISSING
-[FAIL] Dotted acceptance_重視_重: jp_91CD_z_ung MISSING
-[FAIL] Dotted acceptance_綠在區區_區: jp_5340_k_eoi MISSING
-[FAIL] Dotted acceptance_塞翁失馬_塞: jp_585E_c_oi MISSING
-[FAIL] Dotted acceptance_仇恨_仇: jp_4EC7_c_au MISSING
-[FAIL] Dotted acceptance_曾經_曾: jp_66FE_c_ang MISSING
-[FAIL] Dotted acceptance_一目十行_行: jp_884C_h_ong MISSING
+[PASS] Dotted acceptance_銀行_行: uni884C -> glyph19210, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_旅行_行: uni884C -> glyph19251, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_音樂_樂: uni6A02 -> glyph20425, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_樂隊_樂: uni6A02 -> glyph20425, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_校長_長: uni9577 -> glyph19127, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_長大_長: uni9577 -> glyph19127, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_量度_度: uni5EA6 -> glyph19762, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_重視_重: uni91CD -> glyph19197, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_綠在區區_區: uni5340 -> glyph19122, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_塞翁失馬_塞: uni585E -> glyph19170, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_仇恨_仇: uni4EC7 -> glyph20409, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_曾經_曾: uni66FE -> glyph19314, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Dotted acceptance_一目十行_行: uni884C -> glyph19210, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
 [PASS] Hollow file: C:\Users\wowuw\OneDrive\Desktop\SchoolFont\SPMJyutping_Hollow_v2.800.ttf
 [PASS] Hollow glyph_count: 19135 / 65535 (29.2%)
 [PASS] Hollow GSUB_present: GSUB table exists
@@ -92,47 +103,40 @@ SPM Jyutping Font Verification (version v2.800, 13 acceptance rows)
 [PASS] Hollow cmap_char_鰂: U+9C02 -> uni9C02
 [PASS] Hollow cmap_char_膾: U+81BE -> uni81BE
 [PASS] Hollow cmap_char_栩: U+6829 -> uni6829
-[FAIL] Hollow acceptance_銀行_行: jp_884C_h_ong MISSING
-[FAIL] Hollow acceptance_旅行_行: jp_884C_h_ang MISSING
-[FAIL] Hollow acceptance_音樂_樂: jp_6A02_ng_ok MISSING
-[FAIL] Hollow acceptance_樂隊_樂: jp_6A02_ng_ok MISSING
-[FAIL] Hollow acceptance_校長_長: jp_9577_z_oeng MISSING
-[FAIL] Hollow acceptance_長大_長: jp_9577_z_oeng MISSING
-[FAIL] Hollow acceptance_量度_度: jp_5EA6_d_ok MISSING
-[FAIL] Hollow acceptance_重視_重: jp_91CD_z_ung MISSING
-[FAIL] Hollow acceptance_綠在區區_區: jp_5340_k_eoi MISSING
-[FAIL] Hollow acceptance_塞翁失馬_塞: jp_585E_c_oi MISSING
-[FAIL] Hollow acceptance_仇恨_仇: jp_4EC7_c_au MISSING
-[FAIL] Hollow acceptance_曾經_曾: jp_66FE_c_ang MISSING
-[FAIL] Hollow acceptance_一目十行_行: jp_884C_h_ong MISSING
-Summary: 45/84 passed, 39 failed
+[PASS] Hollow acceptance_銀行_行: uni884C -> glyph18000, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_旅行_行: uni884C -> glyph18030, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_音樂_樂: uni6A02 -> glyph19119, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_樂隊_樂: uni6A02 -> glyph19119, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_校長_長: uni9577 -> glyph17925, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_長大_長: uni9577 -> glyph17925, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_量度_度: uni5EA6 -> glyph18506, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_重視_重: uni91CD -> glyph17989, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_綠在區區_區: uni5340 -> glyph17918, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_塞翁失馬_塞: uni585E -> glyph17963, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_仇恨_仇: uni4EC7 -> glyph19105, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_曾經_曾: uni66FE -> glyph18084, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+[PASS] Hollow acceptance_一目十行_行: uni884C -> glyph18000, COLR layers=3 colorIDs=[65535, 1, 2], homophone_group_size=1, distinct_from_other_readings=True
+Summary: 84/84 passed, 0 failed
 ```
 
-## 基準 FAIL 根因分析（依守則停低報告，未改腳本遷就結果）
-1. **39 項 `jp_{字碼:04X}_{onset}_{rime} MISSING`**：
-   * **根因**：基礎字型 `Free-HK-Kai_4700.ttf` 及產出的三套 `.ttf` 之 `post` 表皆為 **`formatType = 3.0`**（不儲存 PostScript glyph names）。因此 `build_spm_jyutping.py` 建置期間於記憶體中建立的 `jp_*`、`ly_*` 名稱不會保留於二進位 `.ttf` 內；重新開啟 `.ttf` 時未映射 `cmap` 的字形全部由 `fontTools` 命名為 `glyph00000`–`glyph19086`。
-   * **實測交叉驗證**：以 Python 模擬 `GSUB` `LookupType 6`（Format 1 與 Format 3）檢查上述全部 13 個詞組於 `SPMJyutping_Solid_v2.800.ttf` 中**皆確實觸發上下文替換**（例如 `銀行` `uni884C -> glyph17951`、`旅行` `uni884C -> glyph17981`、`音樂`／`樂隊` `uni6A02 -> glyph19071`、`校長`／`長大` `uni9577 -> glyph17877`、`量度` `uni5EA6 -> glyph18456`、`重視` `uni91CD -> glyph17940`、`綠在區區` `uni5340 -> glyph17870`、`塞翁失馬` `uni585E -> glyph17914`、`仇恨` `uni4EC7 -> glyph19057`、`曾經` `uni66FE -> glyph18033`、`一目十行` `uni884C -> glyph17951`）。
-2. **`𠲖` 碼位備忘**：
-   * 交接檔第 40 行寫作 `𠲖（U+20A6E）`，實際 Unicode 中 `𠲖` 為 **`U+20C96`**（`U+20A6E` 為 `𠩮`）。腳本改以實際字元 `ord("𠲖")` 查表，確認 `U+20C96 -> u20C96` PASS。
-
 ## CI 結果
-* 尚未取得（推上分支並開立 PR 後，`verify-fonts` CI 預期亦會因上述 39 項 `jp_*` 檢查而 FAIL，直到決定調整檢查方式為止）。
+* 待健新於 VS Code Source Control 推送 `feat/verify-harness` 並開立 PR 後由 GitHub Actions `verify-fonts` 執行（預期 84/84 PASS 綠燈）。
 
 ## 已完成 / 未完成
 * **已完成**：
-  * `tests/acceptance_words.txt`（13 行）
-  * `tests/verify_spm_fonts.py`
-  * `.github/workflows/verify-fonts.yml`
-  * `SPM_Operation_Manual.md`、`GEMINI.md`、`work_logs/2026-12-07.md`、`work_logs/README.md`
-  * 本機基準驗證與 `GSUB` 根因交叉驗證
-  * `docs/handoff/checkpoint.md`
-* **未完成（待 Gate Review 決定）**：
-  * `verify-fonts` CI 綠燈（因 `post` format 3.0 導致 `jp_*` 名稱檢查失敗，依守則未私自修改驗收規則）
-  * 透過網頁或 `gh` 開立 GitHub PR（本機未安裝 `gh` CLI）
+  * 合併 `origin/main`（`ef64b82` Gate 裁決）至 `feat/verify-harness`
+  * 依裁決重寫 `tests/verify_spm_fonts.py` 驗收詞檢查（GSUB LookupType 6 Format 1+3 模擬 + COLR 結構 + 同音組一致性）
+  * 本機全量驗收 **84/84 PASS**（exit code `0`）
+  * 更新 `work_logs/2026-12-07.md`、`work_logs/README.md` 與 `docs/handoff/checkpoint.md`
+* **未完成（依守則交由健新操作）**：
+  * 使用 VS Code Source Control 推送 `feat/verify-harness` 並開立 PR（本機環境禁用非互動 push 且無 `gh` CLI）
+  * PR CI 綠燈確認與 Muse Gate Review
 
-## 風險與建議下一步
-* **風險**：`post` format 3.0 的設計本身正常且節省檔案體積；若改為 `post` format 2.0 保留約 2 萬個字形名稱會增加 `.ttf` 體積，亦非 PR1 範圍。
-* **建議 Muse 裁決**：核准將 `tests/verify_spm_fonts.py` 第 5 項驗收邏輯由「檢查字形名稱 `jp_{字碼:04X}_{onset}_{rime}` 存在於 `glyphOrder`」改為「模擬 `GSUB` `LookupType 6`（Format 1/3）驗證 13 個詞組皆能觸發上下文替換並對應合法 `COLR` 圖層（含 `onset` 與 `rime` 兩層）」，即可在不改動字型二進位結構的前提下真正驗證多音詞變音功能並讓 CI 轉綠。
+## 風險與下一步
+* **風險**：無（三套 `.ttf` 之 `GSUB` 大小 `53,186` bytes、餘量 `12,350` bytes、零 `LookupType 7`、字形數均遠低於 `65,535` 上限）。
+* **下一步**：
+  1. 請健新於 VS Code Source Control 推送 `feat/verify-harness` 並開 PR（附本 checkpoint 內容）。
+  2. 待 `verify-fonts` CI 綠燈並經 Muse Gate Review 與健新批准後 merge 回 `main`，再啟動 PR2（A）。
 
 ## 額度讀數
 * 本執行環境未提供週額度百分比 API 讀數。
