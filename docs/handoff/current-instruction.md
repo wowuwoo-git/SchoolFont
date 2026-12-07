@@ -104,3 +104,18 @@
 ## Gate 標準（Muse 覆核）
 
 Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量有報告；授權聲明未動；版本號未擅改；work_logs 已更新。Gate 通過後 Muse 報告健新，健新批准才 merge；merge 後 Muse 核實 main 與 Pages，再開下一 PR。
+
+## Gate 裁決：PR3 第二階段（2026-12-07，健新批准連行長）
+
+第一階段審計核實（Muse 對照 main 原文與 build 解析邏輯）：音節數 763 條 0 不符；甘旁重複（L1503 誤切舌、L1580 真甘，現行 last-wins 用啱）；乜旁來源乜（U+4E5C）缺失致咩靜默未生成（build 查不到部件回傳 None 不警告）；缺字 5 個（煲 U+7172、冇 U+5187、捺 U+637A、浹 U+6D79、靚 U+975A）；樂團 Rime 確認未入選；行長 Rime 查無，健新批准加入（讀音由銀行 hong4 + 校長 zoeng2 確定）。
+
+第二階段修復清單（分支 feat/dict-audit 續做，新 commit 不 amend）：
+1. 刪 subpart_sources L1503「甘旁: [甜, 0.00, 0.44]」（保留 L1580）。
+2. 乜改組字：刪「乜旁」subpart；新增 subpart「乜頭: [有, 0.00, 0.45, 0.70, 1.00]」；compound「乜: [tb, 乜頭, 乙]」；「咩」改為 [lr, 口旁, 乜]。
+3. 缺字組字：煲 [tb, 保, 火底]；冇 [tb, 有頭, 乙]（新 subpart 有頭: [有, 0.00, 1.00, 0.55, 1.00]）；捺 [lr, 手旁, 奈]；浹 [lr, 水旁, 夾]；靚 [lr, 青旁, 見]（新 subpart 青旁: [請, 0.00, 0.52] + radical_styles 青旁: [0.95, 0, 0.06, 0.44, 0.47, 0.94]）。
+4. priority_words 加入：樂團 [ngok6, tyun4]、行長 [hong4, zoeng2]。
+5. 讀音核實：煲 bou1、冇 mou5、捺 naat6、浹 zip3、靚 leng3、乜 me1 須可由 chars dict 或 fallback_canto_jp 解析，缺失先補 fallback。
+6. CI：verify-fonts.yml 加 audit 步驟；audit_dict.py 有發現時 exit 1。
+7. 驗證：audit 歸零、verify 84/84、輸出 cmap 含煲冇捺浹靚咩乜、GSUB 餘量報告、預覽圖 docs/handoff/preview_pr3.png（煲仔飯/冇問題/一撇一捺/汗流浹背/平靚正/咩咁邯/樂團行長銀行校長）供肉眼 gate。預覽字形明顯錯誤可調整 crop 帶一次重建再預覽；第二次仍錯即停低報告。
+8. Fallback：部件來源字不在基礎 cmap 即停低報告（唔好估替代）；GSUB overflowed 或 ≥65,536 先撤行長+樂團重建，仍超限停低報告，唔自行改 max_words。
+
