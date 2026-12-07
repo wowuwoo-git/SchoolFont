@@ -169,3 +169,9 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 ## 狀態更新（2026-12-07 16:29 HKT）：PR6 預設讀音修正進行中
 - 健新發現及合和讀音錯誤（gap/gap/gwo）：根源係建置用 Rime 單字表第一條目做預設（0% 罕用讀音）。PR6（分支 feat/default-readings）修正：主讀音優先（無百分比欄，否則最高百分比）、每詞最佳條目（避懶音、貼近預設、權重）、只收已覆蓋字詞、audit 新增 [7] 0% 預設檢查；覆蓋加 生 sang1 等 8 字，priority 加 呢種/么弟/揣度。模擬驗收 13/13 OK；版本維持 v3.000（健新決定）。
 - 實建結果：GSUB 79,718 bytes 超 65,536 上限（LookupType 7），verify 72/84。下一步：max_words 降至 3,000 再建，GSUB 合格先全建置＋audit＋PR。
+
+## 暫停記錄（2026-12-07 16:30 HKT）：健新回家用另一電腦繼續
+- 分支 feat/default-readings 已 push（PR6 修改：build/audit/dict；Solid TTF 為 GSUB 超限試建版，勿用）。
+- 續做步驟（第十一步）：(1) diag_extract 查 冧啫噉 等是否在基礎 cmap；(2) spm_config.yaml max_words 6000→3000；(3) py build_spm_jyutping.py solid；(4) py tests\verify_spm_fonts.py。GSUB 仍爆則降 2,600。
+- 家中電腦需有 TW-Kai.ttf / TW-Kai-Ext-B.ttf / TW-Kai-Plus.ttf / TW-Kai-Ext-G.ttf 放 repo 資料夾（.gitignore 排除，唔入 git），冇就去政府資料開放平臺 dataset 5961 下載。
+- GSUB 合格後：全建置、audit、commit、PR、gate、健新批准 merge；版本維持 v3.000。
