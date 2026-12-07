@@ -1,6 +1,6 @@
-# Checkpoint — PR9 修正包（2026-12-07 19:30 HKT）
+# Checkpoint — PR10 顏色＋序列修正（2026-12-07 19:45 HKT）
 
-- 分支：fix/pr9-fixes（390bf05 + 闊度/文件 commits）
-- 修改：行人 hang4；補髀、秘＋雞髀/秘密詞；聲母紅 #D32F2F、韻母藍綠 #00897B；版面闊度滑桿
-- 建置：抽字 2,061；cmap 16,129；GSUB 48,168；verify 84/84；audit 零問題
-- 待辦：CI 綠燈後 gate、健新批准 merge、Pages 實機驗收（行人/雞髀/秘密/新色/闊度）
+- 分支：fix/pr10-colors-hang（74b038d + 文件 commits）
+- 修改：聲母 #FF0000、韻母 #008B8B；銀行行人/行行出狀元詞語規則
+- 建置：GSUB 48,206；verify 84/84；audit 零問題；CPAL 精確值驗證
+- 待辦：CI 綠燈後 gate、健新批准 merge、Pages 驗收（銀行行人行路去旅行、顏色）
