@@ -37,8 +37,8 @@
    - 三套字型存在；glyph 數 < 65,535 並印出數字
    - GSUB 大小 < 65,536 bytes；GSUB lookups 無 LookupType 7；features 含 rclt、calt；GDEF 存在
    - COLR、CPAL 存在；cmap 含 Format 12
-   - cmap 含 峰、𠲖（U+20A6E）、鰂、膾、栩
-   - acceptance_words 每行：字形 `jp_{字碼:04X}_{onset}_{rime}` 存在於 glyph order
+   - cmap 含 峰、𠲖（U+20C96）、鰂、膾、栩
+   - acceptance_words 每行：以 GSUB 上下文模擬驗證（見下方 Gate 裁決，取代原 jp_* 名稱檢查）
    - 印出 GSUB 餘量（65,536 − 實際大小）
 3. 新增 `.github/workflows/verify-fonts.yml`：push/PR 時安裝 fontTools 後執行 `python tests/verify_spm_fonts.py`（只驗證已提交 TTF，不重建字型）。
 4. 文件：`SPM_Operation_Manual.md` 新增「建置後驗收」一節（跑 verify，FAIL 不發布）；`GEMINI.md` 第 1.3 節加入 tests/ 兩檔與 CI；`work_logs/2026-12-07.md` 新建並更新 `work_logs/README.md` 索引。
