@@ -21,6 +21,7 @@ SPMJyutping 雙色粵拼字型生成腳本（外部 YAML 設定檔驅動 + 漢�
 5. 自動將三套字型 Base64 內嵌打包成帶版本號的單一離線網頁 SPM_Jyutping_iOS_Offline_vX.XXX.html。
 """
 
+import sys
 import base64
 from datetime import datetime
 import math
@@ -1897,9 +1898,16 @@ def build_font():
         },
     ]
 
+    only = sys.argv[1].lower() if len(sys.argv) > 1 else None
+    if only:
+        variants = [v for v in variants if v["mode"] == only]
+        assert variants, f"unknown variant: {only}"
     for variant_cfg in variants:
         build_single_font_variant(cfg, custom_dict, char_map, word_map, variant_cfg)
 
+    if only:
+        print(f"Skipped standalone offline HTML (single-variant build: {only})")
+        return
     build_standalone_iphone_html(
         cfg,
         {
