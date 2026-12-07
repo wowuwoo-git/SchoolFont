@@ -79,6 +79,7 @@
 | **《自由香港楷書》**<br>（`Free-HK-Kai_4700.ttf`） | **自由香港字型專案**<br>（Free Hong Kong Font Project，基於全字庫正楷體修訂） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 嚴格符合香港教育局《香港小學學習字詞表》字形寫法標準。<br>2. 收錄約 $4,762$ 個香港小學常用漢字，楷書筆畫清晰端正。<br>3. 採用 CC BY 4.0 授權，允許自由修改、拆解偏旁、嵌入雙色圖層並公開分發。 |
 | **Nunito Bold**<br>（`Nunito-Bold.ttf`） | **Google Fonts / Vernon Adams**<br>（開源無襯線圓體字型） | **SIL OFL 1.1**<br>（SIL 開源字型授權） | 1. 圓體字形線條均勻飽滿，縮小置於漢字上方時依然清晰易讀。<br>2. 採用單層小寫 **`a`** 與 **`g`**，完全貼合香港小學英文字母手寫教學規範，避免特殊教育需要（SEN）學生混淆字形。 |
 | **Rime 粵拼詞庫**<br>（`jyut6ping3.chars.dict.yaml` / `words.dict.yaml`） | **Rime 粵語拼音輸入法社群**<br>（`rime-cantonese` 開源專案） | **CC BY 4.0**<br>（創用 CC 姓名標示 4.0 國際授權） | 1. 收錄逾 $27,000$ 個漢字標準粵拼讀音及海量現代港式中文與粵語詞頻數據。<br>2. 同時涵蓋書面語與地道粵語口語詞彙，為自動篩選高頻多音詞提供可靠的詞頻權重依據。 |
+| **全字庫正楷體**<br>（`TW-Kai*.ttf`，本機建置用，不入 repo） | **中華民國數位發展部 [2022] [全字庫]**<br>（CNS11643 中文標準交換碼全字庫，https://data.gov.tw/license） | **SIL OFL 1.1**<br>（SIL 開源字型授權） | 按需抽字補充《自由香港楷書》及組字均缺之字形（模式 B：自由香港楷書第一、組字第二、全字庫最後）；只抽取詞庫用字、fallback 及換字清單所需字形，不整套匯入。 |
 | **fontTools**（Python 字型處理函式庫） | **Google / Behdad Esfahbod 等開源社群** | **MIT License** | 1. 業界標準的 TrueType / OpenType 底層編譯工具。<br>2. 支援程式化寫入 `COLR`/`CPAL` 彩色向量圖層，以及 `GSUB`（`rclt`/`calt`）上下文變音與 `GDEF` 字形定義表，確保跨平台穩定渲染。 |
 | **Tailwind CSS**<br>（網頁測試工具介面框架） | **Tailwind Labs 開源專案** | **MIT License** | 輕量化且具備完善響應式設計能力，讓網頁測試與分層書寫工具在電腦及 iPhone／iPad 瀏覽器上均能流暢操作。 |
 
@@ -126,10 +127,10 @@
 * **`jyut6ping3.words.dict.yaml`**：Rime 粵拼詞庫（CC BY 4.0）。
 
 ### 5.3 執行建置後自動產出的檔案
-* **`SPMJyutping_Solid_v3.000.ttf`**：實心認讀版字型（約 $8.1\text{ MB}$）。
-* **`SPMJyutping_Dotted_v3.000.ttf`**：虛線描寫版字型（約 $31.6\text{ MB}$）。
-* **`SPMJyutping_Hollow_v3.000.ttf`**：中空軌道版字型（約 $11.0\text{ MB}$）。
-* **`SPM_Jyutping_iOS_Offline_v3.000.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $66\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
+* **`SPMJyutping_Solid_v3.000.ttf`**：實心認讀版字型（約 $8.8\text{ MB}$）。
+* **`SPMJyutping_Dotted_v3.000.ttf`**：虛線描寫版字型（約 $34.5\text{ MB}$）。
+* **`SPMJyutping_Hollow_v3.000.ttf`**：中空軌道版字型（約 $11.6\text{ MB}$）。
+* **`SPM_Jyutping_iOS_Offline_v3.000.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $74\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
 
 ---
 
