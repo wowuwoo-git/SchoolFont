@@ -1,8 +1,8 @@
-# Checkpoint — PR6 預設讀音修正（2026-12-07 18:23 HKT）
+# Checkpoint — PR7 自組字下調（2026-12-07 18:43 HKT）
 
-- 分支：feat/default-readings（head 708f2d7 + 文件同步 commits）
-- 修改：主讀音優先預設、最佳條目揀詞、懶音過濾、覆蓋字限制、max_words 3000、抽字目標擴大（1,998）、audit [7]、豁免 𫫃𫬷𭉝
-- 建置：字形 21,305/23,228/21,355；GSUB 48,242（餘量 17,294）；cmap 16,128；離線 HTML 87.28 MB
-- 驗證：verify 84/84 PASS；audit 零問題；健新截圖驗收 22 詞讀音正確
-- 版本：維持 v3.000（健新決定）
-- 待辦：CI 綠燈後 gate 覆核、健新批准 merge、Pages 實機再驗；自組字下調評估排 PR6 之後
+- 分支：feat/compound-reduction（head 76d8ea2 + 文件同步 commits）
+- 修改：刪 83 死條目、62 字換全字庫、保留 7 組字（砵𣘼揠鵰嘅𠲖抌）；compounds 153→8 行
+- 建置：字形 21,292/23,234/21,342；抽字 2,060；GSUB 48,242；cmap 16,128
+- 驗證：verify 84/84；audit 零問題；對比圖健新逐字驗收
+- 版本：維持 v3.000
+- 待辦：CI 綠燈後 gate、健新批准 merge、Pages 實機再驗（讀音＋換字字形）
