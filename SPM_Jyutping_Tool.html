@@ -171,6 +171,13 @@
           <span id="lineHeightVal" class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 w-11 text-center">1.9</span>
         </label>
 
+        <!-- 版面闊度（方便段落截圖） -->
+        <label class="flex items-center gap-2.5 text-sm text-slate-600">
+          <span class="font-medium whitespace-nowrap">版面闊度</span>
+          <input id="widthSlider" type="range" min="320" max="1024" step="20" value="1024" oninput="updateWidth()" class="w-24 sm:w-28 accent-blue-600 cursor-pointer" />
+          <span id="widthVal" class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 w-14 text-center">1024px</span>
+        </label>
+
         <!-- 漢字轉色控制（上方粵拼保持雙色） -->
         <div class="flex items-center gap-1.5 text-sm text-slate-600">
           <span class="font-medium whitespace-nowrap mr-0.5">漢字顏色</span>
@@ -185,7 +192,7 @@
     </section>
 
     <!-- 可編輯雙色粵拼畫布區 -->
-    <main class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
+    <main id="editorCard" class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 mx-auto w-full">
       <div class="flex items-center justify-between mb-2">
         <span class="text-xs font-medium text-slate-400">點擊下方框內直接輸入或貼上文章：</span>
         <button type="button" onclick="clearEditor()" class="text-xs text-slate-400 hover:text-rose-600 transition px-2 py-1 rounded cursor-pointer">清空文字</button>
@@ -289,6 +296,12 @@
     }
 
     // 更新字體大小與行距
+    function updateWidth() {
+      const w = document.getElementById("widthSlider").value;
+      document.getElementById("widthVal").textContent = w + "px";
+      document.getElementById("editorCard").style.maxWidth = w + "px";
+    }
+
     function updateTypography() {
       const size = document.getElementById("fontSizeSlider").value;
       const lineHeight = document.getElementById("lineHeightSlider").value;
