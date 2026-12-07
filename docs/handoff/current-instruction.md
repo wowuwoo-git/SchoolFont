@@ -2,7 +2,9 @@
 
 > 本檔由 Muse（規劃/覆核）維護於 main。Antigravity（本機施工）開工前先 `git pull` 再讀本檔最新章節。
 > Antigravity 完成每個 PR 後，將 checkpoint 寫入 PR 分支的 `docs/handoff/checkpoint.md`，並在 PR 描述附同一內容。
-> Muse 巡航（每 40 分鐘輕量模式）會檢查 checkpoint/PR 並做 gate review；merge 需健新批准（今輪規則）。
+> 巡航已按健新指示停用（慳額度）；流程為人手觸發：健新將 checkpoint/PR 連結貼回 SchoolFont Bot，Muse 即時 gate review；merge 需健新批准（今輪規則）。
+>
+> **狀態（2026-12-07 10:29 HKT）**：PR1（B）已 merge（PR #1，merge commit `eca6a5f`；本機 84/84 PASS、CI 綠燈、gate PASS）。現行任務：**PR2（A）**。PR2 完成後 Antigravity 停低，健新以 PowerShell `git push -u origin feat/tool-rclt` 推送（Antigravity 非互動環境推唔到），Muse 開 PR 並 gate review。
 
 ## 角色與守則
 
