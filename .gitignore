@@ -13,3 +13,11 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
+# 全字庫正楷體原始字型檔（本機建置用，不入 repo）
+TW-Kai*.ttf
+diag_twkai.py
+preview_twkai.py
+scan_ver.py
+edit_pr5.py
+fix_audit.py
+bump_v3000.py

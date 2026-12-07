@@ -5,7 +5,7 @@
 * **系統開發**：胡健新老師
 * **線上測試與下載平台**：`https://wowuwoo-git.github.io/SchoolFont/`
 * **GitHub 開源倉庫**：`https://github.com/wowuwoo-git/SchoolFont`
-* **文件版本**：`v2.900`
+* **文件版本**：`v3.000`
 * **開發與修訂日期**：2026年12月
 
 ---
@@ -38,11 +38,11 @@
 ### 1.2 三層分層書寫學習模式（Tiered Writing Progression）
 系統每次建置會同步產出三套獨立字型，支援由「認讀」到「描寫」再到「自主書寫」的漸進式學習：
 
-| 字型模式 | 輸出檔名（`v2.900`） | 顯示名稱 | 教學用途與筆畫特徵 |
+| 字型模式 | 輸出檔名（`v3.000`） | 顯示名稱 | 教學用途與筆畫特徵 |
 | :--- | :--- | :--- | :--- |
-| **實心認讀版** | `SPMJyutping_Solid_v2.900.ttf` | **SPM粵拼實心** | 保留完整《自由香港楷書》筆畫，適合課文閱讀、認字卡及生字表。 |
-| **虛線描寫版** | `SPMJyutping_Dotted_v2.900.ttf` | **SPM粵拼虛線** | 透過骨架細化演算法提取筆畫正中央單線虛線，適合學生沿線描寫筆順。 |
-| **中空軌道版** | `SPMJyutping_Hollow_v2.900.ttf` | **SPM粵拼中空** | 保留楷書外輪廓並向內掏空形成書寫軌道，訓練學生控制筆畫運筆範圍。 |
+| **實心認讀版** | `SPMJyutping_Solid_v3.000.ttf` | **SPM粵拼實心** | 保留完整《自由香港楷書》筆畫，適合課文閱讀、認字卡及生字表。 |
+| **虛線描寫版** | `SPMJyutping_Dotted_v3.000.ttf` | **SPM粵拼虛線** | 透過骨架細化演算法提取筆畫正中央單線虛線，適合學生沿線描寫筆順。 |
+| **中空軌道版** | `SPMJyutping_Hollow_v3.000.ttf` | **SPM粵拼中空** | 保留楷書外輪廓並向內掏空形成書寫軌道，訓練學生控制筆畫運筆範圍。 |
 
 ---
 
@@ -107,7 +107,7 @@
 所有專案檔案均存放於本機 **`C:\Users\wowuw\OneDrive\Desktop\SchoolFont`** 資料夾並同步至 GitHub 倉庫 **`wowuwoo-git/SchoolFont`**：
 
 ### 5.1 核心程式、設定與網頁檔
-* **`spm_config.yaml`**：外觀與系統設定檔（版本號 `2.900`、聲韻母與筆畫預設色碼、詞庫上限 `6000`、粵拼縮放與高度、虛線／中空參數）。
+* **`spm_config.yaml`**：外觀與系統設定檔（版本號 `3.000`、聲韻母與筆畫預設色碼、詞庫上限 `6000`、粵拼縮放與高度、虛線／中空參數）。
 * **`spm_custom_dict.yaml`**：自訂字詞與組字規則檔（單字預設讀音、粵語口語保底讀音、置頂多音詞／成語／科目／常用語規則、14 種結構組字公式、小學生字偏旁切割座標）。
 * **`build_spm_jyutping.py`**：字型建置主程式（內建零依賴 YAML 解析器、骨架細化虛線引擎、輪廓偏移中空引擎、14 結構組字引擎、OpenType `calt` 與 `COLR`/`CPAL` 編譯器及 iOS 離線網頁打包器）。
 * **`執行創建SPM粵拼字型.bat`**（或 `build_spm_jyutping.bat`）：Windows 一鍵生成批次執行檔（雙擊即可自動偵測 Python 環境並執行建置）。
@@ -126,10 +126,10 @@
 * **`jyut6ping3.words.dict.yaml`**：Rime 粵拼詞庫（CC BY 4.0）。
 
 ### 5.3 執行建置後自動產出的檔案
-* **`SPMJyutping_Solid_v2.900.ttf`**：實心認讀版字型（約 $8.1\text{ MB}$）。
-* **`SPMJyutping_Dotted_v2.900.ttf`**：虛線描寫版字型（約 $31.6\text{ MB}$）。
-* **`SPMJyutping_Hollow_v2.900.ttf`**：中空軌道版字型（約 $11.0\text{ MB}$）。
-* **`SPM_Jyutping_iOS_Offline_v2.900.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $66\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
+* **`SPMJyutping_Solid_v3.000.ttf`**：實心認讀版字型（約 $8.1\text{ MB}$）。
+* **`SPMJyutping_Dotted_v3.000.ttf`**：虛線描寫版字型（約 $31.6\text{ MB}$）。
+* **`SPMJyutping_Hollow_v3.000.ttf`**：中空軌道版字型（約 $11.0\text{ MB}$）。
+* **`SPM_Jyutping_iOS_Offline_v3.000.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $66\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
 
 ---
 
@@ -180,7 +180,7 @@ $$\text{容量佔比} = \frac{19,087}{65,535} \approx 29.1\%$$
 ### 7.1 調整外觀與版本號（`spm_config.yaml`）
 ```yaml
 project:
-  version: "2.900"            # 修改此處即可自動更新所有輸出檔名與字型內部版號
+  version: "3.000"            # 修改此處即可自動更新所有輸出檔名與字型內部版號
 
 colors:
   onset: "#C47D63"            # 聲母顏色
@@ -225,7 +225,7 @@ priority_words:
 由於 Windows 會將開啟中的字型鎖定於記憶體快取，更新字型版本時請務必遵循以下順序：
 1. **完全關閉所有 Microsoft Word、PowerPoint 及瀏覽器視窗**。
 2. 若電腦曾安裝舊版 SPM 字型，建議先雙擊執行 **`徹底清除所有戶口SPM字體工具.bat`**（於系統管理員提示按「是」），徹底清除所有本機戶口的舊版字型與快取。
-3. 選取新生成的三個字型檔（`SPMJyutping_Solid_v2.900.ttf`、`SPMJyutping_Dotted_v2.900.ttf`、`SPMJyutping_Hollow_v2.900.ttf`），按滑鼠右鍵點選 **「為所有使用者安裝」**。
+3. 選取新生成的三個字型檔（`SPMJyutping_Solid_v3.000.ttf`、`SPMJyutping_Dotted_v3.000.ttf`、`SPMJyutping_Hollow_v3.000.ttf`），按滑鼠右鍵點選 **「為所有使用者安裝」**。
 4. 重新開啟 Word，在字型下拉選單選擇 **「SPM粵拼實心」**、**「SPM粵拼虛線」** 或 **「SPM粵拼中空」** 即可使用；若要更改中文字顏色，直接選取文字並點擊 Word 工具列的 **「字型色彩（A）」** 即可（上方粵拼仍會保持雙色）。
 
 ---
@@ -243,8 +243,8 @@ priority_words:
 2. 點擊 Safari 下方中央的 **「分享（↑）」圖示 ➔ 選擇「加入主畫面」**，即可在桌面建立獨立應用程式圖示，方便學生與家長隨時點擊練習。
 3. 若需要在 iPad 的 Pages 或 Keynote 中使用該字型，可點擊網頁上的下載按鈕取得 `.ttf` 檔，再透過 App Store 免費字型管理工具（如 *iFont* 或 *Fontcase*）安裝描述檔。
 
-### 9.3 完全無網絡環境下的離線備用方案（`SPM_Jyutping_iOS_Offline_v2.900.html`）
-若個別 iPad 需在完全沒有 Wi-Fi 的場所使用，可將本機建置產出的 `SPM_Jyutping_iOS_Offline_v2.900.html` 拷貝至該裝置的 **「檔案（Files）」App ➔「我的 iPad」** 根目錄中，再透過 Apple 內建 **「捷徑（Shortcuts）」App** 建立「取得檔案 ➔ 顯示網頁檢視」動作即可離線開啟。
+### 9.3 完全無網絡環境下的離線備用方案（`SPM_Jyutping_iOS_Offline_v3.000.html`）
+若個別 iPad 需在完全沒有 Wi-Fi 的場所使用，可將本機建置產出的 `SPM_Jyutping_iOS_Offline_v3.000.html` 拷貝至該裝置的 **「檔案（Files）」App ➔「我的 iPad」** 根目錄中，再透過 Apple 內建 **「捷徑（Shortcuts）」App** 建立「取得檔案 ➔ 顯示網頁檢視」動作即可離線開啟。
 
 ---
 
@@ -254,7 +254,7 @@ priority_words:
 
 1. **日常詞庫更新推送**：
    * 在 VS Code 修改 `spm_custom_dict.yaml` 並執行 `build_spm_jyutping.py` 後，點擊 VS Code 左側 **Source Control** 圖示 ➔ 輸入簡短更新說明 ➔ 點擊 **Commit** 與 **Sync Changes**，約 1 分鐘後線上網站便會自動同步最新字型。
-2. **升級大版本號（例如 `v2.900`）**：
+2. **升級大版本號（例如 `v3.000`）**：
    * 在 `spm_config.yaml` 更新 `version` 並建置新字型後，請將舊版 `.ttf` 移入 `版本字型檔/` 資料夾，並在 `index.html` 與 `README.md` 同步更新版本號與 `.ttf` 下載檔名，再推送至 GitHub。
 3. **大容量檔案排除規範**：
    * 倉庫根目錄的 `.gitignore` 已自動排除體積約 $66\text{ MB}$ 的離線單一網頁（`*_Offline_*.html`）及本地備份資料夾（`版本字型檔/`、`原始檔/`），確保倉庫體積輕巧且符合 GitHub 單檔容量上限。
