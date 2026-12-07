@@ -318,10 +318,17 @@ def main() -> int:
                 eq = jps == cand_jp
                 print(f"    jyut6ping3.words.dict.yaml L{ln}: {jps} (weight={w_str}) matches_candidate={eq}")
 
-    has_issues = bool(syllable_mismatches or total_dups or unresolved_parts or subpart_missing_src or missing_pw_chars)
+    has_issues = bool(
+        syllable_mismatches
+        or total_dups
+        or unresolved_parts
+        or subpart_missing_src
+        or compound_missing_in_ttf
+        or missing_pw_chars
+    )
     print()
     print(f"Audit completed. Integrity issues found: {'YES' if has_issues else 'NO'}")
-    return 0
+    return 1 if has_issues else 0
 
 
 if __name__ == "__main__":

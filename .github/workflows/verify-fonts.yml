@@ -20,5 +20,8 @@ jobs:
       - name: Install fontTools
         run: python -m pip install --upgrade pip && pip install fonttools
 
+      - name: Audit custom dictionary
+        run: python tests/audit_dict.py
+
       - name: Verify committed TTF fonts
         run: python tests/verify_spm_fonts.py
