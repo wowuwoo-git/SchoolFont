@@ -175,3 +175,6 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 - 續做步驟（第十一步）：(1) diag_extract 查 冧啫噉 等是否在基礎 cmap；(2) spm_config.yaml max_words 6000→3000；(3) py build_spm_jyutping.py solid；(4) py tests\verify_spm_fonts.py。GSUB 仍爆則降 2,600。
 - 家中電腦需有 TW-Kai.ttf / TW-Kai-Ext-B.ttf / TW-Kai-Plus.ttf / TW-Kai-Ext-G.ttf 放 repo 資料夾（.gitignore 排除，唔入 git），冇就去政府資料開放平臺 dataset 5961 下載。
 - GSUB 合格後：全建置、audit、commit、PR、gate、健新批准 merge；版本維持 v3.000。
+
+## 文件同步要求（2026-12-07 16:51 HKT，健新指示）
+- PR6 完成時更新所有 .md：README、SPM_Jyutping_Documentation、SPM_Operation_Manual、GEMINI（容量數字以最終建置為準）、work_logs/2026-12-07.md 加 §9、docs/handoff/checkpoint.md。版本維持 v3.000，版號字串不變，但讀音揀選邏輯、詞量、GSUB 數字要同步。
