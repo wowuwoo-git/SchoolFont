@@ -13,7 +13,7 @@ files:
   base_latin_font: "Nunito-Bold.ttf"
   fallback_cjk_fonts: ["TW-Kai.ttf", "TW-Kai-Ext-B.ttf", "TW-Kai-Plus.ttf", "TW-Kai-Ext-G.ttf"]
   fallback_priority: "compound_first"   # 模式 B：自由香港楷書 > 組字 > TW-Kai 補缺
-  twkai_replace_chars: "淼焱鑫垚犇燚朤旮旯饕芯曇煲靚捺筲餮囹圄昱玥枘桀鎧楣勛襄鄯愷葆潁顥鰂硤磡鱲脷埗咭糍醮峰煒燁昊晞昕暄瑋璇琛鈺沚鍇灝暘焯珈淥烔錡咏琼芸媧邯鄲醍醐殄佢哋嗰攞拎撳喺咗啲嘢㗎嚟咁嘞喎啩啵睇瞓諗搵掟浹"
+  twkai_replace_chars: "淼焱鑫垚犇燚朤旮旯饕芯曇煲靚捺筲餮囹圄昱玥枘桀鎧楣勛襄鄯愷葆潁顥鰂硤磡鱲脷埗咭糍醮峰煒燁昊晞昕暄瑋璇琛鈺沚鍇灝暘焯珈淥烔錡咏琼芸媧邯鄲醍醐殄佢哋嗰攞拎撳喺咗啲嘢㗎嚟咁嘞喎啩啵睇瞓諗搵掟浹髀秘"
   twkai_missing_chars: "𫫃𫬷𭉝"  # 全字庫四檔皆無此三字，audit [6] 豁免
   output_solid_prefix: "SPMJyutping_Solid"
   output_dotted_prefix: "SPMJyutping_Dotted"
@@ -31,8 +31,8 @@ font_names:
 
 colors:
   # 支援 #RRGGBB 或 #RRGGBBAA 十六進位色碼
-  onset: "#C47D63"            # 聲母顏色（暖陶磚紅）
-  rime: "#1E9AD6"             # 韻母顏色（晴空天藍）
+  onset: "#D32F2F"            # 聲母顏色（暖陶磚紅）
+  rime: "#00897B"             # 韻母顏色（晴空天藍）
   hanzi_solid: "#232323"      # 實心字筆畫顏色（深炭灰）
   hanzi_dotted: "#526680"     # 虛線字筆畫顏色（清晰灰藍，方便沿線描寫且不遮蓋筆跡）
   hanzi_hollow: "#475569"     # 中空字軌道邊線顏色（石板灰）
