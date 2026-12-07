@@ -129,7 +129,7 @@
 ### 5.3 執行建置後自動產出的檔案
 * **`SPMJyutping_Solid_v3.000.ttf`**：實心認讀版字型（約 $8.8\text{ MB}$）。
 * **`SPMJyutping_Dotted_v3.000.ttf`**：虛線描寫版字型（約 $34.5\text{ MB}$）。
-* **`SPMJyutping_Hollow_v3.000.ttf`**：中空軌道版字型（約 $11.6\text{ MB}$）。
+* **`SPMJyutping_Hollow_v3.000.ttf`**：中空軌道版字型（約 $12.1\text{ MB}$）。
 * **`SPM_Jyutping_iOS_Offline_v3.000.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $74\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
 
 ---
