@@ -219,3 +219,4 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
   - 否極泰來 [pei2, gik6, taai3, loi4]（現 fau）
   - 撈汁 [lou1, zap1]（現 laau）；秘撈 [bei3, lou1]（新增）
 - 下一處理目標（健新 2026-12-08 12:00 HKT）：HTML 大改（PR11 完成後規劃：版面/功能重做，範圍待健新定）。
+- PR11 v3.001 beta 已 merge（3ee6dbc，2026-12-08 12:29 HKT 健新批准）：補缺字芷冼滸鏞、讀音修正、Archivo Narrow 400、HTML 防斷行、圖例顏色、beta 標示。下一步：HTML 大改（分支 feat/html-overhaul，規格 docs/handoff/html-overhaul-spec.md），待健新本機建置測試。
