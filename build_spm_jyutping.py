@@ -23,6 +23,7 @@ SPMJyutping 雙色粵拼字型生成腳本（外部 YAML 設定檔驅動 + 漢�
 
 import sys
 import base64
+import json
 from datetime import datetime
 import math
 import os
@@ -472,12 +473,15 @@ def draw_text_outline(latin_font, target_glyf, text, scale, start_x, y_offset):
 
     cursor_x = start_x
     pen = TTGlyphPen(target_glyf)
+    l_gs = latin_font.getGlyphSet()
 
     for ch in text:
         if ord(ch) in l_cmap:
             g_name = l_cmap[ord(ch)]
             transform = (scale, 0, 0, scale, cursor_x, y_offset)
-            l_glyf[g_name].draw(TransformPen(pen, transform), l_glyf)
+            rec = DecomposingRecordingPen(l_gs)
+            l_gs[g_name].draw(TransformPen(rec, transform))
+            rec.replay(pen)
             cursor_x += l_hmtx[g_name][0] * scale
 
     return pen.glyph()
@@ -1185,6 +1189,13 @@ def build_standalone_iphone_html(cfg, font_paths):
         )
         html_content = html_content.replace("./SPMJyutping.ttf", solid_uri)
         html_content = re.sub(r"v\d+\.\d+", f"v{ver}", html_content)
+        if os.path.exists("variant_words.js"):
+            with open("variant_words.js", "r", encoding="utf-8") as _vf:
+                _vw = _vf.read()
+            html_content = html_content.replace(
+                '<script src="./variant_words.js"></script>',
+                "<script>" + _vw + "</script>",
+            )
         html_content = html_content.replace(
             "SPM粵拼（雙色無聲調）即時測試與分層書寫工具",
             f"SPM粵拼（iPhone / iPad 三層書寫離線版 v{ver}）",
@@ -2017,6 +2028,10 @@ def build_font():
     """讀取外部 YAML 設定與字典，依序生成帶版本號的實心字、虛線字、中空字及 iOS 離線版。"""
     cfg, custom_dict = load_all_configs()
     char_map, word_map, candidate_chars = load_local_rime_dict(cfg, custom_dict)
+    with open("variant_words.js", "w", encoding="utf-8") as _vf:
+        _words_sorted = sorted(word_map.keys(), key=lambda w: (-len(w), w))
+        _vf.write("const SPM_VARIANT_WORDS = " + json.dumps(_words_sorted, ensure_ascii=False) + ";\n")
+    print(f"Wrote variant_words.js ({len(word_map)} words)")
 
     variants = [
         {

@@ -3,7 +3,7 @@
 * **適用對象**：系統維護教師（胡健新老師）及學校技術支援團隊
 * **專案資料夾**：`C:\Users\wowuw\OneDrive\Desktop\SchoolFont`
 * **線上測試與下載網址**：`https://wowuwoo-git.github.io/SchoolFont/`
-* **適用版本**：`v3.000` 及後續版本
+* **適用版本**：`v3.001` 及後續版本
 * **每日工作紀錄**：`work_logs/` 資料夾（`YYYY-MM-DD.md`）持續記錄每次開發與排查歷程，供接續維護或 AI 助手讀取。
 
 ---
@@ -53,7 +53,7 @@
 
 ### 2.3 更改版本號、顏色或字庫上限（`spm_config.yaml`）
 開啟 **`spm_config.yaml`** 可調整以下常用項目：
-* **`version: "3.000"`**：升級版本時修改此數字（例如改為 `"3.100"`），建置程式會自動產出對應新版本號的字型檔。
+* **`version: "3.001"`**：升級版本時修改此數字（例如改為 `"3.100"`），建置程式會自動產出對應新版本號的字型檔。
 * **`onset` / `rime`**：修改聲母與韻母的十六進位色碼（預設聲母 `#FF0000`、韻母 `#008B8B`）。
 * **`max_words: 6000`**：多音詞庫收錄上限（建議維持在 $5,000$ 至 $8,000$ 之間，總字形數僅約佔 $65,535$ 上限的 $30\%$ 左右，安全充裕）。
 
@@ -102,9 +102,9 @@ py tests\verify_spm_fonts.py
 2. **（可選）徹底清除舊版字體**：若曾安裝過多個舊版本，可雙擊執行 **`徹底清除所有戶口SPM字體工具.bat`**（於系統管理員提示按「是」），清走殘留舊字型與快取。
 3. **安裝新字型**：
    * 在 `SchoolFont` 資料夾內，按住 `Ctrl` 鍵同時選取三個新生成的 `.ttf` 檔案：
-     * `SPMJyutping_Solid_v3.000.ttf`
-     * `SPMJyutping_Dotted_v3.000.ttf`
-     * `SPMJyutping_Hollow_v3.000.ttf`
+     * `SPMJyutping_Solid_v3.001.ttf`
+     * `SPMJyutping_Dotted_v3.001.ttf`
+     * `SPMJyutping_Hollow_v3.001.ttf`
    * 按滑鼠右鍵 ➔ 點選 **「為所有使用者安裝」**（若提示已存在，勾選「為所有目前項目執行此動作」並按「是」覆蓋）。
 4. **在 Word 中驗證**：
    * 重新開啟 Word，選擇字型 **「SPM粵拼實心」**、**「SPM粵拼虛線」** 或 **「SPM粵拼中空」**。
@@ -115,17 +115,17 @@ py tests\verify_spm_fonts.py
 
 ## 第五章：如何透過 VS Code 同步更新至 GitHub 與線上網站
 
-### 5.1 情境 A：只修改詞庫或讀音（版本號不變，例如維持 `v3.000`）
+### 5.1 情境 A：只修改詞庫或讀音（版本號不變，例如維持 `v3.001`）
 1. 執行完 `build_spm_jyutping.py` 更新 `.ttf` 檔案後，在 VS Code 點擊左側第 3 個圖示（**Source Control**，會顯示有變更的檔案數量）。
 2. 在左側上方的輸入框（Message）填寫簡短更新記錄（例如：`新增三年級課文多音詞`）。
 3. 點擊藍色 **`Commit`** 按鈕（若出現確認視窗按 `Yes`）。
 4. 按鈕會變成 **`Sync Changes`**（或 `Push`），再點擊一次即可將新字型推送至 GitHub。
 5. 等待約 **1 分鐘**，全校網址 `https://wowuwoo-git.github.io/SchoolFont/` 便會自動載入最新字型。
 
-### 5.2 情境 B：升級至新版本號（例如由 `v3.000` 升至 `v3.100`）
+### 5.2 情境 B：升級至新版本號（例如由 `v3.001` 升至 `v3.100`）
 1. 在 `spm_config.yaml` 將 `version` 改為 `"3.100"` 並執行 `build_spm_jyutping.py`，產出三個 `_v3.100.ttf` 檔案。
-2. **整理舊版 `.ttf` 檔案**：將資料夾內舊的 `*_v3.000.ttf` 剪下並移入 **`版本字型檔/`** 資料夾（該資料夾已被 `.gitignore` 排除，不會上傳佔用 GitHub 空間）。
-3. **更新網頁下載連結**：在 VS Code 開啟 **`index.html`** 與 **`README.md`**，按 `Ctrl + H`（尋找與取代），將所有 `v3.000` 全部取代為 `v3.100` 並儲存。
+2. **整理舊版 `.ttf` 檔案**：將資料夾內舊的 `*_v3.001.ttf` 剪下並移入 **`版本字型檔/`** 資料夾（該資料夾已被 `.gitignore` 排除，不會上傳佔用 GitHub 空間）。
+3. **更新網頁下載連結**：在 VS Code 開啟 **`index.html`** 與 **`README.md`**，按 `Ctrl + H`（尋找與取代），將所有 `v3.001` 全部取代為 `v3.100` 並儲存。
 4. 切回左側 **Source Control** 面板 ➔ 輸入 `Release v3.100` ➔ 點擊 **Commit** 與 **Sync Changes** 即可完成發布。
 
 ### 5.3 `.gitignore` 自動保護機制
@@ -148,4 +148,4 @@ py tests\verify_spm_fonts.py
   2. 點選 Safari 下方中央的 **「分享（↑）」圖示 ➔「加入主畫面」**，即可在 iPad／iPhone 桌面建立獨立圖示，以後點一下就能直接開啟使用！
 
 ### 6.2 完全無網絡環境下的備用離線方案
-若個別 iPad 需在完全沒有 Wi-Fi 的環境下使用，可將本機建置產出的 `SPM_Jyutping_iOS_Offline_v3.000.html` 傳至該 iPad 的「檔案」App（存入「我的 iPad」），再透過 Apple 內建 **「捷徑（Shortcuts）」App** 設定「取得檔案 ➔ 顯示網頁檢視」離線開啟。
+若個別 iPad 需在完全沒有 Wi-Fi 的環境下使用，可將本機建置產出的 `SPM_Jyutping_iOS_Offline_v3.001.html` 傳至該 iPad 的「檔案」App（存入「我的 iPad」），再透過 Apple 內建 **「捷徑（Shortcuts）」App** 設定「取得檔案 ➔ 顯示網頁檢視」離線開啟。

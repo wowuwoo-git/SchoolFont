@@ -17,6 +17,7 @@ default_char_overrides:
   區: au1
   曾: zang1
   仇: kau4
+  滸: wu2
 
   # 教學與工作紙高頻指示用字
   圈: hyun1
@@ -514,7 +515,7 @@ priority_words:
   離島區: [lei4, dou2, keoi1]
 
   # 香港特有地名、港鐵站與地標
-  調景嶺: [diu6, ging2, leng5]
+  調景嶺: [tiu4, ging2, leng5]
   鰂魚涌: [zak1, jyu4, cung1]
   東涌: [dung1, cung1]
   葵涌: [kwai4, cung1]
@@ -930,12 +931,12 @@ priority_words:
   何曾: [ho4, cang4]
   不曾: [bat1, cang4]
   似曾相識: [ci5, cang4, soeng1, sik1]
-  仇恨: [cau4, han6]
+  仇恨: [sau4, han6]
   仇人: [cau4, jan4]
   報仇: [bou3, cau4]
   復仇: [fuk6, cau4]
   世仇: [sai3, cau4]
-  仇敵: [cau4, dik6]
+  仇敵: [sau4, dik6]
   仇視: [cau4, si6]
   單老師: [sin6, lou5, si1]
   單先生: [sin6, sin1, sang1]
@@ -1052,7 +1053,7 @@ priority_words:
   方便: [fong1, bin6]
   便利: [bin6, lei6]
   隨便: [ceoi4, bin6]
-  便宜: [pen4, ji4]
+  便宜: [pin4, ji4]
   參加: [caam1, gaa1]
   參考: [caam1, haau2]
   參觀: [caam1, gun1]
@@ -1276,6 +1277,15 @@ priority_words:
   秘密: [bei3, mat6]
   銀行行人: [ngan4, hong4, hang4, jan4]
   行行出狀元: [hong4, hang4, ceot1, zong6, jyun4]
+  芷蘭: [zi2, laan4]
+  查良鏞: [zaa1, loeng4, jung4]
+  水滸傳: [seoi2, wu2, zyun6]
+  秘撈: [bei3, lou1]
+  撈飯: [lou1, faan6]
+  撈汁: [lou1, zap1]
+  否極泰來: [pei2, gik6, taai3, loi4]
+  乾坤: [kin4, kwan1]
+  乾隆: [kin4, lung4]
 compound_characters:
   # 中間偏旁漢字（100% 由小學生字組合，供後續字詞遞迴引用）
   頃水: [tb, 匕頭, 水底]
