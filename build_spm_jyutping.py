@@ -1196,6 +1196,13 @@ def build_standalone_iphone_html(cfg, font_paths):
                 '<script src="./variant_words.js"></script>',
                 "<script>" + _vw + "</script>",
             )
+        if os.path.exists("settings_data.js"):
+            with open("settings_data.js", "r", encoding="utf-8") as _sf:
+                _sd = _sf.read()
+            html_content = html_content.replace(
+                '<script src="./settings_data.js"></script>',
+                "<script>" + _sd + "</script>",
+            )
         html_content = html_content.replace(
             "SPM粵拼（雙色無聲調）即時測試與分層書寫工具",
             f"SPM粵拼（iPhone / iPad 三層書寫離線版 v{ver}）",
@@ -2032,6 +2039,29 @@ def build_font():
         _words_sorted = sorted(word_map.keys(), key=lambda w: (-len(w), w))
         _vf.write("const SPM_VARIANT_WORDS = " + json.dumps(_words_sorted, ensure_ascii=False) + ";\n")
     print(f"Wrote variant_words.js ({len(word_map)} words)")
+    def _parse_dict_section(sec_name):
+        out = {}
+        in_sec = False
+        for _line in open("spm_custom_dict.yaml", encoding="utf-8"):
+            if re.match(r"^" + sec_name + r":", _line):
+                in_sec = True
+                continue
+            if in_sec:
+                if re.match(r"^[A-Za-z_]+:", _line):
+                    break
+                _m = re.match(r"^  (.+?):\s*(.+)$", _line.rstrip())
+                if _m:
+                    out[_m.group(1)] = _m.group(2)
+        return out
+    _settings = {
+        "overrides": _parse_dict_section("default_char_overrides"),
+        "priority": _parse_dict_section("priority_words"),
+        "fallback": _parse_dict_section("fallback_canto_jp"),
+        "words": {w: " ".join(j) for w, j in sorted(word_map.items())},
+    }
+    with open("settings_data.js", "w", encoding="utf-8") as _sf:
+        _sf.write("const SPM_SETTINGS = " + json.dumps(_settings, ensure_ascii=False) + ";\n")
+    print("Wrote settings_data.js")
 
     variants = [
         {
