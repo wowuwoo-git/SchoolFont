@@ -35,12 +35,12 @@ description: SPM粵拼（雙色無聲調）字型系統開發規則：字型建�
 - `SPM粵拼文字測試.docx`：Word 字型實測文件。
 
 ### 1.4 建置產出與 `.gitignore` 排除項目
-- 產出字型（以 `spm_config.yaml` 的 `project.version` 命名，目前為 `v3.001`）：
-  - `SPMJyutping_Solid_v3.001.ttf`（實心認讀版）
-  - `SPMJyutping_Dotted_v3.001.ttf`（虛線描寫版）
-  - `SPMJyutping_Hollow_v3.001.ttf`（中空軌道版）
+- 產出字型（以 `spm_config.yaml` 的 `project.version` 命名，目前為 `v3.002`）：
+  - `SPMJyutping_Solid_v3.002.ttf`（實心認讀版）
+  - `SPMJyutping_Dotted_v3.002.ttf`（虛線描寫版）
+  - `SPMJyutping_Hollow_v3.002.ttf`（中空軌道版）
 - `.gitignore` 已排除：
-  - `*_Offline_*.html`（如 `SPM_Jyutping_iOS_Offline_v3.001.html`，約 66–70 MB，超過 GitHub 單檔上限）
+  - `*_Offline_*.html`（如 `SPM_Jyutping_iOS_Offline_v3.002.html`，約 66–70 MB，超過 GitHub 單檔上限）
   - `版本字型檔/`（舊版字型封存）、`原始檔/`（本地原始素材）
   - Office 鎖定檔 `~$*`、`.bak`、`.tmp`、`__pycache__/` 等。
 
@@ -116,7 +116,7 @@ TrueType / OpenType 單一字型檔案硬性上限為 **65,535 個 glyphs**。�
 ## 4. 版本升級與發布檢查清單
 
 - **日常詞庫／組字修改**：只需編輯 `spm_custom_dict.yaml` 並重新執行 `build_spm_jyutping.py`（或雙擊 `執行創建SPM粵拼字型.bat`）。
-- **升級版本號（例如 `v3.001`）**：
+- **升級版本號（例如 `v3.002`）**：
   1. 更新 `spm_config.yaml` 的 `project.version`。
   2. 重新建置並檢查終端機 `Final glyphs count` 是否遠低於 `65535`。
   3. 將舊版 `.ttf` 移入 `版本字型檔/`，並同步更新 `index.html`、`README.md` 中的下載檔名與版本顯示。
