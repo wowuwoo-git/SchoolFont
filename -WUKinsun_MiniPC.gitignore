@@ -1,0 +1,29 @@
+# 排除超過 50 MB 的單一離線打包網頁（避免超過 GitHub 容量限制）
+*_Offline_*.html
+
+# 排除舊版字型備份與本地原始素材資料夾
+版本字型檔/
+原始檔/
+
+# 排除 Office 編輯時產生的暫存鎖定檔與系統暫存檔
+~$*
+*.bak
+*.tmp
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+# 全字庫正楷體原始字型檔（本機建置用，不入 repo）
+TW-Kai*.ttf
+diag_twkai.py
+preview_twkai.py
+scan_ver.py
+edit_pr5.py
+fix_audit.py
+bump_v3000.py
+diag_defaults*.py
+diag_extract.py
+edit_pr6.py
+edit_pr6b.py
+defaults_change.txt
+suspicious.txt

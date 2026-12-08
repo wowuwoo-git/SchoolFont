@@ -10,10 +10,10 @@ project:
 
 files:
   base_cjk_font: "Free-HK-Kai_4700.ttf"
-  base_latin_font: "Nunito-Bold.ttf"
+  base_latin_font: "ArchivoNarrow-400.ttf"
   fallback_cjk_fonts: ["TW-Kai.ttf", "TW-Kai-Ext-B.ttf", "TW-Kai-Plus.ttf", "TW-Kai-Ext-G.ttf"]
   fallback_priority: "compound_first"   # 模式 B：自由香港楷書 > 組字 > TW-Kai 補缺
-  twkai_replace_chars: "淼焱鑫垚犇燚朤旮旯饕芯曇煲靚捺筲餮囹圄昱玥枘桀鎧楣勛襄鄯愷葆潁顥鰂硤磡鱲脷埗咭糍醮峰煒燁昊晞昕暄瑋璇琛鈺沚鍇灝暘焯珈淥烔錡咏琼芸媧邯鄲醍醐殄佢哋嗰攞拎撳喺咗啲嘢㗎嚟咁嘞喎啩啵睇瞓諗搵掟浹髀秘"
+  twkai_replace_chars: "淼焱鑫垚犇燚朤旮旯饕芯曇煲靚捺筲餮囹圄昱玥枘桀鎧楣勛襄鄯愷葆潁顥鰂硤磡鱲脷埗咭糍醮峰煒燁昊晞昕暄瑋璇琛鈺沚鍇灝暘焯珈淥烔錡咏琼芸媧邯鄲醍醐殄佢哋嗰攞拎撳喺咗啲嘢㗎嚟咁嘞喎啩啵睇瞓諗搵掟浹髀秘芷冼滸鏞"
   twkai_missing_chars: "𫫃𫬷𭉝"  # 全字庫四檔皆無此三字，audit [6] 豁免
   output_solid_prefix: "SPMJyutping_Solid"
   output_dotted_prefix: "SPMJyutping_Dotted"
