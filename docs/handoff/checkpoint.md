@@ -1,6 +1,7 @@
-# Checkpoint — PR13 測試文字修訂
+# Checkpoint — PR15 v3.002 beta 香港詞彙擴充
 
-- Branch: fix/preset-texts
-- Changes: 測試文字刪去么弟、揣度、芷蘭；行行出狀元移回多音詞；粵語口語詞彙增加 32 詞（已核對字形覆蓋）；版本號不變 v3.001 beta
-- Fonts unchanged
-- Next: CI 綠燈後 gate，健新批准 merge
+- Branch: feat/v3002-hk-vocab
+- Changes: 香港特色及口語詞彙加入自訂清單（詞組修正 41、單字修正 32、補充葯、日常詞鎖定 470）；版本 v3.002 beta
+- 待健新本機建置：完整建置後提交新 TTF（_v3.002）及建置輸出，舊 _v3.001 TTF 移至版本字型檔/
+- 注意：跘、奬、葯字形由全字庫抽字補充，建置後核對 audit
+- Next: 建置完成後 CI 綠燈 gate，健新批准 merge
