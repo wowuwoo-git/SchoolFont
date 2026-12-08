@@ -159,7 +159,8 @@
     <div id="panel-settings" class="space-y-5 hidden">
       <section class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
         <h2 class="text-base font-bold text-slate-800">設定檔：自訂讀音與詞組</h2>
-        <p class="text-sm text-slate-500">以下為本字型的自訂資料：自訂單字讀音、自訂詞組讀音、補充讀音及變音詞組總表。拼音連數字為聲調（顯示時不顯示聲調）。</p>
+        <p class="text-sm text-slate-500">以下為本字型的自訂資料，全部列出，方便查詢。拼音連數字為聲調（顯示時不顯示聲調）。</p>
+        <p class="text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 leading-relaxed"><strong>選用次序：</strong>輸入文字先按詞組變音（自訂詞組讀音優先，其次自動選出的變音詞組，較長詞組先行）；冇命中詞組時用單字預設讀音（自訂單字讀音優先，其次 Rime 詞庫主讀音，補充讀音保底）。</p>
         <input id="settingsSearch" type="search" placeholder="搜尋字、詞或拼音（例如：銀行 / hang）" oninput="renderSettings()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:outline-none text-sm" />
         <div id="settingsResult" class="space-y-5"></div>
       </section>
@@ -313,22 +314,21 @@
       if (typeof SPM_SETTINGS === "undefined") { box.innerHTML = "<p class='text-sm text-slate-400'>設定資料載入中…</p>"; return; }
       const q = document.getElementById("settingsSearch").value.trim().toLowerCase();
       const cats = [
-        ["自訂單字讀音", SPM_SETTINGS.overrides],
-        ["自訂詞組讀音", SPM_SETTINGS.priority],
-        ["補充讀音", SPM_SETTINGS.fallback],
-        ["變音詞組總表", SPM_SETTINGS.words]
+        ["自訂單字讀音", SPM_SETTINGS.overrides, "逐字指定預設讀音，取代詞庫主讀音；冇詞組上下文時用呢個音。優先次序：高於 Rime 主讀音，低於詞組變音。"],
+        ["自訂詞組讀音", SPM_SETTINGS.priority, "逐詞指定讀音，強制生效，唔受變音詞組總表 3000 詞上限影響。選用次序最高，覆蓋自動選出的詞組讀音。"],
+        ["補充讀音", SPM_SETTINGS.fallback, "Rime 單字表冇收錄嘅口語字保底讀音（例如「冇」「乜」）；只喺其他來源冇讀音時先用。"],
+        ["變音詞組總表", SPM_SETTINGS.words, "字型實際生效嘅全部變音詞：由詞庫按「避懶音、貼近標準讀音、權重高」自動選出，再加入自訂詞組。輸入文字命中詞組時自動變音，較長詞組優先。"]
       ];
       let html = "";
-      cats.forEach(([name, data]) => {
+      cats.forEach(([name, data, desc]) => {
         const entries = Object.entries(data || {}).filter(([k, v]) => !q || k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q));
-        html += "<div><h3 class='text-sm font-bold text-slate-800 mb-1'>" + name + "（" + entries.length + "）</h3>";
+        html += "<div><h3 class='text-sm font-bold text-slate-800 mb-1'>" + name + "（" + entries.length + "）</h3><p class='text-xs text-slate-500 mb-2 leading-relaxed'>" + desc + "</p>";
         if (!entries.length) { html += "<p class='text-xs text-slate-400'>無符合結果</p>"; }
         html += "<div class='settings-grid'>";
-        entries.slice(0, 200).forEach(([k, v]) => {
+        entries.forEach(([k, v]) => {
           html += "<div class='settings-box'><div class='k'>" + spmEscapeHtml(k) + "</div><div class='v'>" + spmEscapeHtml(String(v).replace(/[\[\],]/g, " ").replace(/\s+/g, " ").trim()) + "</div></div>";
         });
         html += "</div>";
-        if (entries.length > 200) html += "<p class='text-xs text-slate-400 mt-1'>只顯示首 200 項，請用搜尋收窄範圍。</p>";
         html += "</div>";
       });
       box.innerHTML = html;
