@@ -211,3 +211,4 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 - 闊度滑桿拖動最大值顯示 1020px：step 改 8 令 1024 可達（index.html + SPM_Jyutping_Tool.html）。
 - 窄體拼音對比預覽（健新 2026-12-08 11:17 HKT 批准）：Arial Narrow 為 Monotype 專有不可用；候選 Archivo Narrow Bold、Roboto Condensed Bold（均 SIL OFL），與現用 Nunito Bold 三方對比預覽（長音節 hoeng/zoeng 等），健新揀選後換 base_latin_font 重建並微調字母參數。
 - HTML 異音詞防斷行（健新 2026-12-08 11:21 HKT 批准）：建置時輸出異音詞表（word_map keys）畀 index.html/Tool.html；編輯器 JS 最長詞優先配對，將異音詞包入 nowrap span 令折行唔拆詞、變音跨行尾生效；輸入即時處理並保留游標（offset mapping），長文 debounce；驗證：銀行/旅行等詞放行尾折行仍正確變音。
+- 異音修正（健新 2026-12-08 11:23 HKT 截圖）：便宜 [pin4, ji4]（現 pen）、乾隆 [kin4, lung4]（現 gon）；順手核查乾坤 [kin4, kwan1]。其餘截圖詞（調景嶺、仇恨、仇敵、否極泰來、撈汁）正確。
