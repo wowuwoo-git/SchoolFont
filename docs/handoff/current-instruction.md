@@ -221,3 +221,4 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 - 下一處理目標（健新 2026-12-08 12:00 HKT）：HTML 大改（PR11 完成後規劃：版面/功能重做，範圍待健新定）。
 - PR11 v3.001 beta 已 merge（3ee6dbc，2026-12-08 12:29 HKT 健新批准）：補缺字芷冼滸鏞、讀音修正、Archivo Narrow 400、HTML 防斷行、圖例顏色、beta 標示。下一步：HTML 大改（分支 feat/html-overhaul，規格 docs/handoff/html-overhaul-spec.md），待健新本機建置測試。
 - PR12 HTML 大改已 merge（d385ff0，2026-12-08 12:46 HKT 健新批准正式公開）：三 Tab（即時生成/字體下載/設定檔）、新標題與說明、測試文字詞彙分組、字體大小預設 18、設定檔分類+搜尋（方塊四欄/電話一欄）、頁尾鳴謝更新；settings_data.js 由建置生成。健新本機驗收通過，CI run 47989010323 Success。
+- PR13 測試文字修訂已 merge（2f90b20，2026-12-08 14:26 HKT 健新批准，版本不變）：刪去么弟、揣度、芷蘭；行行出狀元移回多音詞；粵語口語詞彙增加 32 詞。
