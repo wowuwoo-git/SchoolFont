@@ -210,3 +210,4 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
 - 缺字清單：芷、冼、滸（水滸傳）、鏞（查良鏞）。處理方法：診斷底字/全字庫/讀音 → 加 twkai_replace_chars 及需要嘅 priority 詞語（如水滸傳、查良鏞）→ 建置驗證。
 - 闊度滑桿拖動最大值顯示 1020px：step 改 8 令 1024 可達（index.html + SPM_Jyutping_Tool.html）。
 - 窄體拼音對比預覽（健新 2026-12-08 11:17 HKT 批准）：Arial Narrow 為 Monotype 專有不可用；候選 Archivo Narrow Bold、Roboto Condensed Bold（均 SIL OFL），與現用 Nunito Bold 三方對比預覽（長音節 hoeng/zoeng 等），健新揀選後換 base_latin_font 重建並微調字母參數。
+- HTML 異音詞防斷行（健新 2026-12-08 11:21 HKT 批准）：建置時輸出異音詞表（word_map keys）畀 index.html/Tool.html；編輯器 JS 最長詞優先配對，將異音詞包入 nowrap span 令折行唔拆詞、變音跨行尾生效；輸入即時處理並保留游標（offset mapping），長文 debounce；驗證：銀行/旅行等詞放行尾折行仍正確變音。
