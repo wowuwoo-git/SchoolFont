@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPM粵拼（雙色無聲調）即時測試與分層書寫工具 v3.000｜匡智紹邦晨輝學校</title>
+  <title>SPM粵拼（雙色無聲調）即時測試與分層書寫工具 v3.001｜匡智紹邦晨輝學校</title>
   <!-- 載入 Tailwind CSS 與 Inter 字體 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
     /* 載入三套雙色粵拼字型（執行 Python 腳本時會自動替換為 Base64 供 iPhone / iPad 離線使用） */
     @font-face {
       font-family: 'SPMJyutpingSolid';
-      src: url('./SPMJyutping_Solid_v3.000.ttf') format('truetype');
+      src: url('./SPMJyutping_Solid_v3.001.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -22,7 +22,7 @@
 
     @font-face {
       font-family: 'SPMJyutpingDotted';
-      src: url('./SPMJyutping_Dotted_v3.000.ttf') format('truetype');
+      src: url('./SPMJyutping_Dotted_v3.001.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -30,7 +30,7 @@
 
     @font-face {
       font-family: 'SPMJyutpingHollow';
-      src: url('./SPMJyutping_Hollow_v3.000.ttf') format('truetype');
+      src: url('./SPMJyutping_Hollow_v3.001.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -64,6 +64,7 @@
       padding: 20px;
       background-color: #ffffff;
     }
+      .spm-nw { white-space: nowrap; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
@@ -76,7 +77,7 @@
             匡智紹邦晨輝學校 開發
           </span>
           <span class="inline-flex items-center text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
-            v3.000
+            v3.001
           </span>
         </div>
         <h1 class="text-xl sm:text-3xl font-bold text-slate-900 tracking-tight">
@@ -212,10 +213,11 @@
     <!-- 頁尾開發單位、顧問、開發人員及版本資訊署名 -->
     <footer class="text-center text-xs text-slate-400 pt-2 pb-4 leading-relaxed">
       開發單位：匡智紹邦晨輝學校｜顧問：校長石偉強博士、言語治療師團隊｜開發人員：胡健新老師<br />
-      版本：v3.000｜開發日期：2026年12月
+      版本：v3.001｜開發日期：2026年12月
     </footer>
   </div>
 
+  <script src="./variant_words.js"></script>
   <script>
     // 預設測試句庫
     const PRESETS = {
@@ -235,6 +237,67 @@
     };
 
     const editorBox = document.getElementById("editorBox");
+    // 異音詞防斷行：將異音詞包入 nowrap span，令折行唔拆詞、變音跨行尾生效
+    const SPM_WORD_SET = new Set(typeof SPM_VARIANT_WORDS !== "undefined" ? SPM_VARIANT_WORDS : []);
+    const SPM_MAX_WORD_LEN = (typeof SPM_VARIANT_WORDS !== "undefined" && SPM_VARIANT_WORDS.length) ? SPM_VARIANT_WORDS[0].length : 4;
+    function spmEscapeHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function spmSegment(text) {
+      let out = "", i = 0;
+      while (i < text.length) {
+        if (text[i] === "\n") { out += "<br>"; i++; continue; }
+        let matched = null;
+        const maxTry = Math.min(SPM_MAX_WORD_LEN, text.length - i);
+        for (let len = maxTry; len >= 2; len--) {
+          const cand = text.substr(i, len);
+          if (SPM_WORD_SET.has(cand)) { matched = cand; break; }
+        }
+        if (matched) { out += '<span class="spm-nw">' + spmEscapeHtml(matched) + "</span>"; i += matched.length; }
+        else { out += spmEscapeHtml(text[i]); i++; }
+      }
+      return out;
+    }
+    function spmCaretOffset() {
+      const sel = window.getSelection();
+      if (!sel.rangeCount) return null;
+      const range = sel.getRangeAt(0);
+      if (!editorBox.contains(range.startContainer)) return null;
+      const pre = range.cloneRange();
+      pre.selectNodeContents(editorBox);
+      pre.setEnd(range.startContainer, range.startOffset);
+      return pre.toString().length;
+    }
+    function spmRestoreCaret(offset) {
+      if (offset === null) return;
+      const walker = document.createTreeWalker(editorBox, NodeFilter.SHOW_TEXT);
+      let node, remaining = offset;
+      while ((node = walker.nextNode())) {
+        if (remaining <= node.length) {
+          const range = document.createRange();
+          range.setStart(node, remaining);
+          range.collapse(true);
+          const sel = window.getSelection();
+          sel.removeAllRanges(); sel.addRange(range);
+          return;
+        }
+        remaining -= node.length;
+      }
+    }
+    let spmComposing = false, spmWrapTimer = null;
+    function wrapVariantWords() {
+      if (!SPM_WORD_SET.size) return;
+      const text = editorBox.innerText.replace(/\n$/, "");
+      const html = spmSegment(text);
+      if (editorBox.innerHTML === html) return;
+      const offset = spmCaretOffset();
+      editorBox.innerHTML = html;
+      spmRestoreCaret(offset);
+    }
+    function scheduleWrap() { clearTimeout(spmWrapTimer); spmWrapTimer = setTimeout(wrapVariantWords, 350); }
+    editorBox.addEventListener("compositionstart", () => { spmComposing = true; });
+    editorBox.addEventListener("compositionend", () => { spmComposing = false; scheduleWrap(); });
+    editorBox.addEventListener("input", () => { if (!spmComposing) scheduleWrap(); });
+    wrapVariantWords();
+
     let currentMode = "solid";
     let currentFontFamily = "'SPMJyutpingSolid', serif";
     let isCustomColor = false;
@@ -286,6 +349,7 @@
     function setPreset(key) {
       if (PRESETS[key]) {
         editorBox.innerText = PRESETS[key];
+      scheduleWrap();
       }
     }
 
