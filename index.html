@@ -17,7 +17,8 @@
     .fallback-box { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 20px; background-color: #ffffff; }
     .spm-nw { white-space: nowrap; }
     .tab-btn.active { background-color: #2563eb; color: #ffffff; }
-    .settings-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .settings-row { display: flex; gap: 16px; padding: 4px 8px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .settings-key { min-width: 9rem; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
@@ -320,7 +321,7 @@
         html += "<div><h3 class='text-sm font-bold text-slate-800 mb-1'>" + name + "（" + entries.length + "）</h3>";
         if (!entries.length) { html += "<p class='text-xs text-slate-400'>無符合結果</p>"; }
         entries.slice(0, 200).forEach(([k, v]) => {
-          html += "<div class='settings-row'><span class='font-medium'>" + spmEscapeHtml(k) + "</span><span class='font-mono text-slate-500'>" + spmEscapeHtml(String(v).replace(/[\[\],]/g, " ").replace(/\s+/g, " ").trim()) + "</span></div>";
+          html += "<div class='settings-row'><span class='settings-key font-medium'>" + spmEscapeHtml(k) + "</span><span class='font-mono text-slate-500'>" + spmEscapeHtml(String(v).replace(/[\[\],]/g, " ").replace(/\s+/g, " ").trim()) + "</span></div>";
         });
         if (entries.length > 200) html += "<p class='text-xs text-slate-400 mt-1'>只顯示首 200 項，請用搜尋收窄範圍。</p>";
         html += "</div>";
