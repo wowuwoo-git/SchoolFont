@@ -218,3 +218,4 @@ Diff 範圍與本檔一致；verify/CI 證據齊全且數字合理；GSUB 餘量
   - 仇恨 [sau4, han6]；仇敵 [sau4, dik6]（現 cau；注意 tests/acceptance_words.txt 仇恨行期望 c/au，須同步改 s/au）
   - 否極泰來 [pei2, gik6, taai3, loi4]（現 fau）
   - 撈汁 [lou1, zap1]（現 laau）；秘撈 [bei3, lou1]（新增）
+- 下一處理目標（健新 2026-12-08 12:00 HKT）：HTML 大改（PR11 完成後規劃：版面/功能重做，範圍待健新定）。
