@@ -1824,6 +1824,7 @@ priority_words:
   玩捉迷藏: [waan2, zuk1, mei4, cong4]
   細聲講話: [sai3, seng1, gong2, waa6]
   講悄悄話: [gong2, ciu3, ciu3, waa6]
+  獎章: [zoeng2, zoeng1]
 compound_characters:
   # 中間偏旁漢字（100% 由小學生字組合，供後續字詞遞迴引用）
   頃水: [tb, 匕頭, 水底]
