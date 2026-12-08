@@ -127,10 +127,10 @@
 * **`jyut6ping3.words.dict.yaml`**：Rime 粵拼詞庫（CC BY 4.0）。
 
 ### 5.3 執行建置後自動產出的檔案
-* **`SPMJyutping_Solid_v3.002.ttf`**：實心認讀版字型（約 $8.8\text{ MB}$）。
-* **`SPMJyutping_Dotted_v3.002.ttf`**：虛線描寫版字型（約 $34.5\text{ MB}$）。
-* **`SPMJyutping_Hollow_v3.002.ttf`**：中空軌道版字型（約 $12.1\text{ MB}$）。
-* **`SPM_Jyutping_iOS_Offline_v3.002.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $74\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
+* **`SPMJyutping_Solid_v3.002.ttf`**：實心認讀版字型（約 $10.2\text{ MB}$）。
+* **`SPMJyutping_Dotted_v3.002.ttf`**：虛線描寫版字型（約 $40.1\text{ MB}$）。
+* **`SPMJyutping_Hollow_v3.002.ttf`**：中空軌道版字型（約 $14.2\text{ MB}$）。
+* **`SPM_Jyutping_iOS_Offline_v3.002.html`**：內嵌三套字型 Base64 編碼的 iPhone／iPad 單一離線網頁檔（約 $172\text{ MB}$，已由 `.gitignore` 排除上傳至 GitHub）。
 
 ---
 
@@ -265,7 +265,7 @@ priority_words:
 2. **升級大版本號（例如 `v3.002`）**：
    * 在 `spm_config.yaml` 更新 `version` 並建置新字型後，請將舊版 `.ttf` 移入 `版本字型檔/` 資料夾，並在 `index.html` 與 `README.md` 同步更新版本號與 `.ttf` 下載檔名，再推送至 GitHub。
 3. **大容量檔案排除規範**：
-   * 倉庫根目錄的 `.gitignore` 已自動排除體積約 $66\text{ MB}$ 的離線單一網頁（`*_Offline_*.html`）及本地備份資料夾（`版本字型檔/`、`原始檔/`），確保倉庫體積輕巧且符合 GitHub 單檔容量上限。
+   * 倉庫根目錄的 `.gitignore` 已自動排除體積約 $172\text{ MB}$ 的離線單一網頁（`*_Offline_*.html`）及本地備份資料夾（`版本字型檔/`、`原始檔/`），確保倉庫體積輕巧且符合 GitHub 單檔容量上限。
 
 ---
 
