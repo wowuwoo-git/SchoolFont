@@ -17,8 +17,11 @@
     .fallback-box { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 20px; background-color: #ffffff; }
     .spm-nw { white-space: nowrap; }
     .tab-btn.active { background-color: #2563eb; color: #ffffff; }
-    .settings-row { display: flex; gap: 16px; padding: 4px 8px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
-    .settings-key { min-width: 9rem; }
+    .settings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .settings-grid { grid-template-columns: 1fr; } }
+    .settings-box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; background: #f8fafc; }
+    .settings-box .k { font-weight: 600; font-size: 15px; }
+    .settings-box .v { font-family: monospace; color: #64748b; font-size: 13px; margin-top: 2px; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
@@ -320,9 +323,11 @@
         const entries = Object.entries(data || {}).filter(([k, v]) => !q || k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q));
         html += "<div><h3 class='text-sm font-bold text-slate-800 mb-1'>" + name + "（" + entries.length + "）</h3>";
         if (!entries.length) { html += "<p class='text-xs text-slate-400'>無符合結果</p>"; }
+        html += "<div class='settings-grid'>";
         entries.slice(0, 200).forEach(([k, v]) => {
-          html += "<div class='settings-row'><span class='settings-key font-medium'>" + spmEscapeHtml(k) + "</span><span class='font-mono text-slate-500'>" + spmEscapeHtml(String(v).replace(/[\[\],]/g, " ").replace(/\s+/g, " ").trim()) + "</span></div>";
+          html += "<div class='settings-box'><div class='k'>" + spmEscapeHtml(k) + "</div><div class='v'>" + spmEscapeHtml(String(v).replace(/[\[\],]/g, " ").replace(/\s+/g, " ").trim()) + "</div></div>";
         });
+        html += "</div>";
         if (entries.length > 200) html += "<p class='text-xs text-slate-400 mt-1'>只顯示首 200 項，請用搜尋收窄範圍。</p>";
         html += "</div>";
       });
